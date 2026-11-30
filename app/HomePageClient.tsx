@@ -57,14 +57,15 @@ export default function HomePageClient() {
           </div>
           <NewNavBar />
           <NavBarMobile />
-          {/* Welcome Frame + Advanced Hero Animation */}
+          {/* Welcome Frame + Hero Pipeline Diagram */}
           <section
             id="welcome-section"
             aria-labelledby="welcome-heading"
             className="content-section"
           >
-            <WelcomeFrame />
-            <MegicodeHeroAnimationAdvancedClient />
+            <WelcomeFrame>
+              <MegicodeHeroAnimationAdvancedClient />
+            </WelcomeFrame>
           </section>
           <HomeProof />
           <PipelineDivider />

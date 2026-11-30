@@ -1,10 +1,13 @@
 /* Common Styles */
 
 .container {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   align-items: center;
-  padding: clamp(90px, 12vh, 130px) 5% clamp(40px, 6vh, 80px);
+  gap: clamp(20px, 3vw, 48px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(88px, 11vh, 120px) clamp(24px, 5vw, 72px) clamp(32px, 5vh, 64px);
   height: auto;
   position: relative;
   min-height: 100vh;
@@ -13,11 +16,20 @@
 }
 
 .textContainer {
-  width: 45%; /* Take full width */
-  position: relative; /* Relative positioning to control absolute child elements */
+  width: 100%;
+  position: relative;
   z-index: 2;
-
   min-height: 120px;
+}
+
+.visualContainer {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 1;
 }
 
 /* ─── Hero heading ────────────────────────────────────────────────────────── */
@@ -148,8 +160,11 @@
 
 .heroPrimary,
 .heroSecondary {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: 46px;
   font-family: var(--font-body), sans-serif;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -196,8 +211,10 @@
 /* Media query for tablets */
 @media (max-width: 1024px) {
   .container {
-    padding: clamp(84px, 10vh, 110px) 6% 3rem;
+    grid-template-columns: 1fr;
+    padding: clamp(82px, 9.5vh, 104px) 6% 1.5rem;
     min-height: 0;
+    gap: 24px;
   }
   .decoBlobWrap {
     display: none;
@@ -209,16 +226,37 @@
     padding-top: 0;
     min-height: 0;
   }
+
+  .visualContainer {
+    justify-content: center;
+  }
+
+  .heroHeading {
+    align-items: center;
+  }
+
+  .heroTitle {
+    max-width: min(680px, 100%);
+    margin-inline: auto;
+  }
+
+  .paragraph {
+    margin: 1rem auto 0;
+    text-align: center;
+  }
+
+  .heroActions {
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
 }
 
 /* Media query for mobile screens */
 @media (max-width: 768px) {
   .container {
-    flex-direction: column;
-    align-items: center;
-    padding: 16px 16px 24px;
-    padding-top: 80px;
+    padding: 76px 16px 24px;
     height: auto;
+    gap: 20px;
   }
 
   .textContainer {
@@ -258,8 +296,7 @@
 /* Media query for smaller mobile screens */
 @media (max-width: 576px) {
   .container {
-    padding: 16px;
-    padding-top: 80px;
+    padding: 74px 16px 20px;
   }
 
   .textContainer {

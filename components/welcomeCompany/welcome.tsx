@@ -13,13 +13,17 @@ import styles from './welcomeLight.module.css';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const Frame = () => {
+type FrameProps = {
+  children?: React.ReactNode;
+};
+
+const Frame = ({ children }: FrameProps) => {
   const { theme } = useTheme();
   const themeStyles = theme === 'dark' ? darkStyles : styles;
   const [openCalendly, calendlyModal] = useCalendlyModal();
 
   return (
-    <section
+    <div
       className={`${commonStyles.container} ${theme === 'dark' ? darkStyles.darkContainer : styles.container}`}
       aria-label="Megicode — AI software, automation, and SaaS MVPs for growing businesses"
     >
@@ -29,7 +33,7 @@ const Frame = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.35 }}
       >
-        <h1 className={commonStyles.heroHeading}>
+        <h1 id="welcome-heading" className={commonStyles.heroHeading}>
           {/* Outcome-first headline — the conversion h1 */}
           <motion.span
             className={`${commonStyles.heroTitle} ${themeStyles.heroHeadline}`}
@@ -76,7 +80,9 @@ const Frame = () => {
 
         {calendlyModal}
       </motion.div>
-    </section>
+
+      {children && <div className={commonStyles.visualContainer}>{children}</div>}
+    </div>
   );
 };
 

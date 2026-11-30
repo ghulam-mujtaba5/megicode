@@ -34,7 +34,7 @@
 .heroPrimary {
   background: linear-gradient(135deg, #5a87e8 0%, #4573df 100%);
   color: #ffffff;
-  border: none;
+  border: 1.5px solid transparent;
   box-shadow:
     0 5px 0 #142c80,
     0 8px 24px rgba(69, 115, 223, 0.48),

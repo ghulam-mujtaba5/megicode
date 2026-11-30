@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import Image from 'next/image';
 
@@ -10,118 +10,149 @@ import { useTheme } from '../../context/ThemeContext';
 import styles from './PipelineHero.module.css';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const BRIEF_TEXT = 'bookings · payments · AI';
+const CYCLE_MS = 5400;
+const ENTRANCE_SETTLE_MS = 850;
 
-/* Wire paths in 720×480 canvas space — one input feeding the Megicode core,
-   the core fanning out to the three service outcomes. */
-const WIRE_IN = 'M 188 228 C 240 228, 268 227, 306 226';
-const WIRE_MVP = 'M 368 198 C 404 150, 442 108, 498 88';
-const WIRE_AUTOMATION = 'M 380 226 C 424 223, 466 219, 506 216';
-const WIRE_ANALYTICS = 'M 362 254 C 400 304, 434 336, 480 356';
-
-/* One shared 5.6s cycle: the brief travels in during the first half,
-   the core flashes at the midpoint, the three outcomes travel out in the
-   second half. SMIL keyPoints hold each pulse at rest outside its window;
-   each pulse is only visible during its own travel window, so the input
-   fades out as it enters the core and the outputs stay lit until they
-   reach their card (the arrival is the payoff — it must be visible). */
-const CYCLE = '5.6s';
-
-/* Decelerate into the destination — pulses "dock" rather than fly past. */
-const SPLINE_TRAVEL = '0.45 0 0.25 1';
-const SPLINE_REST = '0 0 1 1';
-
-type PulseSpec = {
-  path: string;
-  r: number;
-  keyPoints: string;
-  keySplines: string;
-  opacityKeys: string;
-  opacityTimes: string;
+type WirePaths = {
+  width: number;
+  height: number;
+  inPath: string;
+  mvpPath: string;
+  autoPath: string;
+  scalePath: string;
 };
 
-const OUTPUT_PULSE = {
-  r: 3.6,
-  keyPoints: '0;0;1',
-  keySplines: `${SPLINE_REST};${SPLINE_TRAVEL}`,
-  opacityKeys: '0;0;1;1;0',
-  opacityTimes: '0;0.5;0.55;0.94;1',
+const DEFAULT_WIRES: WirePaths = {
+  width: 660,
+  height: 440,
+  inPath: 'M 192 220 C 234 220, 256 220, 294 220',
+  mvpPath: 'M 366 196 C 404 148, 430 92, 464 82',
+  autoPath: 'M 366 220 C 406 220, 430 220, 464 220',
+  scalePath: 'M 366 244 C 404 292, 430 348, 464 358',
 };
 
-const PULSES: PulseSpec[] = [
-  // input: travels 0 → 50% of the cycle, fades right as it enters the core
-  {
-    path: WIRE_IN,
-    r: 4.2,
-    keyPoints: '0;1;1',
-    keySplines: `${SPLINE_TRAVEL};${SPLINE_REST}`,
-    opacityKeys: '0;1;1;0;0',
-    opacityTimes: '0;0.05;0.42;0.5;1',
-  },
-  // outputs: rest first, travel 50% → 100%, visible all the way to arrival
-  { path: WIRE_MVP, ...OUTPUT_PULSE },
-  { path: WIRE_AUTOMATION, ...OUTPUT_PULSE },
-  { path: WIRE_ANALYTICS, ...OUTPUT_PULSE },
-];
+type RectBox = {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+  cx: number;
+  cy: number;
+  w: number;
+  h: number;
+};
 
-const MOTION_KEYTIMES = '0;0.5;1';
+function getBoxInContainer(el: HTMLElement, container: HTMLElement): RectBox {
+  const er = el.getBoundingClientRect();
+  const cr = container.getBoundingClientRect();
+  const left = er.left - cr.left;
+  const top = er.top - cr.top;
+  const w = er.width;
+  const h = er.height;
+  return {
+    left,
+    right: left + w,
+    top,
+    bottom: top + h,
+    cx: left + w / 2,
+    cy: top + h / 2,
+    w,
+    h,
+  };
+}
+
+function cubicH(x1: number, y1: number, x2: number, y2: number, pull = 0.52): string {
+  const dx = Math.max(24, (x2 - x1) * pull);
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+
+function cubicV(x1: number, y1: number, x2: number, y2: number, pull = 0.54): string {
+  const dy = Math.max(18, (y2 - y1) * pull);
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${(y1 + dy).toFixed(1)}, ${x2.toFixed(1)} ${(y2 - dy).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+
+function easeOutCubic(x: number): number {
+  const t = Math.min(1, Math.max(0, x));
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function windowProgress(phase: number, start: number, end: number): number {
+  if (phase <= start) return 0;
+  if (phase >= end) return 1;
+  return (phase - start) / (end - start);
+}
+
+function pulseOpacity(phase: number, start: number, end: number): number {
+  if (phase < start || phase > end) return 0;
+  const fade = Math.min(0.05, (end - start) * 0.16);
+  if (phase < start + fade) return (phase - start) / fade;
+  if (phase > end - fade) return (end - phase) / fade;
+  return 1;
+}
 
 type FloatCardProps = {
   delay: number;
   floatDuration: number;
-  style?: React.CSSProperties;
+  slotRef?: React.RefObject<HTMLDivElement | null>;
   className?: string;
   children: React.ReactNode;
 };
 
-/** Card that staggers in, then floats ±4px unless reduced motion is set. */
-function FloatCard({ delay, floatDuration, style, className, children }: FloatCardProps) {
+/** Stationary slot wrapper (for exact wire measurements) + inner floating card. */
+function FloatCard({ delay, floatDuration, slotRef, className, children }: FloatCardProps) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <motion.div
-      className={`${styles.card} ${className || ''}`}
-      style={style}
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.97 }}
-      animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.55, delay, ease: EASE }}
-    >
+    <div ref={slotRef} className={`${styles.cardSlot} ${className || ''}`}>
       <motion.div
-        animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
-        transition={
-          reduceMotion
-            ? undefined
-            : { duration: floatDuration, repeat: Infinity, ease: 'easeInOut', delay: delay + 0.6 }
-        }
-        style={{ display: 'flex', flexDirection: 'column', gap: 6 }}
+        className={styles.card}
+        initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, delay, ease: EASE }}
       >
-        {children}
+        <motion.div
+          animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
+          transition={
+            reduceMotion
+              ? undefined
+              : { duration: floatDuration, repeat: Infinity, ease: 'easeInOut', delay: delay + 0.5 }
+          }
+          className={styles.cardInner}
+        >
+          {children}
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
-const CheckDot = () => (
-  <span className={styles.checkDot}>
-    <svg
-      width="9"
-      height="9"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  </span>
+const CheckIcon = () => (
+  <svg
+    width="9"
+    height="9"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="3.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
 );
 
 /**
  * Hero diagram — "from idea to scale": a client brief flows into the
- * Megicode core (the magic box) and comes out as the three things the
- * studio ships — a launched SaaS MVP, an automated workflow, and growth
- * you can measure. One choreographed pulse cycle carries the story.
+ * Megicode core and fans out into a launched SaaS MVP, an automated workflow,
+ * and measurable growth.
+ *
+ * Key engineering invariants:
+ * 1. SVG wires are computed from the live slot rects via ResizeObserver so
+ *    wires attach cleanly to card/core edges across desktop, tablet, and mobile.
+ * 2. One unified requestAnimationFrame clock updates SVG pulse positions,
+ *    typed brief characters, core surge, chip highlights, and card arrival
+ *    feedback in lockstep with zero React re-renders and zero cross-engine drift.
  */
 export default function PipelineHero() {
   const reduceMotion = useReducedMotion();
@@ -129,19 +160,49 @@ export default function PipelineHero() {
   const logoSrc = theme === 'dark' ? '/logo-navbar-dark.png' : '/logo-navbar-light.png';
   const barHeights = [14, 22, 18, 28, 38];
 
-  /* Cursor-depth parallax: wires sit deepest, the core mid, cards nearest.
-     Springed so the diagram drifts rather than tracks. Skipped for touch
-     devices and reduced motion. */
+  const [wires, setWires] = useState<WirePaths>(DEFAULT_WIRES);
+
+  // Stationary layout & slot refs (unaffected by framer transforms)
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const ideaSlotRef = useRef<HTMLDivElement>(null);
+  const coreWrapRef = useRef<HTMLDivElement>(null);
+  const coreBoxSlotRef = useRef<HTMLDivElement>(null);
+  const mvpSlotRef = useRef<HTMLDivElement>(null);
+  const autoSlotRef = useRef<HTMLDivElement>(null);
+  const scaleSlotRef = useRef<HTMLDivElement>(null);
+
+  // Animated DOM refs driven by the single master RAF clock
+  const pathInRef = useRef<SVGPathElement>(null);
+  const pathMvpRef = useRef<SVGPathElement>(null);
+  const pathAutoRef = useRef<SVGPathElement>(null);
+  const pathScaleRef = useRef<SVGPathElement>(null);
+
+  const pulseInDotRef = useRef<SVGCircleElement>(null);
+  const pulseInHaloRef = useRef<SVGCircleElement>(null);
+  const pulseMvpDotRef = useRef<SVGCircleElement>(null);
+  const pulseMvpHaloRef = useRef<SVGCircleElement>(null);
+  const pulseAutoDotRef = useRef<SVGCircleElement>(null);
+  const pulseAutoHaloRef = useRef<SVGCircleElement>(null);
+  const pulseScaleDotRef = useRef<SVGCircleElement>(null);
+  const pulseScaleHaloRef = useRef<SVGCircleElement>(null);
+
+  const typedTextRef = useRef<HTMLSpanElement>(null);
+  const coreGlowRef = useRef<HTMLSpanElement>(null);
+  const coreBoxRef = useRef<HTMLSpanElement>(null);
+  const chipDesignRef = useRef<HTMLSpanElement>(null);
+  const chipBuildRef = useRef<HTMLSpanElement>(null);
+  const chipAutomateRef = useRef<HTMLSpanElement>(null);
+  const checkMvpRef = useRef<HTMLSpanElement>(null);
+  const checkAutoRef = useRef<HTMLSpanElement>(null);
+  const barHotInnerRef = useRef<HTMLSpanElement>(null);
+
+  // Subtle unified parallax on the whole diagram (never detaches wires from cards)
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 50, damping: 20 });
-  const sy = useSpring(my, { stiffness: 50, damping: 20 });
-  const wiresX = useTransform(sx, (v) => v * 5);
-  const wiresY = useTransform(sy, (v) => v * 4);
-  const coreX = useTransform(sx, (v) => v * 9);
-  const coreY = useTransform(sy, (v) => v * 7);
-  const cardsX = useTransform(sx, (v) => v * 14);
-  const cardsY = useTransform(sy, (v) => v * 11);
+  const sx = useSpring(mx, { stiffness: 55, damping: 22 });
+  const sy = useSpring(my, { stiffness: 55, damping: 22 });
+  const diagramX = useTransform(sx, (v) => v * 7);
+  const diagramY = useTransform(sy, (v) => v * 5);
 
   useEffect(() => {
     if (reduceMotion || window.matchMedia('(pointer: coarse)').matches) return;
@@ -149,154 +210,419 @@ export default function PipelineHero() {
       mx.set((e.clientX / window.innerWidth) * 2 - 1);
       my.set((e.clientY / window.innerHeight) * 2 - 1);
     };
+    const onLeave = () => {
+      mx.set(0);
+      my.set(0);
+    };
     window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
+    document.addEventListener('mouseleave', onLeave);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
+    };
   }, [reduceMotion, mx, my]);
 
+  const measureWires = useCallback(() => {
+    const canvas = canvasRef.current;
+    const ideaEl = ideaSlotRef.current;
+    const coreWrapEl = coreWrapRef.current;
+    const coreEl = coreBoxSlotRef.current;
+    const mvpEl = mvpSlotRef.current;
+    const autoEl = autoSlotRef.current;
+    const scaleEl = scaleSlotRef.current;
+    if (!canvas || !ideaEl || !coreWrapEl || !coreEl || !mvpEl || !autoEl || !scaleEl) return;
+
+    const cw = canvas.clientWidth;
+    const ch = canvas.clientHeight;
+    if (cw < 40 || ch < 40) return;
+
+    const idea = getBoxInContainer(ideaEl, canvas);
+    const coreWrap = getBoxInContainer(coreWrapEl, canvas);
+    const core = getBoxInContainer(coreEl, canvas);
+    const mvp = getBoxInContainer(mvpEl, canvas);
+    const auto = getBoxInContainer(autoEl, canvas);
+    const scale = getBoxInContainer(scaleEl, canvas);
+
+    const isVertical = core.cy > idea.bottom + 4;
+
+    if (isVertical) {
+      // Mobile vertical pipeline: top brief -> center core (bottom wires exit below chips) -> 2+1 grid
+      const outY = coreWrap.bottom + 2;
+      const inPath = cubicV(idea.cx, idea.bottom, core.cx, core.top, 0.5);
+      const mvpPath = cubicV(coreWrap.left + coreWrap.w * 0.25, outY, mvp.cx, mvp.top, 0.52);
+      const autoPath = cubicV(coreWrap.left + coreWrap.w * 0.75, outY, auto.cx, auto.top, 0.52);
+      const scalePath = cubicV(coreWrap.cx, outY, scale.cx, scale.top, 0.45);
+      setWires({ width: cw, height: ch, inPath, mvpPath, autoPath, scalePath });
+    } else {
+      // Desktop / tablet 3-column horizontal pipeline
+      const inPath = cubicH(idea.right, idea.cy, core.left, core.cy, 0.5);
+      const mvpPath = cubicH(core.right, core.top + core.h * 0.28, mvp.left, mvp.cy, 0.52);
+      const autoPath = cubicH(core.right, core.cy, auto.left, auto.cy, 0.5);
+      const scalePath = cubicH(core.right, core.top + core.h * 0.72, scale.left, scale.cy, 0.52);
+      setWires({ width: cw, height: ch, inPath, mvpPath, autoPath, scalePath });
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    measureWires();
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ro = new ResizeObserver(() => measureWires());
+    ro.observe(canvas);
+    window.addEventListener('resize', measureWires);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measureWires);
+    };
+  }, [measureWires]);
+
+  // Unified master animation loop (zero React re-renders, paused offscreen or on reduced motion)
+  useEffect(() => {
+    if (reduceMotion) {
+      if (typedTextRef.current) {
+        typedTextRef.current.textContent = BRIEF_TEXT;
+      }
+      return;
+    }
+
+    let rafId = 0;
+    let isVisible = true;
+    const mountTime = performance.now();
+    let lastChars = -1;
+
+    const movePulse = (
+      pathEl: SVGPathElement | null,
+      dotEl: SVGCircleElement | null,
+      haloEl: SVGCircleElement | null,
+      phase: number,
+      start: number,
+      end: number
+    ) => {
+      if (!pathEl || !dotEl || !haloEl) return;
+      const op = pulseOpacity(phase, start, end);
+      if (op <= 0.005) {
+        dotEl.setAttribute('opacity', '0');
+        haloEl.setAttribute('opacity', '0');
+        return;
+      }
+      const len = pathEl.getTotalLength();
+      if (len <= 0) return;
+      const t = easeOutCubic(windowProgress(phase, start, end));
+      const pt = pathEl.getPointAtLength(t * len);
+      const cx = pt.x.toFixed(1);
+      const cy = pt.y.toFixed(1);
+      dotEl.setAttribute('cx', cx);
+      dotEl.setAttribute('cy', cy);
+      dotEl.setAttribute('opacity', op.toFixed(2));
+      haloEl.setAttribute('cx', cx);
+      haloEl.setAttribute('cy', cy);
+      haloEl.setAttribute('opacity', (op * 0.34).toFixed(2));
+    };
+
+    const toggleActiveAttr = (el: HTMLElement | null, active: boolean) => {
+      if (!el) return;
+      if (active) {
+        el.setAttribute('data-active', 'true');
+      } else {
+        el.removeAttribute('data-active');
+      }
+    };
+
+    const tick = (now: number) => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
+      const elapsed = now - mountTime - ENTRANCE_SETTLE_MS;
+      if (elapsed < 0) {
+        if (lastChars !== 0 && typedTextRef.current) {
+          typedTextRef.current.textContent = '';
+          lastChars = 0;
+        }
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      const phase = (elapsed % CYCLE_MS) / CYCLE_MS;
+
+      // 1. Brief typing: 0.00 -> 0.30, holds 0.30 -> 0.90, clears 0.90 -> 0.96
+      let targetChars = BRIEF_TEXT.length;
+      if (phase < 0.3) {
+        targetChars = Math.round((phase / 0.3) * BRIEF_TEXT.length);
+      } else if (phase > 0.92) {
+        targetChars = Math.max(0, Math.round(((0.98 - phase) / 0.06) * BRIEF_TEXT.length));
+      }
+      if (targetChars !== lastChars && typedTextRef.current) {
+        typedTextRef.current.textContent = BRIEF_TEXT.slice(0, targetChars);
+        lastChars = targetChars;
+      }
+
+      // 2. Input wire pulse: 0.10 -> 0.48
+      movePulse(pathInRef.current, pulseInDotRef.current, pulseInHaloRef.current, phase, 0.1, 0.48);
+
+      // 3. Core energy surge when brief docks: 0.45 -> 0.65
+      const coreArrival = pulseOpacity(phase, 0.44, 0.66);
+      if (coreGlowRef.current) {
+        const gScale = 0.92 + coreArrival * 0.22;
+        const gOpacity = 0.42 + coreArrival * 0.58;
+        coreGlowRef.current.style.opacity = gOpacity.toFixed(2);
+        coreGlowRef.current.style.transform = `translateX(-50%) scale(${gScale.toFixed(3)})`;
+      }
+      if (coreBoxRef.current) {
+        const bScale = 1 + coreArrival * 0.04;
+        coreBoxRef.current.style.transform = `scale(${bScale.toFixed(3)})`;
+        toggleActiveAttr(coreBoxRef.current, coreArrival > 0.35);
+      }
+
+      // 4. Sequential chip work: design -> build -> automate
+      toggleActiveAttr(chipDesignRef.current, phase >= 0.46 && phase <= 0.56);
+      toggleActiveAttr(chipBuildRef.current, phase >= 0.52 && phase <= 0.62);
+      toggleActiveAttr(chipAutomateRef.current, phase >= 0.58 && phase <= 0.68);
+
+      // 5. Three output wire pulses fanning out in lockstep (subtle organic stagger)
+      movePulse(
+        pathMvpRef.current,
+        pulseMvpDotRef.current,
+        pulseMvpHaloRef.current,
+        phase,
+        0.58,
+        0.9
+      );
+      movePulse(
+        pathAutoRef.current,
+        pulseAutoDotRef.current,
+        pulseAutoHaloRef.current,
+        phase,
+        0.6,
+        0.92
+      );
+      movePulse(
+        pathScaleRef.current,
+        pulseScaleDotRef.current,
+        pulseScaleHaloRef.current,
+        phase,
+        0.62,
+        0.94
+      );
+
+      // 6. Destination card dock payoff
+      toggleActiveAttr(checkMvpRef.current, phase >= 0.87 && phase <= 0.97);
+      toggleActiveAttr(checkAutoRef.current, phase >= 0.89 && phase <= 0.99);
+
+      if (barHotInnerRef.current) {
+        const barPulse = pulseOpacity(phase, 0.9, 0.99);
+        const sy = 1 + barPulse * 0.14;
+        barHotInnerRef.current.style.transform = `scaleY(${sy.toFixed(3)})`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (!rafId && isVisible && !document.hidden) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+      },
+      { threshold: 0.05 }
+    );
+    if (canvasRef.current) io.observe(canvasRef.current);
+
+    const onVisibility = () => {
+      if (!document.hidden) startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    startLoop();
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [reduceMotion]);
+
+  const wireList = [
+    { key: 'in', d: wires.inPath, ref: pathInRef, delay: 0.55 },
+    { key: 'mvp', d: wires.mvpPath, ref: pathMvpRef, delay: 0.67 },
+    { key: 'auto', d: wires.autoPath, ref: pathAutoRef, delay: 0.77 },
+    { key: 'scale', d: wires.scalePath, ref: pathScaleRef, delay: 0.87 },
+  ];
+
   return (
-    <div className={styles.canvas} aria-hidden="true">
-      {/* Wires draw themselves in, then carry the pulse cycle */}
-      <motion.div className={styles.layer} style={{ x: wiresX, y: wiresY }}>
-        {/* preserveAspectRatio="none" keeps wire coordinates locked to the same
-          percentage space the cards are positioned in, even when the mobile
-          canvas uses a taller aspect ratio */}
-        <svg className={styles.wires} viewBox="0 0 720 480" preserveAspectRatio="none">
-          {[WIRE_IN, WIRE_MVP, WIRE_AUTOMATION, WIRE_ANALYTICS].map((d, i) => (
-            <motion.path
-              key={d}
-              className={styles.wirePath}
-              d={d}
-              initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.7 + i * 0.12, ease: EASE }}
-            />
-          ))}
-          {!reduceMotion &&
-            PULSES.map(({ path, r, keyPoints, keySplines, opacityKeys, opacityTimes }) => (
-              <g key={path}>
-                {/* soft halo trailing the pulse */}
-                <circle className={styles.pulseHalo} r={r * 2.4} opacity="0">
-                  <animateMotion
-                    dur={CYCLE}
-                    repeatCount="indefinite"
-                    path={path}
-                    keyPoints={keyPoints}
-                    keyTimes={MOTION_KEYTIMES}
-                    keySplines={keySplines}
-                    calcMode="spline"
-                  />
-                  <animate
-                    attributeName="opacity"
-                    values={opacityKeys.replace(/1/g, '0.35')}
-                    keyTimes={opacityTimes}
-                    dur={CYCLE}
-                    repeatCount="indefinite"
-                  />
-                </circle>
-                <circle className={styles.pulseDot} r={r} opacity="0">
-                  <animateMotion
-                    dur={CYCLE}
-                    repeatCount="indefinite"
-                    path={path}
-                    keyPoints={keyPoints}
-                    keyTimes={MOTION_KEYTIMES}
-                    keySplines={keySplines}
-                    calcMode="spline"
-                  />
-                  <animate
-                    attributeName="opacity"
-                    values={opacityKeys}
-                    keyTimes={opacityTimes}
-                    dur={CYCLE}
-                    repeatCount="indefinite"
-                  />
-                </circle>
-              </g>
-            ))}
-        </svg>
-      </motion.div>
-
-      {/* 1 · The magic box — Megicode designs, builds, automates */}
-      <motion.div className={styles.layer} style={{ x: coreX, y: coreY }}>
-        <motion.div
-          className={`${styles.coreWrap} ${styles.coreWrapPosition}`}
-          initial={{ opacity: 0, scale: 0.88 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.6, ease: EASE }}
-        >
-          <span className={styles.coreGlow} />
-          <span className={styles.coreBox}>
-            <span className={styles.coreRing} />
-            <Image
-              src={logoSrc}
-              alt=""
-              width={44}
-              height={44}
-              className={styles.coreLogo}
-              priority
-            />
-          </span>
-          <span className={styles.agentLabel}>Megicode</span>
-          <span className={styles.agentChips}>
-            <span className={styles.agentChip}>design</span>
-            <span className={styles.agentChip}>build</span>
-            <span className={styles.agentChip}>automate</span>
-          </span>
-        </motion.div>
-      </motion.div>
-
-      <motion.div className={styles.layer} style={{ x: cardsX, y: cardsY }}>
-        {/* 0 · The idea comes in — the brief types itself out as the pulse
-          carries it toward the core */}
-        <FloatCard delay={0.5} floatDuration={6.5} className={styles.cardIdea}>
-          <div className={styles.cardHeader}>
-            <span className={styles.dotLive} />
-            <span className={styles.cardTitle}>Your idea</span>
-            <span className={styles.cardMeta}>brief</span>
-          </div>
-          <div className={styles.cardBody}>
-            <span className={styles.typedLine}>bookings · payments · AI assistant</span>
-          </div>
-        </FloatCard>
-
-        {/* 2 · SaaS MVP ships */}
-        <FloatCard delay={0.85} floatDuration={7.5} className={styles.cardMvp}>
-          <div className={styles.cardHeader}>
-            <CheckDot />
-            <span className={styles.cardTitle}>SaaS MVP launched</span>
-          </div>
-          <div className={styles.monoLine}>auth · payments · AI layer</div>
-        </FloatCard>
-
-        {/* 3 · Workflow runs itself */}
-        <FloatCard delay={0.95} floatDuration={8} className={styles.cardAutomation}>
-          <div className={styles.cardHeader}>
-            <CheckDot />
-            <span className={styles.cardTitle}>Booking automated</span>
-          </div>
-          <div className={styles.monoLine}>WhatsApp · Fri 10:30 · reminder</div>
-        </FloatCard>
-
-        {/* 4 · Growth you can measure */}
-        <FloatCard delay={1.05} floatDuration={8.5} className={styles.cardScale}>
-          <div className={styles.cardHeader}>
-            <span className={styles.cardTitle}>Scale</span>
-            <span className={styles.cardMeta}>live</span>
-          </div>
-          <div className={styles.chart}>
-            {barHeights.map((h, i) => (
-              <motion.span
-                key={i}
-                className={`${styles.bar} ${i === barHeights.length - 1 ? styles.barHot : ''}`}
-                style={{ height: h }}
-                initial={reduceMotion ? false : { scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{ duration: 0.5, delay: 1.2 + i * 0.08, ease: EASE }}
+    <div className={styles.canvasWrap} aria-hidden="true">
+      <motion.div className={styles.parallaxLayer} style={{ x: diagramX, y: diagramY }}>
+        <div ref={canvasRef} className={styles.canvas}>
+          {/* Precision SVG wire & pulse layer */}
+          <svg
+            className={styles.wires}
+            viewBox={`0 0 ${wires.width} ${wires.height}`}
+            preserveAspectRatio="none"
+          >
+            {wireList.map(({ key, d, ref, delay }) => (
+              <motion.path
+                key={key}
+                ref={ref}
+                className={styles.wirePath}
+                d={d}
+                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.75, delay, ease: EASE }}
               />
             ))}
+
+            {!reduceMotion && (
+              <>
+                <circle ref={pulseInHaloRef} className={styles.pulseHalo} r={9.5} opacity="0" />
+                <circle ref={pulseInDotRef} className={styles.pulseDot} r={4} opacity="0" />
+
+                <circle ref={pulseMvpHaloRef} className={styles.pulseHalo} r={8.5} opacity="0" />
+                <circle ref={pulseMvpDotRef} className={styles.pulseDot} r={3.5} opacity="0" />
+
+                <circle ref={pulseAutoHaloRef} className={styles.pulseHalo} r={8.5} opacity="0" />
+                <circle ref={pulseAutoDotRef} className={styles.pulseDot} r={3.5} opacity="0" />
+
+                <circle ref={pulseScaleHaloRef} className={styles.pulseHalo} r={8.5} opacity="0" />
+                <circle ref={pulseScaleDotRef} className={styles.pulseDot} r={3.5} opacity="0" />
+              </>
+            )}
+          </svg>
+
+          {/* Column 1 / Row 1: Client Idea Brief */}
+          <div className={styles.colIdea}>
+            <FloatCard
+              delay={0.35}
+              floatDuration={6.5}
+              className={styles.cardIdea}
+              slotRef={ideaSlotRef}
+            >
+              <div className={styles.cardHeader}>
+                <span className={styles.dotLive} />
+                <span className={styles.cardTitle}>Your idea</span>
+                <span className={styles.cardMeta}>brief</span>
+              </div>
+              <div className={styles.cardBody}>
+                <span className={styles.typedWrap}>
+                  <span ref={typedTextRef} className={styles.typedText}>
+                    {reduceMotion ? BRIEF_TEXT : ''}
+                  </span>
+                  {!reduceMotion && <span className={styles.typedCaret} />}
+                </span>
+              </div>
+            </FloatCard>
           </div>
-          <span className={styles.chartCaption}>Illustrative: +38% booked revenue</span>
-        </FloatCard>
+
+          {/* Column 2 / Row 2: Megicode Core */}
+          <div className={styles.colCore}>
+            <div ref={coreWrapRef} className={styles.coreWrap}>
+              <motion.div
+                className={styles.coreInner}
+                initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.45, ease: EASE }}
+              >
+                <span ref={coreGlowRef} className={styles.coreGlow} />
+                <div ref={coreBoxSlotRef} className={styles.coreBoxSlot}>
+                  <span className={styles.coreOrbit} />
+                  <span ref={coreBoxRef} className={styles.coreBox}>
+                    <Image
+                      src={logoSrc}
+                      alt=""
+                      width={42}
+                      height={42}
+                      className={styles.coreLogo}
+                      priority
+                    />
+                  </span>
+                </div>
+                <span className={styles.agentLabel}>Megicode</span>
+                <span className={styles.agentChips}>
+                  <span ref={chipDesignRef} className={styles.agentChip}>
+                    design
+                  </span>
+                  <span ref={chipBuildRef} className={styles.agentChip}>
+                    build
+                  </span>
+                  <span ref={chipAutomateRef} className={styles.agentChip}>
+                    automate
+                  </span>
+                </span>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Column 3 / Row 3: Delivered Outcomes */}
+          <div className={styles.colOutcomes}>
+            <FloatCard
+              delay={0.7}
+              floatDuration={7.4}
+              className={styles.cardMvp}
+              slotRef={mvpSlotRef}
+            >
+              <div className={styles.cardHeader}>
+                <span ref={checkMvpRef} className={styles.checkDot}>
+                  <CheckIcon />
+                </span>
+                <span className={styles.cardTitle}>SaaS MVP launched</span>
+              </div>
+              <div className={styles.monoLine}>auth · payments · AI layer</div>
+            </FloatCard>
+
+            <FloatCard
+              delay={0.8}
+              floatDuration={7.9}
+              className={styles.cardAutomation}
+              slotRef={autoSlotRef}
+            >
+              <div className={styles.cardHeader}>
+                <span ref={checkAutoRef} className={styles.checkDot}>
+                  <CheckIcon />
+                </span>
+                <span className={styles.cardTitle}>Booking automated</span>
+              </div>
+              <div className={styles.monoLine}>WhatsApp · Fri 10:30 · sync</div>
+            </FloatCard>
+
+            <FloatCard
+              delay={0.9}
+              floatDuration={8.4}
+              className={styles.cardScale}
+              slotRef={scaleSlotRef}
+            >
+              <div className={styles.cardHeader}>
+                <span className={styles.cardTitle}>Scale</span>
+                <span className={styles.cardMeta}>live</span>
+              </div>
+              <div className={styles.chart}>
+                {barHeights.map((h, i) => {
+                  const isHot = i === barHeights.length - 1;
+                  return (
+                    <motion.span
+                      key={i}
+                      className={styles.barSlot}
+                      style={{ height: h }}
+                      initial={reduceMotion ? false : { scaleY: 0 }}
+                      animate={{ scaleY: 1 }}
+                      transition={{ duration: 0.48, delay: 1.0 + i * 0.07, ease: EASE }}
+                    >
+                      <span
+                        ref={isHot ? barHotInnerRef : undefined}
+                        className={`${styles.barFill} ${isHot ? styles.barHot : ''}`}
+                      />
+                    </motion.span>
+                  );
+                })}
+              </div>
+              <span className={styles.chartCaption}>Illustrative: +38% booked revenue</span>
+            </FloatCard>
+          </div>
+        </div>
       </motion.div>
     </div>
   );
