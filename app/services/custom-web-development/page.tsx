@@ -326,11 +326,9 @@ export default function WebDevelopmentDetailPage() {
               </div>
             </div>
             <div className={`${commonStyles.whyStatCard} ${themeStyles.whyStatCard}`}>
-              <span data-animate="countup" data-value="40">
-                40%
-              </span>
+              <span>100%</span>
               <div className={`${commonStyles.whyStatDesc} ${themeStyles.whyStatDesc}`}>
-                higher conversion rate with optimized web apps
+                source code &amp; IP ownership from day one
               </div>
             </div>
           </div>

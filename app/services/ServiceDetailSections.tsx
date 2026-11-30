@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 
 import servicePageCopy, { defaultComparisonMetrics } from './servicePageCopy';
-import type { ServicePageCopy } from './servicePageCopy';
+import type { ComparisonDimension, PricingTier, ServicePageCopy } from './servicePageCopy';
 
 const serviceCatalog = [
   {
@@ -557,8 +557,8 @@ export function ServicePersonalizationPanel({
               : 'Choose the outcome you want, then book the right consultation.'}
           </h2>
           <p style={{ margin: '0.75rem 0 0', color: text, lineHeight: 1.6, fontWeight: 620 }}>
-            Local time: {localTime || 'detecting...'} · Remote-first delivery · Serving clients in
-            5+ countries.
+            Local time: {localTime || 'detecting...'} · Remote-first delivery · Serving clients
+            across Pakistan &amp; Europe.
           </p>
         </div>
 
@@ -1293,11 +1293,12 @@ export function ServiceAnswerCapsule({
   theme,
 }: {
   slug?: string;
-  copy?: any;
+  copy?: ServicePageCopy;
   theme?: string;
 }) {
   const isDark = theme === 'dark';
-  const resolvedCopy = copy || (slug ? (servicePageCopy as any)[slug] : null);
+  const copyMap: Record<string, ServicePageCopy> = servicePageCopy;
+  const resolvedCopy = copy || (slug ? copyMap[slug] : undefined);
   if (!resolvedCopy) return null;
 
   const definition =
@@ -1311,20 +1312,23 @@ export function ServiceAnswerCapsule({
 
   const deliveryScope =
     resolvedCopy.answerCapsule?.deliveryScope ||
-    (resolvedCopy.useCases ? resolvedCopy.useCases.join(', ') : 'Production architecture, custom engineering, automated testing, and deployment.');
+    (resolvedCopy.useCases
+      ? resolvedCopy.useCases.join(', ')
+      : 'Production architecture, custom engineering, automated testing, and deployment.');
 
   const roiBenchmark =
     resolvedCopy.answerCapsule?.roiBenchmark ||
-    '3x to 5x workflow acceleration with measurable operational time savings.';
+    'Streamlined workflows with measurable reduction in manual operational overhead.';
 
   const turnaround = resolvedCopy.answerCapsule?.turnaround || '2–6 Weeks';
-  const ownership =
-    resolvedCopy.answerCapsule?.ownership || '100% Full IP & Source Code Ownership';
+  const ownership = resolvedCopy.answerCapsule?.ownership || '100% Full IP & Source Code Ownership';
 
   const cardBg = isDark
     ? 'linear-gradient(135deg, rgba(20, 26, 38, 0.95), rgba(30, 41, 59, 0.92))'
     : 'linear-gradient(135deg, #ffffff, #f0f7ff)';
-  const border = isDark ? '1px solid rgba(69, 115, 223, 0.35)' : '1px solid rgba(69, 115, 223, 0.25)';
+  const border = isDark
+    ? '1px solid rgba(69, 115, 223, 0.35)'
+    : '1px solid rgba(69, 115, 223, 0.25)';
   const textColor = isDark ? '#e2e8f0' : '#1e293b';
   const headingColor = isDark ? '#f8fafc' : '#0f172a';
 
@@ -1355,7 +1359,8 @@ export function ServiceAnswerCapsule({
           right: 0,
           width: 320,
           height: 320,
-          background: 'radial-gradient(circle at top right, rgba(69, 115, 223, 0.18), transparent 70%)',
+          background:
+            'radial-gradient(circle at top right, rgba(69, 115, 223, 0.18), transparent 70%)',
           pointerEvents: 'none',
         }}
       />
@@ -1431,7 +1436,9 @@ export function ServiceAnswerCapsule({
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
             gap: '1rem',
             paddingTop: '1.25rem',
-            borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(69, 115, 223, 0.15)',
+            borderTop: isDark
+              ? '1px solid rgba(255, 255, 255, 0.1)'
+              : '1px solid rgba(69, 115, 223, 0.15)',
           }}
         >
           <div
@@ -1439,13 +1446,26 @@ export function ServiceAnswerCapsule({
               padding: '0.85rem 1rem',
               borderRadius: 14,
               background: isDark ? 'rgba(30, 41, 59, 0.7)' : 'rgba(255, 255, 255, 0.85)',
-              border: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(69, 115, 223, 0.1)',
+              border: isDark
+                ? '1px solid rgba(255, 255, 255, 0.06)'
+                : '1px solid rgba(69, 115, 223, 0.1)',
             }}
           >
-            <div style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', color: '#4573df', letterSpacing: '0.05em', marginBottom: 4 }}>
+            <div
+              style={{
+                fontSize: '0.74rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                color: '#4573df',
+                letterSpacing: '0.05em',
+                marginBottom: 4,
+              }}
+            >
               Target Audience
             </div>
-            <div style={{ fontSize: '0.88rem', color: textColor, fontWeight: 600, lineHeight: 1.45 }}>
+            <div
+              style={{ fontSize: '0.88rem', color: textColor, fontWeight: 600, lineHeight: 1.45 }}
+            >
               {targetAudience}
             </div>
           </div>
@@ -1455,14 +1475,28 @@ export function ServiceAnswerCapsule({
               padding: '0.85rem 1rem',
               borderRadius: 14,
               background: isDark ? 'rgba(30, 41, 59, 0.7)' : 'rgba(255, 255, 255, 0.85)',
-              border: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(69, 115, 223, 0.1)',
+              border: isDark
+                ? '1px solid rgba(255, 255, 255, 0.06)'
+                : '1px solid rgba(69, 115, 223, 0.1)',
             }}
           >
-            <div style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', color: '#4573df', letterSpacing: '0.05em', marginBottom: 4 }}>
+            <div
+              style={{
+                fontSize: '0.74rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                color: '#4573df',
+                letterSpacing: '0.05em',
+                marginBottom: 4,
+              }}
+            >
               Delivery Scope & Turnaround
             </div>
-            <div style={{ fontSize: '0.88rem', color: textColor, fontWeight: 600, lineHeight: 1.45 }}>
-              {deliveryScope} · <strong style={{ color: isDark ? '#38bdf8' : '#0369a1' }}>{turnaround}</strong>
+            <div
+              style={{ fontSize: '0.88rem', color: textColor, fontWeight: 600, lineHeight: 1.45 }}
+            >
+              {deliveryScope} ·{' '}
+              <strong style={{ color: isDark ? '#38bdf8' : '#0369a1' }}>{turnaround}</strong>
             </div>
           </div>
 
@@ -1471,14 +1505,28 @@ export function ServiceAnswerCapsule({
               padding: '0.85rem 1rem',
               borderRadius: 14,
               background: isDark ? 'rgba(30, 41, 59, 0.7)' : 'rgba(255, 255, 255, 0.85)',
-              border: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(69, 115, 223, 0.1)',
+              border: isDark
+                ? '1px solid rgba(255, 255, 255, 0.06)'
+                : '1px solid rgba(69, 115, 223, 0.1)',
             }}
           >
-            <div style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', color: '#4573df', letterSpacing: '0.05em', marginBottom: 4 }}>
+            <div
+              style={{
+                fontSize: '0.74rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                color: '#4573df',
+                letterSpacing: '0.05em',
+                marginBottom: 4,
+              }}
+            >
               ROI Benchmark & IP Guarantee
             </div>
-            <div style={{ fontSize: '0.88rem', color: textColor, fontWeight: 600, lineHeight: 1.45 }}>
-              {roiBenchmark} · <strong style={{ color: isDark ? '#4ade80' : '#16a34a' }}>{ownership}</strong>
+            <div
+              style={{ fontSize: '0.88rem', color: textColor, fontWeight: 600, lineHeight: 1.45 }}
+            >
+              {roiBenchmark} ·{' '}
+              <strong style={{ color: isDark ? '#4ade80' : '#16a34a' }}>{ownership}</strong>
             </div>
           </div>
         </div>
@@ -1498,15 +1546,17 @@ export function ServicePricingBenchmarks({
 }) {
   const isDark = theme === 'dark';
   const resolvedSlug = slug || 'custom-web-development';
-  const resolvedCopy = (servicePageCopy as any)[resolvedSlug];
-  const tiers = resolvedCopy?.pricingTiers || (servicePageCopy as any)['custom-web-development'].pricingTiers;
-
-  const [selectedTierIndex, setSelectedTierIndex] = React.useState<number>(1);
+  const copyMap: Record<string, ServicePageCopy> = servicePageCopy;
+  const resolvedCopy = copyMap[resolvedSlug];
+  const tiers =
+    resolvedCopy?.pricingTiers || servicePageCopy['custom-web-development'].pricingTiers;
 
   const containerBg = isDark
     ? 'linear-gradient(145deg, rgba(23, 28, 40, 0.96), rgba(30, 41, 59, 0.94))'
     : 'linear-gradient(145deg, #ffffff, #f8fafc)';
-  const border = isDark ? '1px solid rgba(123, 160, 255, 0.22)' : '1px solid rgba(69, 115, 223, 0.18)';
+  const border = isDark
+    ? '1px solid rgba(123, 160, 255, 0.22)'
+    : '1px solid rgba(69, 115, 223, 0.18)';
   const headingColor = isDark ? '#f8fafc' : '#0f172a';
   const textColor = isDark ? '#cbd5e1' : '#334155';
 
@@ -1572,28 +1622,27 @@ export function ServicePricingBenchmarks({
           alignItems: 'stretch',
         }}
       >
-        {tiers.map((tier: any, index: number) => {
+        {tiers.map((tier: PricingTier) => {
           const isPopular = tier.isPopular;
           const cardBg = isDark
             ? isPopular
               ? 'linear-gradient(145deg, rgba(37, 50, 78, 0.95), rgba(24, 32, 50, 0.95))'
               : 'rgba(28, 35, 49, 0.85)'
             : isPopular
-            ? 'linear-gradient(145deg, #f0f7ff, #ffffff)'
-            : '#ffffff';
+              ? 'linear-gradient(145deg, #f0f7ff, #ffffff)'
+              : '#ffffff';
 
           const cardBorder = isPopular
             ? isDark
               ? '2px solid #4573df'
               : '2px solid #2563eb'
             : isDark
-            ? '1px solid rgba(255, 255, 255, 0.1)'
-            : '1px solid rgba(69, 115, 223, 0.18)';
+              ? '1px solid rgba(255, 255, 255, 0.1)'
+              : '1px solid rgba(69, 115, 223, 0.18)';
 
           return (
             <article
               key={tier.name}
-              onClick={() => setSelectedTierIndex(index)}
               style={{
                 borderRadius: 20,
                 padding: '1.85rem 1.6rem',
@@ -1604,8 +1653,8 @@ export function ServicePricingBenchmarks({
                     ? '0 16px 40px rgba(69, 115, 223, 0.25)'
                     : '0 16px 40px rgba(37, 99, 235, 0.15)'
                   : isDark
-                  ? '0 8px 24px rgba(0, 0, 0, 0.2)'
-                  : '0 8px 24px rgba(0, 0, 0, 0.05)',
+                    ? '0 8px 24px rgba(0, 0, 0, 0.2)'
+                    : '0 8px 24px rgba(0, 0, 0, 0.05)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -1638,7 +1687,14 @@ export function ServicePricingBenchmarks({
               )}
 
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.75rem' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'baseline',
+                    marginBottom: '0.75rem',
+                  }}
+                >
                   <h3
                     style={{
                       margin: 0,
@@ -1689,15 +1745,34 @@ export function ServicePricingBenchmarks({
 
                 <div
                   style={{
-                    borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0, 0, 0, 0.06)',
+                    borderTop: isDark
+                      ? '1px solid rgba(255, 255, 255, 0.08)'
+                      : '1px solid rgba(0, 0, 0, 0.06)',
                     paddingTop: '1.1rem',
                     marginBottom: '1.5rem',
                   }}
                 >
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', color: '#4573df', letterSpacing: '0.06em', marginBottom: '0.75rem' }}>
+                  <div
+                    style={{
+                      fontSize: '0.75rem',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      color: '#4573df',
+                      letterSpacing: '0.06em',
+                      marginBottom: '0.75rem',
+                    }}
+                  >
                     Package Deliverables
                   </div>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.65rem' }}>
+                  <ul
+                    style={{
+                      listStyle: 'none',
+                      padding: 0,
+                      margin: 0,
+                      display: 'grid',
+                      gap: '0.65rem',
+                    }}
+                  >
                     {tier.deliverables.map((item: string) => (
                       <li
                         key={item}
@@ -1711,7 +1786,14 @@ export function ServicePricingBenchmarks({
                           lineHeight: 1.45,
                         }}
                       >
-                        <span style={{ color: '#22c55e', fontSize: '0.95rem', flexShrink: 0, marginTop: 1 }}>
+                        <span
+                          style={{
+                            color: '#22c55e',
+                            fontSize: '0.95rem',
+                            flexShrink: 0,
+                            marginTop: 1,
+                          }}
+                        >
                           ✓
                         </span>
                         <span>{item}</span>
@@ -1739,13 +1821,13 @@ export function ServicePricingBenchmarks({
                     border: isPopular
                       ? 'none'
                       : isDark
-                      ? '1px solid rgba(69, 115, 223, 0.4)'
-                      : '1px solid rgba(69, 115, 223, 0.3)',
+                        ? '1px solid rgba(69, 115, 223, 0.4)'
+                        : '1px solid rgba(69, 115, 223, 0.3)',
                     background: isPopular
                       ? 'linear-gradient(135deg, #2563eb, #1d4ed8)'
                       : isDark
-                      ? 'rgba(69, 115, 223, 0.12)'
-                      : '#f1f5f9',
+                        ? 'rgba(69, 115, 223, 0.12)'
+                        : '#f1f5f9',
                     color: isPopular ? '#ffffff' : isDark ? '#93c5fd' : '#1e40af',
                     fontWeight: 800,
                     fontSize: '0.92rem',
@@ -1788,24 +1870,19 @@ export function ServicePricingBenchmarks({
   );
 }
 
-export function ServiceComparisonMatrix({
-  slug,
-  theme,
-}: {
-  slug?: string;
-  theme?: string;
-}) {
+export function ServiceComparisonMatrix({ slug, theme }: { slug?: string; theme?: string }) {
   const isDark = theme === 'dark';
   const resolvedSlug = slug || 'custom-web-development';
-  const resolvedCopy = (servicePageCopy as any)[resolvedSlug];
-  const metrics =
-    resolvedCopy?.comparisonMetrics ||
-    defaultComparisonMetrics;
+  const copyMap: Record<string, ServicePageCopy> = servicePageCopy;
+  const resolvedCopy = copyMap[resolvedSlug];
+  const metrics = resolvedCopy?.comparisonMetrics || defaultComparisonMetrics;
 
   const containerBg = isDark
     ? 'linear-gradient(145deg, rgba(23, 28, 40, 0.96), rgba(30, 41, 59, 0.94))'
     : 'linear-gradient(145deg, #ffffff, #f8fafc)';
-  const border = isDark ? '1px solid rgba(123, 160, 255, 0.22)' : '1px solid rgba(69, 115, 223, 0.18)';
+  const border = isDark
+    ? '1px solid rgba(123, 160, 255, 0.22)'
+    : '1px solid rgba(69, 115, 223, 0.18)';
   const headingColor = isDark ? '#f8fafc' : '#0f172a';
   const textColor = isDark ? '#cbd5e1' : '#334155';
 
@@ -1872,7 +1949,9 @@ export function ServiceComparisonMatrix({
             borderSpacing: 0,
             borderRadius: 18,
             overflow: 'hidden',
-            border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(69, 115, 223, 0.18)',
+            border: isDark
+              ? '1px solid rgba(255, 255, 255, 0.1)'
+              : '1px solid rgba(69, 115, 223, 0.18)',
           }}
         >
           <thead>
@@ -1947,22 +2026,24 @@ export function ServiceComparisonMatrix({
             </tr>
           </thead>
           <tbody>
-            {metrics.map((row: any, idx: number) => {
+            {metrics.map((row: ComparisonDimension, idx: number) => {
               const isEven = idx % 2 === 0;
               const rowBg = isEven
                 ? isDark
                   ? 'rgba(30, 41, 59, 0.4)'
                   : 'rgba(248, 250, 252, 0.8)'
                 : isDark
-                ? 'rgba(23, 28, 40, 0.4)'
-                : '#ffffff';
+                  ? 'rgba(23, 28, 40, 0.4)'
+                  : '#ffffff';
 
               return (
                 <tr
                   key={row.dimension}
                   style={{
                     background: rowBg,
-                    borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.05)',
+                    borderBottom: isDark
+                      ? '1px solid rgba(255, 255, 255, 0.06)'
+                      : '1px solid rgba(0, 0, 0, 0.05)',
                   }}
                 >
                   <td
@@ -1971,7 +2052,9 @@ export function ServiceComparisonMatrix({
                       fontWeight: 750,
                       color: headingColor,
                       fontSize: '0.92rem',
-                      borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.05)',
+                      borderBottom: isDark
+                        ? '1px solid rgba(255, 255, 255, 0.06)'
+                        : '1px solid rgba(0, 0, 0, 0.05)',
                     }}
                   >
                     {row.dimension}
@@ -1986,10 +2069,14 @@ export function ServiceComparisonMatrix({
                       background: isDark ? 'rgba(37, 99, 235, 0.12)' : 'rgba(219, 234, 254, 0.45)',
                       borderLeft: '2px solid #3b82f6',
                       borderRight: '1px solid rgba(59, 130, 246, 0.2)',
-                      borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.05)',
+                      borderBottom: isDark
+                        ? '1px solid rgba(255, 255, 255, 0.06)'
+                        : '1px solid rgba(0, 0, 0, 0.05)',
                     }}
                   >
-                    <span style={{ display: 'inline-block', marginRight: 6, color: '#22c55e' }}>✓</span>
+                    <span style={{ display: 'inline-block', marginRight: 6, color: '#22c55e' }}>
+                      ✓
+                    </span>
                     {row.megicode}
                   </td>
                   <td
@@ -1999,10 +2086,14 @@ export function ServiceComparisonMatrix({
                       color: isDark ? '#94a3b8' : '#64748b',
                       fontSize: '0.88rem',
                       lineHeight: 1.45,
-                      borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.05)',
+                      borderBottom: isDark
+                        ? '1px solid rgba(255, 255, 255, 0.06)'
+                        : '1px solid rgba(0, 0, 0, 0.05)',
                     }}
                   >
-                    <span style={{ display: 'inline-block', marginRight: 6, color: '#ef4444' }}>✕</span>
+                    <span style={{ display: 'inline-block', marginRight: 6, color: '#ef4444' }}>
+                      ✕
+                    </span>
                     {row.agency}
                   </td>
                   <td
@@ -2012,10 +2103,14 @@ export function ServiceComparisonMatrix({
                       color: isDark ? '#94a3b8' : '#64748b',
                       fontSize: '0.88rem',
                       lineHeight: 1.45,
-                      borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.05)',
+                      borderBottom: isDark
+                        ? '1px solid rgba(255, 255, 255, 0.06)'
+                        : '1px solid rgba(0, 0, 0, 0.05)',
                     }}
                   >
-                    <span style={{ display: 'inline-block', marginRight: 6, color: '#f59e0b' }}>⚠️</span>
+                    <span style={{ display: 'inline-block', marginRight: 6, color: '#f59e0b' }}>
+                      ⚠️
+                    </span>
                     {row.freelancer || row.inHouse}
                   </td>
                 </tr>
@@ -2027,4 +2122,3 @@ export function ServiceComparisonMatrix({
     </section>
   );
 }
-

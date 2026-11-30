@@ -22,9 +22,6 @@ export default function HomePricingPreview() {
         <div className={styles.grid}>
           {pricingEntrypoints.map((entry) => (
             <article className={styles.card} key={entry.title}>
-              {'badge' in entry && entry.badge && (
-                <span className={styles.badge}>{entry.badge}</span>
-              )}
               <div>
                 <h3 className={styles.cardName}>{entry.title}</h3>
                 <strong className={styles.price}>{entry.price}</strong>

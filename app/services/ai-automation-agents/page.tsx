@@ -315,19 +315,15 @@ export default function AutomationIntegrationPage() {
           <h2 className={`${commonStyles.whyTitle} ${themeStyles.whyTitle}`}>Why This Matters</h2>
           <div className={commonStyles.whyStatsRow}>
             <div className={`${commonStyles.whyStatCard} ${themeStyles.whyStatCard}`}>
-              <span data-animate="countup" data-value="40">
-                40%
-              </span>
+              <span>24/7</span>
               <div className={`${commonStyles.whyStatDesc} ${themeStyles.whyStatDesc}`}>
-                average time saved through process automation
+                automated lead capture &amp; workflow execution
               </div>
             </div>
             <div className={`${commonStyles.whyStatCard} ${themeStyles.whyStatCard}`}>
-              <span data-animate="countup" data-value="3">
-                3x
-              </span>
+              <span>100%</span>
               <div className={`${commonStyles.whyStatDesc} ${themeStyles.whyStatDesc}`}>
-                faster delivery with automated workflows
+                client-owned source code &amp; workflow logic
               </div>
             </div>
           </div>

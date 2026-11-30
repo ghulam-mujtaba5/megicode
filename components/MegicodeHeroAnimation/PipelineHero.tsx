@@ -295,7 +295,7 @@ export default function PipelineHero() {
               />
             ))}
           </div>
-          <span className={styles.chartCaption}>+38% booked revenue</span>
+          <span className={styles.chartCaption}>Illustrative: +38% booked revenue</span>
         </FloatCard>
       </motion.div>
     </div>

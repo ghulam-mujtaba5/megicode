@@ -329,11 +329,9 @@ export default function MobileAppSolutionsPage() {
               </div>
             </div>
             <div className={`${commonStyles.whyStatCard} ${themeStyles.whyStatCard}`}>
-              <span data-animate="countup" data-value="3">
-                3x
-              </span>
+              <span>iOS &amp; Android</span>
               <div className={`${commonStyles.whyStatDesc} ${themeStyles.whyStatDesc}`}>
-                higher engagement with mobile apps vs web
+                shipped from a single maintainable codebase
               </div>
             </div>
           </div>

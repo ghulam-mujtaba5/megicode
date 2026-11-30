@@ -138,9 +138,12 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     answerCapsule: {
       definition:
         'Megicode crafts conversion-focused UI/UX product designs and scalable design systems for SaaS startups and digital platforms. We deliver high-fidelity Figma prototypes, interactive user journey maps, design tokens, and developer-ready design specifications in 2 to 4 weeks, increasing user onboarding completion by 35% and cutting development rework in half.',
-      targetAudience: 'SaaS founders, product teams, and scaling B2B platforms needing conversion-driven interfaces.',
-      deliveryScope: 'User research, wireframing, high-fidelity Figma design systems, interactive prototypes, and dev handoff.',
-      roiBenchmark: '+35% onboarding completion, -50% frontend engineering rework, 2-4 week delivery.',
+      targetAudience:
+        'SaaS founders, product teams, and scaling B2B platforms needing conversion-driven interfaces.',
+      deliveryScope:
+        'User research, wireframing, high-fidelity Figma design systems, interactive prototypes, and dev handoff.',
+      roiBenchmark:
+        '+35% onboarding completion, -50% frontend engineering rework, 2-4 week delivery.',
       turnaround: '2–4 Weeks',
       ownership: '100% Figma Source Files & Component Token Ownership',
     },
@@ -149,7 +152,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'UX Audit & Sprint',
         price: '$800',
         timeline: '1–2 Weeks',
-        description: 'Rapid UX heuristic audit, friction identification, and wireframe redesign of 3 core conversion flows.',
+        description:
+          'Rapid UX heuristic audit, friction identification, and wireframe redesign of 3 core conversion flows.',
         deliverables: [
           'Comprehensive heuristic UX evaluation',
           '3 core user flow redesigns in Figma',
@@ -163,7 +167,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Full Product UI/UX',
         price: '$2,400',
         timeline: '2–4 Weeks',
-        description: 'Complete end-to-end product UI/UX design, design system tokens, and 15+ high-fidelity interactive screens.',
+        description:
+          'Complete end-to-end product UI/UX design, design system tokens, and 15+ high-fidelity interactive screens.',
         deliverables: [
           'Complete Figma design system & tokens',
           '15+ responsive screens (Desktop & Mobile)',
@@ -178,7 +183,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Enterprise Design System',
         price: '$5,000+',
         timeline: '4–6 Weeks',
-        description: 'Multi-platform design system architecture, 40+ screens, dark/light theme tokens, and micro-interactions.',
+        description:
+          'Multi-platform design system architecture, 40+ screens, dark/light theme tokens, and micro-interactions.',
         deliverables: [
           'Multi-brand scalable design token architecture',
           '40+ high-fidelity responsive screens',
@@ -238,13 +244,16 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
       ],
     },
     definitionBlock:
-      'Megicode develops enterprise-grade custom web applications, internal operational portals, and customer-facing platforms for scaling companies. We deliver high-performance Next.js architectures, complex database schemas, role-based access controls, and third-party API integrations in 4 to 10 weeks, delivering 3x faster workflows, 99.9% uptime, and complete source code ownership.',
+      'Megicode develops enterprise-grade custom web applications, internal operational portals, and customer-facing platforms for scaling companies. We deliver high-performance Next.js architectures, complex database schemas, role-based access controls, and third-party API integrations in 4 to 10 weeks, with streamlined operational workflows, 99.9% uptime targets, and complete source code ownership.',
     answerCapsule: {
       definition:
-        'Megicode develops enterprise-grade custom web applications, internal operational portals, and customer-facing platforms for scaling companies. We deliver high-performance Next.js architectures, complex database schemas, role-based access controls, and third-party API integrations in 4 to 10 weeks, delivering 3x faster workflows, 99.9% uptime, and complete source code ownership.',
-      targetAudience: 'Growing enterprises, B2B companies, and operators needing bespoke portals and business web applications.',
-      deliveryScope: 'Full-stack Next.js/TypeScript architecture, PostgreSQL/database schema, RBAC, API integrations, and cloud deployment.',
-      roiBenchmark: '3x operational workflow velocity, 99.9% uptime SLA, $0 ongoing vendor platform fees.',
+        'Megicode develops enterprise-grade custom web applications, internal operational portals, and customer-facing platforms for scaling companies. We deliver high-performance Next.js architectures, complex database schemas, role-based access controls, and third-party API integrations in 4 to 10 weeks, with streamlined operational workflows, 99.9% uptime targets, and complete source code ownership.',
+      targetAudience:
+        'Growing enterprises, B2B companies, and operators needing bespoke portals and business web applications.',
+      deliveryScope:
+        'Full-stack Next.js/TypeScript architecture, PostgreSQL/database schema, RBAC, API integrations, and cloud deployment.',
+      roiBenchmark:
+        'Streamlined operational workflows, 99.9% uptime target, $0 ongoing vendor platform fees.',
       turnaround: '4–10 Weeks',
       ownership: '100% Full Source Code & Repository Transfer',
     },
@@ -253,7 +262,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Essential Portal',
         price: '$1,800',
         timeline: '2–3 Weeks',
-        description: 'Custom database dashboard, client portal, or internal workflow app with secure authentication and CRUD flows.',
+        description:
+          'Custom database dashboard, client portal, or internal workflow app with secure authentication and CRUD flows.',
         deliverables: [
           'Full-stack Next.js web application',
           'User authentication & role permissions',
@@ -268,7 +278,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Full Business Platform',
         price: '$4,500',
         timeline: '4–8 Weeks',
-        description: 'End-to-end custom operational platform with multi-tier permissions, payment integration, external API sync, and reporting.',
+        description:
+          'End-to-end custom operational platform with multi-tier permissions, payment integration, external API sync, and reporting.',
         deliverables: [
           'Complex multi-role permissions & access control',
           'Payment & billing integration (Stripe / PayPal)',
@@ -284,7 +295,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Enterprise System',
         price: '$9,500+',
         timeline: '6–10 Weeks',
-        description: 'High-concurrency enterprise web platform with microservice architecture, custom ERP/CRM sync, and compliance telemetry.',
+        description:
+          'High-concurrency enterprise web platform with microservice architecture, custom ERP/CRM sync, and compliance telemetry.',
         deliverables: [
           'Enterprise multi-tenant microservices architecture',
           'Custom ERP/CRM integrations & legacy sync',
@@ -347,9 +359,12 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     answerCapsule: {
       definition:
         'Megicode designs and builds launch-ready AI SaaS MVPs for startup founders and enterprise innovators. We deliver complete Next.js web applications featuring LLM integrations, multi-tenant authentication, Stripe billing, and vector database architectures within 4 to 8 weeks, slashing time-to-market by 60% with production-grade engineering and zero technical debt.',
-      targetAudience: 'Startup founders, non-technical entrepreneurs, and product leaders launching proprietary AI SaaS products.',
-      deliveryScope: 'Full-stack Next.js app, OpenAI/Anthropic model integration, RAG vector embeddings, Stripe billing, and admin dashboard.',
-      roiBenchmark: '60% faster launch speed, validated revenue readiness in 4-8 weeks, 100% intellectual property ownership.',
+      targetAudience:
+        'Startup founders, non-technical entrepreneurs, and product leaders launching proprietary AI SaaS products.',
+      deliveryScope:
+        'Full-stack Next.js app, OpenAI/Anthropic model integration, RAG vector embeddings, Stripe billing, and admin dashboard.',
+      roiBenchmark:
+        '60% faster launch speed, validated revenue readiness in 4-8 weeks, 100% intellectual property ownership.',
       turnaround: '4–8 Weeks',
       ownership: '100% Full IP, Codebase, and AI Prompt Pipeline Ownership',
     },
@@ -358,7 +373,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Lean AI MVP Sprint',
         price: '$2,800',
         timeline: '2–4 Weeks',
-        description: 'Rapid proof-of-concept AI web app with single core LLM workflow, user auth, database, and polished UI.',
+        description:
+          'Rapid proof-of-concept AI web app with single core LLM workflow, user auth, database, and polished UI.',
         deliverables: [
           'Next.js & Tailwind application skeleton',
           'OpenAI / Anthropic API integration with streaming',
@@ -373,7 +389,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Full AI SaaS Launch',
         price: '$5,500',
         timeline: '4–8 Weeks',
-        description: 'Complete commercial SaaS MVP with RAG vector search, multi-tiered Stripe billing, admin portal, and usage limits.',
+        description:
+          'Complete commercial SaaS MVP with RAG vector search, multi-tiered Stripe billing, admin portal, and usage limits.',
         deliverables: [
           'Full-featured AI SaaS web application',
           'RAG vector database search (Pinecone / pgvector)',
@@ -389,7 +406,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Enterprise Scale AI SaaS',
         price: '$11,000+',
         timeline: '6–10 Weeks',
-        description: 'Multi-tenant enterprise AI platform with custom model fine-tuning, SOC2 security controls, and high-concurrency architecture.',
+        description:
+          'Multi-tenant enterprise AI platform with custom model fine-tuning, SOC2 security controls, and high-concurrency architecture.',
         deliverables: [
           'Multi-tenant enterprise architecture & team workspaces',
           'Custom model fine-tuning & prompt evaluation pipeline',
@@ -450,9 +468,12 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     answerCapsule: {
       definition:
         'Megicode builds custom business intelligence platforms, real-time analytics dashboards, and automated data pipelines for data-driven companies. We deliver unified data warehouse connections, interactive executive reporting interfaces, predictive modeling, and automated KPI tracking in 2 to 6 weeks, cutting manual reporting labor by 80% and delivering instant executive decision clarity.',
-      targetAudience: 'Executives, finance leaders, and operational managers wanting automated KPI tracking and unified dashboards.',
-      deliveryScope: 'Data warehouse modeling (PostgreSQL/BigQuery/Snowflake), ETL pipeline integration, interactive dashboards, and automated email alerts.',
-      roiBenchmark: '80% reduction in manual report preparation hours, real-time decision visibility across 100% of core business metrics.',
+      targetAudience:
+        'Executives, finance leaders, and operational managers wanting automated KPI tracking and unified dashboards.',
+      deliveryScope:
+        'Data warehouse modeling (PostgreSQL/BigQuery/Snowflake), ETL pipeline integration, interactive dashboards, and automated email alerts.',
+      roiBenchmark:
+        '80% reduction in manual report preparation hours, real-time decision visibility across 100% of core business metrics.',
       turnaround: '2–6 Weeks',
       ownership: '100% Source Code & Data Warehouse Schema Ownership',
     },
@@ -461,7 +482,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'BI Dashboard Sprint',
         price: '$900',
         timeline: '1–2 Weeks',
-        description: 'Single-source interactive executive dashboard connecting your database, Stripe, or CRM with 5 core KPI visual widgets.',
+        description:
+          'Single-source interactive executive dashboard connecting your database, Stripe, or CRM with 5 core KPI visual widgets.',
         deliverables: [
           'Single-source database / API connector',
           'Interactive dashboard with date & category filters',
@@ -476,7 +498,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Full Data Pipeline & BI',
         price: '$2,500',
         timeline: '2–4 Weeks',
-        description: 'Multi-source ETL data pipeline aggregating CRM, ads, payments, and product usage into a unified executive BI portal.',
+        description:
+          'Multi-source ETL data pipeline aggregating CRM, ads, payments, and product usage into a unified executive BI portal.',
         deliverables: [
           'Multi-source data aggregation (Postgres, Stripe, Ads, CRM)',
           'Automated ETL data ingestion pipeline',
@@ -491,7 +514,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Enterprise Data Intelligence',
         price: '$6,500+',
         timeline: '4–8 Weeks',
-        description: 'Warehouse-scale analytics platform with Snowflake/BigQuery, predictive analytics, automated anomaly detection, and custom dashboards.',
+        description:
+          'Warehouse-scale analytics platform with Snowflake/BigQuery, predictive analytics, automated anomaly detection, and custom dashboards.',
         deliverables: [
           'Enterprise data warehouse modeling & schema design',
           'Real-time streaming ingestion & event processing',
@@ -551,9 +575,12 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     answerCapsule: {
       definition:
         'Megicode builds cross-platform iOS and Android mobile applications for consumer brands and B2B platforms using React Native and Flutter. We deliver native device integrations, offline data synchronization, push notifications, and App Store submission readiness in 4 to 8 weeks, achieving sub-2-second startup speeds and 99.8% crash-free user sessions.',
-      targetAudience: 'Consumer brands, B2B services, and startups seeking high-performance iOS and Android mobile applications.',
-      deliveryScope: 'Cross-platform mobile codebase (React Native / Flutter), REST API sync, biometric auth, push notifications, and App Store/Play Store deployment.',
-      roiBenchmark: '<2s launch speed, 99.8% crash-free sessions, 50% cost savings with unified single codebase.',
+      targetAudience:
+        'Consumer brands, B2B services, and startups seeking high-performance iOS and Android mobile applications.',
+      deliveryScope:
+        'Cross-platform mobile codebase (React Native / Flutter), REST API sync, biometric auth, push notifications, and App Store/Play Store deployment.',
+      roiBenchmark:
+        '<2s launch speed, 99.8% crash-free sessions, 50% cost savings with unified single codebase.',
       turnaround: '4–8 Weeks',
       ownership: '100% Mobile Codebase & App Store Developer Account Ownership',
     },
@@ -562,7 +589,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'MVP Mobile App',
         price: '$2,500',
         timeline: '3–5 Weeks',
-        description: 'Essential cross-platform iOS and Android MVP app with user auth, REST backend sync, push notifications, and clean UI.',
+        description:
+          'Essential cross-platform iOS and Android MVP app with user auth, REST backend sync, push notifications, and clean UI.',
         deliverables: [
           'React Native / Flutter cross-platform codebase',
           'User login, signup & profile management',
@@ -577,7 +605,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Production Mobile Platform',
         price: '$5,800',
         timeline: '5–8 Weeks',
-        description: 'Complete commercial mobile application with in-app purchases, offline caching, biometric security, and store release.',
+        description:
+          'Complete commercial mobile application with in-app purchases, offline caching, biometric security, and store release.',
         deliverables: [
           'Full iOS & Android native app build',
           'In-app subscriptions & purchases (RevenueCat / Stripe)',
@@ -593,7 +622,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Custom Enterprise Mobile',
         price: '$11,500+',
         timeline: '8–12 Weeks',
-        description: 'High-security enterprise mobile platform with Bluetooth/IoT hardware integration, real-time websockets, and MDM compliance.',
+        description:
+          'High-security enterprise mobile platform with Bluetooth/IoT hardware integration, real-time websockets, and MDM compliance.',
         deliverables: [
           'Enterprise hardware / Bluetooth / IoT integrations',
           'Real-time WebSocket geolocation & chat engine',
@@ -656,9 +686,12 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     answerCapsule: {
       definition:
         'Megicode engineers resilient cloud infrastructure, automated CI/CD deployment pipelines, and Kubernetes container architectures for modern SaaS and enterprise applications. We deliver secure AWS/GCP cloud environments, automated zero-downtime releases, infrastructure-as-code, and 24/7 telemetry monitoring in 2 to 4 weeks, reducing cloud hosting overhead by 30% and eliminating release outages.',
-      targetAudience: 'SaaS companies, engineering teams, and CTOs needing automated CI/CD, cloud migration, and 99.99% uptime.',
-      deliveryScope: 'AWS/GCP/Vercel cloud setup, Terraform IaC, GitHub Actions CI/CD, Docker/Kubernetes containerization, and monitoring.',
-      roiBenchmark: '30% reduction in cloud monthly spend, 0 release downtime, sub-10-minute automated deployments.',
+      targetAudience:
+        'SaaS companies, engineering teams, and CTOs needing automated CI/CD, cloud migration, and 99.99% uptime.',
+      deliveryScope:
+        'AWS/GCP/Vercel cloud setup, Terraform IaC, GitHub Actions CI/CD, Docker/Kubernetes containerization, and monitoring.',
+      roiBenchmark:
+        '30% reduction in cloud monthly spend, 0 release downtime, sub-10-minute automated deployments.',
       turnaround: '2–4 Weeks',
       ownership: '100% Terraform Scripts, CI/CD Pipeline & Cloud Account Ownership',
     },
@@ -667,7 +700,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'CI/CD & Cloud Setup',
         price: '$950',
         timeline: '1–2 Weeks',
-        description: 'Dockerization, GitHub Actions CI/CD automation, environment variables management, and zero-downtime deployment to AWS/Vercel.',
+        description:
+          'Dockerization, GitHub Actions CI/CD automation, environment variables management, and zero-downtime deployment to AWS/Vercel.',
         deliverables: [
           'Docker containerization of services',
           'Automated GitHub Actions CI/CD pipeline',
@@ -682,7 +716,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Infrastructure Hardening',
         price: '$2,600',
         timeline: '2–4 Weeks',
-        description: 'Terraform Infrastructure-as-Code, auto-scaling ECS/Kubernetes cluster, secret management, and Datadog monitoring.',
+        description:
+          'Terraform Infrastructure-as-Code, auto-scaling ECS/Kubernetes cluster, secret management, and Datadog monitoring.',
         deliverables: [
           'Terraform Infrastructure-as-Code codebase',
           'Auto-scaling container cluster (AWS ECS / EKS)',
@@ -697,7 +732,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Enterprise Cloud Migration',
         price: '$6,000+',
         timeline: '4–8 Weeks',
-        description: 'Full legacy server-to-cloud migration, multi-region high availability, SOC2 compliance security posture, and cloud cost audit.',
+        description:
+          'Full legacy server-to-cloud migration, multi-region high availability, SOC2 compliance security posture, and cloud cost audit.',
         deliverables: [
           'Zero-downtime database & asset migration plan',
           'Multi-region high availability & failover',
@@ -755,13 +791,16 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
       ],
     },
     definitionBlock:
-      'Megicode engineers custom AI agents, automated workflow pipelines, and intelligent API integrations for growing businesses and medical clinics. We deliver end-to-end multi-step task execution, CRM synchronization, and autonomous customer communication in 1 to 4 weeks, reducing operational labor costs by 40% to 70% with guaranteed 100% IP ownership.',
+      'Megicode engineers custom AI agents, automated workflow pipelines, and intelligent API integrations for growing businesses and medical clinics. We deliver end-to-end multi-step task execution, CRM synchronization, and autonomous customer communication in 1 to 4 weeks, reducing manual operational overhead with guaranteed 100% IP ownership.',
     answerCapsule: {
       definition:
-        'Megicode engineers custom AI agents, automated workflow pipelines, and intelligent API integrations for growing businesses and medical clinics. We deliver end-to-end multi-step task execution, CRM synchronization, and autonomous customer communication in 1 to 4 weeks, reducing operational labor costs by 40% to 70% with guaranteed 100% IP ownership.',
-      targetAudience: 'SMEs, medical clinics, service businesses, and sales teams drowning in repetitive manual operational tasks.',
-      deliveryScope: 'Custom Python/Node.js automation agents, Make/Zapier pipelines, CRM sync, WhatsApp/Email booking agents, and error alerts.',
-      roiBenchmark: '40% to 70% operational time saved, instant lead response under 60 seconds, 0 missed follow-ups.',
+        'Megicode engineers custom AI agents, automated workflow pipelines, and intelligent API integrations for growing businesses and medical clinics. We deliver end-to-end multi-step task execution, CRM synchronization, and autonomous customer communication in 1 to 4 weeks, reducing manual operational overhead with guaranteed 100% IP ownership.',
+      targetAudience:
+        'SMEs, medical clinics, service businesses, and sales teams drowning in repetitive manual operational tasks.',
+      deliveryScope:
+        'Custom Python/Node.js automation agents, Make/Zapier pipelines, CRM sync, WhatsApp/Email booking agents, and error alerts.',
+      roiBenchmark:
+        'Reduced manual busywork, instant lead response under 60 seconds, 0 missed follow-ups.',
       turnaround: '1–4 Weeks',
       ownership: '100% Custom Script & Workflow Account Transfer',
     },
@@ -770,7 +809,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'AI Automation Starter',
         price: '$900',
         timeline: '1–2 Weeks',
-        description: 'Single high-impact workflow automation connecting your CRM, email, forms, or calendars with error logging and alerts.',
+        description:
+          'Single high-impact workflow automation connecting your CRM, email, forms, or calendars with error logging and alerts.',
         deliverables: [
           '1 multi-step automated operational workflow',
           'CRM, form, or booking calendar integration',
@@ -785,7 +825,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'AI Business Growth',
         price: '$2,200',
         timeline: '2–4 Weeks',
-        description: '3–4 integrated autonomous AI agent workflows with LLM document parsing, WhatsApp/Email lead routing, and bi-directional CRM sync.',
+        description:
+          '3–4 integrated autonomous AI agent workflows with LLM document parsing, WhatsApp/Email lead routing, and bi-directional CRM sync.',
         deliverables: [
           '3–4 advanced autonomous business workflows',
           'AI document & lead data extraction/enrichment',
@@ -801,7 +842,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Enterprise Automation Suite',
         price: '$4,800+',
         timeline: '4–8 Weeks',
-        description: 'Enterprise-grade autonomous agent swarm, custom Python microservices, human-in-the-loop review portals, and high-volume processing.',
+        description:
+          'Enterprise-grade autonomous agent swarm, custom Python microservices, human-in-the-loop review portals, and high-volume processing.',
         deliverables: [
           'Autonomous multi-agent task execution system',
           'Custom Python/Node.js microservices & RPA connectors',
@@ -865,9 +907,12 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     answerCapsule: {
       definition:
         'Megicode provides fractional CTO leadership, technical architecture audits, and MVP roadmap advisory for startup founders and non-technical executives. We deliver actionable software scoping documents, technology stack evaluations, vendor code quality audits, and cost optimization plans in 1 to 3 weeks, preventing six-figure development mistakes and accelerating investor readiness.',
-      targetAudience: 'Non-technical founders, executive teams, and investors evaluating technical scope, feasibility, or vendor quality.',
-      deliveryScope: 'Technical architecture blueprints, MVP scope definition, tech stack selection, vendor code audits, and fractional CTO advisory.',
-      roiBenchmark: 'Prevent $50k+ in vendor rework and bad stack choices; accelerate investor pitch technical readiness.',
+      targetAudience:
+        'Non-technical founders, executive teams, and investors evaluating technical scope, feasibility, or vendor quality.',
+      deliveryScope:
+        'Technical architecture blueprints, MVP scope definition, tech stack selection, vendor code audits, and fractional CTO advisory.',
+      roiBenchmark:
+        'Prevent $50k+ in vendor rework and bad stack choices; accelerate investor pitch technical readiness.',
       turnaround: '1–3 Weeks',
       ownership: '100% Written Architecture Blueprints & Scoping Deliverables',
     },
@@ -876,7 +921,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Architecture & MVP Blueprint',
         price: '$400',
         timeline: '1 Week',
-        description: 'Comprehensive 1-on-1 advisory session resulting in a complete technical specification blueprint, stack recommendation, and budget plan.',
+        description:
+          'Comprehensive 1-on-1 advisory session resulting in a complete technical specification blueprint, stack recommendation, and budget plan.',
         deliverables: [
           'Detailed product architecture & data model blueprint',
           'Recommended technology stack & vendor evaluations',
@@ -891,7 +937,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Fractional CTO Sprint',
         price: '$1,800',
         timeline: '2–4 Weeks',
-        description: '4-week hands-on fractional CTO engagement guiding developer hiring, conducting code reviews, and leading architectural decisions.',
+        description:
+          '4-week hands-on fractional CTO engagement guiding developer hiring, conducting code reviews, and leading architectural decisions.',
         deliverables: [
           'Weekly technical sprint planning & lead architecture',
           'Code quality, security & repository reviews',
@@ -906,7 +953,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Technical Due Diligence',
         price: '$4,200+',
         timeline: '3–6 Weeks',
-        description: 'Comprehensive technical audit for investors, M&A, or high-stakes scaling initiatives evaluating codebase health and security.',
+        description:
+          'Comprehensive technical audit for investors, M&A, or high-stakes scaling initiatives evaluating codebase health and security.',
         deliverables: [
           'Full repository architecture & codebase audit',
           'Security vulnerability & compliance assessment',
@@ -966,9 +1014,12 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     answerCapsule: {
       definition:
         'Megicode engineers programmatic SEO engines, conversion rate optimization architectures, and B2B growth funnels for scaling software and service companies. We deliver technical site audits, automated landing page generation, semantic JSON-LD graphs, and analytics tracking in 2 to 6 weeks, driving 2x to 5x organic qualified pipeline growth and sustainable search authority.',
-      targetAudience: 'B2B SaaS companies, professional agencies, and eCommerce platforms looking to dominate organic search and AI citations.',
-      deliveryScope: 'Technical SEO audits, semantic JSON-LD graphs, programmatic landing page generation, GEO optimization, and conversion tracking.',
-      roiBenchmark: '2x to 5x increase in organic qualified leads, 100% technical audit health score, AI engine citations.',
+      targetAudience:
+        'B2B SaaS companies, professional agencies, and eCommerce platforms looking to dominate organic search and AI citations.',
+      deliveryScope:
+        'Technical SEO audits, semantic JSON-LD graphs, programmatic landing page generation, GEO optimization, and conversion tracking.',
+      roiBenchmark:
+        '2x to 5x increase in organic qualified leads, 100% technical audit health score, AI engine citations.',
       turnaround: '2–6 Weeks',
       ownership: '100% Full Content, Code & Analytics Property Transfer',
     },
@@ -977,7 +1028,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Technical SEO & GEO Sprint',
         price: '$650',
         timeline: '1–2 Weeks',
-        description: 'Deep technical audit, JSON-LD schema implementation, canonical URL normalization, and Core Web Vitals speed optimization.',
+        description:
+          'Deep technical audit, JSON-LD schema implementation, canonical URL normalization, and Core Web Vitals speed optimization.',
         deliverables: [
           'Complete technical crawler & indexability audit',
           'JSON-LD schema graph implementation (Organization, Service, FAQ)',
@@ -992,7 +1044,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Programmatic Growth Engine',
         price: '$2,200',
         timeline: '2–5 Weeks',
-        description: 'Scalable programmatic SEO architecture generating 50+ high-ranking landing pages, internal reverse-silo links, and CRO triggers.',
+        description:
+          'Scalable programmatic SEO architecture generating 50+ high-ranking landing pages, internal reverse-silo links, and CRO triggers.',
         deliverables: [
           'Programmatic Next.js page generation system',
           'Structured database-driven keyword page templates',
@@ -1007,7 +1060,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         name: 'Full Organic CRO Acceleration',
         price: '$4,800+',
         timeline: '4–8 Weeks',
-        description: 'End-to-end GEO & SEO search domination, conversion rate optimization, automated lead enrichment, and Looker Studio dashboards.',
+        description:
+          'End-to-end GEO & SEO search domination, conversion rate optimization, automated lead enrichment, and Looker Studio dashboards.',
         deliverables: [
           'Comprehensive programmatic SEO & GEO AI answer strategy',
           'A/B testing CRO framework with lead capture forms',

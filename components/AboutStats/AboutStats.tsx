@@ -54,13 +54,13 @@ const AboutStats = () => {
     },
     {
       iconSrc: '/icons/about-stats/global-reach.png',
-      number: '5+',
-      label: 'Countries Served',
+      number: '20+',
+      label: 'Universities Reached via CampusAxis',
     },
     {
       iconSrc: '/icons/about-stats/partnerships.png',
-      number: '10+',
-      label: 'Startups & Businesses Partnered',
+      number: '100%',
+      label: 'Client Code & IP Ownership',
     },
     {
       iconSrc: '/icons/about-stats/tools-mastered.png',
