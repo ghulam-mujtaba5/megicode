@@ -29,11 +29,6 @@ const Frame = ({ children }: FrameProps) => {
       aria-label="Megicode — Build, automate and fix without the cost of an in-house engineering team"
     >
       <div className={`${commonStyles.textContainer} ${themeStyles.textContainer}`}>
-        <span className={`${commonStyles.kicker} ${themeStyles.kicker}`}>
-          <span className={commonStyles.kickerDot} aria-hidden="true" />
-          On-demand product &amp; AI engineering
-        </span>
-
         {/* Static main headline — zero animation delay for instant reading & LCP */}
         <h1 id="welcome-heading" className={commonStyles.heroHeading}>
           <span className={`${commonStyles.heroTitle} ${themeStyles.heroHeadline}`}>
@@ -54,17 +49,6 @@ const Frame = ({ children }: FrameProps) => {
           You run your business. We handle the tech.
         </motion.p>
 
-        {/* Concrete scope clarifier */}
-        <motion.p
-          className={`${commonStyles.paragraph} ${themeStyles.paragraph}`}
-          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.32, delay: 0.1, ease: EASE }}
-        >
-          SaaS MVPs, AI workflows, and custom internal platforms — shipped in fixed-scope sprints
-          directly into your own Git repositories.
-        </motion.p>
-
         {/* Hero CTAs — crisp, immediate, high contrast */}
         <div className={commonStyles.heroActions}>
           <button
@@ -81,15 +65,6 @@ const Frame = ({ children }: FrameProps) => {
             See Our Work →
           </Link>
         </div>
-
-        <ul
-          className={`${commonStyles.trustStrip} ${themeStyles.trustStrip}`}
-          aria-label="Key delivery guarantees"
-        >
-          <li>136K+ active users on shipped flagship</li>
-          <li>100% client-owned code &amp; IP</li>
-          <li>Direct founder-led delivery</li>
-        </ul>
 
         {calendlyModal}
       </div>
