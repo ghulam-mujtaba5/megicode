@@ -335,7 +335,7 @@ const ServicesFrame = () => {
         whileInView="show"
         viewport={{ once: true }}
       >
-        <span className={`${commonStyles.eyebrow} ${t.eyebrow}`}>Services</span>
+        <span className={`${commonStyles.eyebrow} ${t.eyebrow}`}>How we can help</span>
 
         {/* Connector dots flanking the eyebrow label */}
         <div
@@ -356,10 +356,7 @@ const ServicesFrame = () => {
         </div>
 
         <h2 id="services-heading" className={`${commonStyles.sectionTitle} ${t.sectionTitle}`}>
-          What do you need help with?{' '}
-          <span className={`${commonStyles.titleAccent} ${t.titleAccent}`}>
-            Choose by business outcome.
-          </span>
+          What do you need help with?
         </h2>
       </motion.header>
 
@@ -395,9 +392,6 @@ const ServicesFrame = () => {
                     className={commonStyles.situationIconImage}
                     unoptimized
                   />
-                </span>
-                <span className={`${commonStyles.situationNumber} ${t.situationNumber}`}>
-                  {item.number}
                 </span>
               </span>
               <span className={`${commonStyles.situationBadge} ${t.situationBadge}`}>
