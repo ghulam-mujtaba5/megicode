@@ -10,7 +10,7 @@ import { useTheme } from '../../context/ThemeContext';
 import styles from './PipelineHero.module.css';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const BRIEF_TEXT = 'bookings · payments · AI';
+const BRIEF_TEXT = 'MVP · AI agents · fixes';
 const CYCLE_MS = 5400;
 const ENTRANCE_SETTLE_MS = 850;
 
@@ -504,8 +504,8 @@ export default function PipelineHero() {
             >
               <div className={styles.cardHeader}>
                 <span className={styles.dotLive} />
-                <span className={styles.cardTitle}>Your idea</span>
-                <span className={styles.cardMeta}>brief</span>
+                <span className={styles.cardTitle}>Your backlog</span>
+                <span className={styles.cardMeta}>scope</span>
               </div>
               <div className={styles.cardBody}>
                 <span className={styles.typedWrap}>
@@ -544,13 +544,13 @@ export default function PipelineHero() {
                 <span className={styles.agentLabel}>Megicode</span>
                 <span className={styles.agentChips}>
                   <span ref={chipDesignRef} className={styles.agentChip}>
-                    design
-                  </span>
-                  <span ref={chipBuildRef} className={styles.agentChip}>
                     build
                   </span>
-                  <span ref={chipAutomateRef} className={styles.agentChip}>
+                  <span ref={chipBuildRef} className={styles.agentChip}>
                     automate
+                  </span>
+                  <span ref={chipAutomateRef} className={styles.agentChip}>
+                    fix
                   </span>
                 </span>
               </motion.div>
@@ -569,9 +569,9 @@ export default function PipelineHero() {
                 <span ref={checkMvpRef} className={styles.checkDot}>
                   <CheckIcon />
                 </span>
-                <span className={styles.cardTitle}>SaaS MVP launched</span>
+                <span className={styles.cardTitle}>Product built</span>
               </div>
-              <div className={styles.monoLine}>auth · payments · AI layer</div>
+              <div className={styles.monoLine}>auth · billing · client Git repo</div>
             </FloatCard>
 
             <FloatCard
@@ -584,9 +584,9 @@ export default function PipelineHero() {
                 <span ref={checkAutoRef} className={styles.checkDot}>
                   <CheckIcon />
                 </span>
-                <span className={styles.cardTitle}>Booking automated</span>
+                <span className={styles.cardTitle}>Ops automated</span>
               </div>
-              <div className={styles.monoLine}>WhatsApp · Fri 10:30 · sync</div>
+              <div className={styles.monoLine}>AI agents · WhatsApp · CRM sync</div>
             </FloatCard>
 
             <FloatCard
@@ -596,7 +596,7 @@ export default function PipelineHero() {
               slotRef={scaleSlotRef}
             >
               <div className={styles.cardHeader}>
-                <span className={styles.cardTitle}>Scale</span>
+                <span className={styles.cardTitle}>Backlog cleared</span>
                 <span className={styles.cardMeta}>live</span>
               </div>
               <div className={styles.chart}>
@@ -619,7 +619,7 @@ export default function PipelineHero() {
                   );
                 })}
               </div>
-              <span className={styles.chartCaption}>Illustrative: +38% booked revenue</span>
+              <span className={styles.chartCaption}>Weekly ships · CI green</span>
             </FloatCard>
           </div>
         </div>

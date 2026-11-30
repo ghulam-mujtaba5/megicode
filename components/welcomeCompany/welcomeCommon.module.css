@@ -2,16 +2,15 @@
 
 .container {
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: center;
-  gap: clamp(20px, 3vw, 48px);
-  max-width: 1440px;
+  gap: clamp(24px, 3.4vw, 52px);
+  max-width: 1380px;
   margin: 0 auto;
-  padding: clamp(88px, 11vh, 120px) clamp(24px, 5vw, 72px) clamp(32px, 5vh, 64px);
+  padding: clamp(92px, 11vh, 118px) clamp(24px, 4.5vw, 64px) clamp(40px, 6vh, 64px);
   height: auto;
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: clamp(560px, 84svh, 740px);
   box-sizing: border-box;
 }
 
@@ -32,82 +31,105 @@
   z-index: 1;
 }
 
+/* ─── Hero eyebrow kicker ─────────────────────────────────────────────────── */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.kickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #22a06b;
+  flex-shrink: 0;
+}
+
 /* ─── Hero heading ────────────────────────────────────────────────────────── */
 .heroHeading {
-  margin: 0 0 4px;
+  margin: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
   overflow: visible;
-  padding-top: 4px;
 }
 
-/* Brand name container — overflow:hidden clips the shimmer sweep without touching letter descenders */
-.brandLine {
-  display: block;
-  line-height: 1;
-  overflow: hidden;
-  padding-bottom: 6px;
-}
-
-/* "Megi" — Poppins semi-bold, color from theme */
-.brandMegi {
-  font-family: var(--font-display), var(--font-body), sans-serif;
-  font-size: clamp(2.4rem, 5vw, 3.75rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1;
-}
-
-/* "code" — Poppins semi-bold, always brand blue */
-.brandCode {
-  font-family: var(--font-display), var(--font-body), sans-serif;
-  font-size: clamp(2.4rem, 5vw, 3.75rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1;
-  color: #4573df;
-}
-
-/* Outcome-first headline — the main h1 text (plan §3.1) */
+/* Outcome-first headline — static, crisp editorial proportions */
 .heroTitle {
   display: block;
   font-family: var(--font-display), var(--font-body), sans-serif;
-  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  font-size: clamp(2.15rem, 3.7vw, 3.2rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
   margin-top: 0;
-  padding-top: 4px;
-  max-width: 640px;
+  max-width: 620px;
   overflow: visible;
+}
+
+.heroTitleMuted {
+  opacity: 0.45;
+  font-weight: 600;
 }
 
 .heroTitleAccent {
   color: #4573df;
 }
 
-/* Value-proposition headline — sits inside the h1, below the brand line */
-.heroHeadline {
-  display: block;
+/* Smoothly revealed primary supporting line */
+.supportingLead {
   font-family: var(--font-display), var(--font-body), sans-serif;
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-  margin-top: 10px;
+  font-size: clamp(1.125rem, 1.65vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  margin: 1.15rem 0 0;
   max-width: 560px;
 }
 
 .paragraph {
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-size: clamp(0.96rem, 1.15vw, 1.05rem);
   font-weight: 400;
   font-family: var(--font-body), sans-serif;
-  line-height: 1.65;
-  margin: 1rem 0 0;
+  line-height: 1.6;
+  margin: 0.55rem 0 0;
   padding-bottom: 0;
   max-width: 540px;
+}
+
+.trustStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.trustStrip li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trustStrip li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.45;
 }
 
 /* Tagline: Elevate Your Business with AI-Driven Innovation */
@@ -168,21 +190,21 @@
   font-family: var(--font-body), sans-serif;
   font-size: 0.9375rem;
   font-weight: 600;
-  padding: 12px 26px;
-  border-radius: 100px;
+  padding: 11px 22px;
+  border-radius: 10px;
   text-decoration: none;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.005em;
   transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease,
-    background 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease;
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .heroPrimary:hover,
 .heroSecondary:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 /* Shimmer sweep effect */
@@ -240,13 +262,18 @@
     margin-inline: auto;
   }
 
+  .supportingLead,
   .paragraph {
-    margin: 1rem auto 0;
+    margin-inline: auto;
     text-align: center;
   }
 
-  .heroActions {
+  .heroActions,
+  .trustStrip {
     justify-content: center;
+  }
+
+  .heroActions {
     margin-top: 1.5rem;
   }
 }
@@ -266,18 +293,19 @@
     min-height: 0;
   }
 
+  .supportingLead,
   .paragraph {
     text-align: center;
     max-width: 100%;
   }
 
-  .heroHeadline,
   .heroTitle {
     text-align: center;
     max-width: 100%;
   }
 
-  .heroActions {
+  .heroActions,
+  .trustStrip {
     justify-content: center;
   }
 

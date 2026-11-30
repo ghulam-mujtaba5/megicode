@@ -6,7 +6,6 @@ import Image from 'next/image';
 
 import { motion, useReducedMotion } from 'framer-motion';
 
-import { useTheme } from '../../../context/ThemeContext';
 import styles from './ServiceIcon.module.css';
 
 interface IconMeta {
@@ -34,18 +33,9 @@ interface ServiceIconProps {
 }
 
 const ServiceIcon: React.FC<ServiceIconProps> = ({ slug, index = 0 }) => {
-  const { theme } = useTheme();
   const reduce = useReducedMotion();
-  const isDark = theme === 'dark';
 
   const { src, accent } = (slug && SVG_MAP[slug]) || FALLBACK;
-
-  const wrapStyle: React.CSSProperties = {
-    background: isDark
-      ? `linear-gradient(135deg, ${accent}22 0%, ${accent}0e 100%)`
-      : `linear-gradient(135deg, ${accent}16 0%, ${accent}08 100%)`,
-    borderColor: isDark ? `${accent}40` : `${accent}28`,
-  };
 
   const idle = reduce
     ? undefined
@@ -62,7 +52,6 @@ const ServiceIcon: React.FC<ServiceIconProps> = ({ slug, index = 0 }) => {
   return (
     <motion.span
       className={styles.iconWrap}
-      style={wrapStyle}
       aria-hidden="true"
       initial={reduce ? false : { scale: 0.6, opacity: 0, rotate: -8 }}
       whileInView={reduce ? undefined : { scale: 1, opacity: 1, rotate: 0 }}

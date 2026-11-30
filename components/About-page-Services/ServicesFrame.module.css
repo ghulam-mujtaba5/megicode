@@ -54,11 +54,9 @@
 }
 
 .situationIcon {
-  background: rgba(var(--situation-accent-rgb), 0.1);
-  border: 1px solid rgba(var(--situation-accent-rgb), 0.22);
-  box-shadow:
-    0 10px 22px rgba(var(--situation-accent-rgb), 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .situationNumber {

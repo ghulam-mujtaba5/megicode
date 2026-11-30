@@ -6,70 +6,57 @@
   z-index: 1;
 }
 
+.kicker {
+  color: #475569;
+}
+
 .paragraph {
   color: #475569;
 }
 
-.heroHeadline {
-  color: #1e293b;
-}
-
-.brandMegi {
+.supportingLead {
   color: #0f172a;
 }
 
-.brandCode {
-  color: #4573df;
+.heroHeadline {
+  color: #0f172a;
 }
 
-.tagline {
-  color: #444;
+.heroTitleAccent {
+  color: #2d4fa2;
 }
 
-.taglineAccent {
-  color: #4573df;
+.trustStrip {
+  color: #475569;
 }
 
-/* ─── Hero CTAs — light theme ─────────────────────────────────────────────── */
+/* ─── Hero CTAs — light theme (sharp, flat, high-contrast) ────────────────── */
 
-/* Primary: 3D pill — brand blue with depth shadow */
 .heroPrimary {
-  background: linear-gradient(135deg, #5a87e8 0%, #4573df 100%);
+  background: #4573df;
   color: #ffffff;
-  border: 1.5px solid transparent;
-  box-shadow:
-    0 5px 0 #1e3d9e,
-    0 8px 22px rgba(69, 115, 223, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: 1px solid #3b66cc;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 .heroPrimary:hover {
-  background: linear-gradient(135deg, #6a93ef 0%, #4f7ce8 100%);
-  box-shadow:
-    0 7px 0 #1e3d9e,
-    0 14px 32px rgba(69, 115, 223, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: #2d4fa2;
+  border-color: #2d4fa2;
+  box-shadow: 0 8px 20px rgba(45, 79, 162, 0.22);
 }
 .heroPrimary:active {
-  transform: translateY(3px) !important;
-  box-shadow:
-    0 2px 0 #1e3d9e,
-    0 4px 10px rgba(69, 115, 223, 0.25),
-    inset 0 2px 5px rgba(0, 0, 0, 0.12);
+  transform: translateY(0) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
 }
 
-/* Ghost pill — subtle brand-tinted outline */
 .heroSecondary {
-  background: rgba(69, 115, 223, 0.07);
-  color: #4573df;
-  border: 1.5px solid rgba(69, 115, 223, 0.32);
-  box-shadow:
-    0 2px 10px rgba(69, 115, 223, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 .heroSecondary:hover {
-  background: rgba(69, 115, 223, 0.12);
-  border-color: rgba(69, 115, 223, 0.58);
-  box-shadow:
-    0 4px 18px rgba(69, 115, 223, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }

@@ -3,7 +3,7 @@ import React from 'react';
 
 import Link from 'next/link';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 import { useTheme } from '../../context/ThemeContext';
 import { useCalendlyModal } from '../CalendlyModal';
@@ -19,52 +19,56 @@ type FrameProps = {
 
 const Frame = ({ children }: FrameProps) => {
   const { theme } = useTheme();
+  const reduceMotion = useReducedMotion();
   const themeStyles = theme === 'dark' ? darkStyles : styles;
   const [openCalendly, calendlyModal] = useCalendlyModal();
 
   return (
     <div
       className={`${commonStyles.container} ${theme === 'dark' ? darkStyles.darkContainer : styles.container}`}
-      aria-label="Megicode — AI software, automation, and SaaS MVPs for growing businesses"
+      aria-label="Megicode — Build, automate and fix without the cost of an in-house engineering team"
     >
-      <motion.div
-        className={`${commonStyles.textContainer} ${themeStyles.textContainer}`}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.35 }}
-      >
+      <div className={`${commonStyles.textContainer} ${themeStyles.textContainer}`}>
+        <span className={`${commonStyles.kicker} ${themeStyles.kicker}`}>
+          <span className={commonStyles.kickerDot} aria-hidden="true" />
+          On-demand product &amp; AI engineering
+        </span>
+
+        {/* Static main headline — zero animation delay for instant reading & LCP */}
         <h1 id="welcome-heading" className={commonStyles.heroHeading}>
-          {/* Outcome-first headline — the conversion h1 */}
-          <motion.span
-            className={`${commonStyles.heroTitle} ${themeStyles.heroHeadline}`}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.15, ease: EASE }}
-          >
-            AI software, automation &amp; SaaS MVPs{' '}
-            <span className={commonStyles.heroTitleAccent}>built for real business growth</span>
-          </motion.span>
+          <span className={`${commonStyles.heroTitle} ${themeStyles.heroHeadline}`}>
+            Build, automate and fix <span className={commonStyles.heroTitleMuted}>—</span>{' '}
+            <span className={`${commonStyles.heroTitleAccent} ${themeStyles.heroTitleAccent}`}>
+              without the cost of an in-house engineering team.
+            </span>
+          </span>
         </h1>
 
-        {/* Subheadline — who it's for and what they get */}
+        {/* Supporting line — enters smoothly right away with zero reading wait */}
         <motion.p
-          className={`${commonStyles.paragraph} ${themeStyles.paragraph}`}
-          initial={{ opacity: 0, y: 14 }}
+          className={`${commonStyles.supportingLead} ${themeStyles.supportingLead}`}
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3, ease: EASE }}
+          transition={{ duration: 0.32, delay: 0.05, ease: EASE }}
         >
-          Megicode helps founders, clinics, agencies, and growing businesses turn ideas, workflows,
-          and operations into launch-ready AI products, automation systems, and custom platforms.
+          You run your business. We handle the tech.
         </motion.p>
 
-        {/* Hero CTAs — interactive well under one second */}
-        <motion.div
-          className={commonStyles.heroActions}
-          initial={{ opacity: 0, y: 14 }}
+        {/* Concrete scope clarifier */}
+        <motion.p
+          className={`${commonStyles.paragraph} ${themeStyles.paragraph}`}
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.45, ease: EASE }}
+          transition={{ duration: 0.32, delay: 0.1, ease: EASE }}
         >
+          SaaS MVPs, AI workflows, and custom internal platforms — shipped in fixed-scope sprints
+          directly into your own Git repositories.
+        </motion.p>
+
+        {/* Hero CTAs — crisp, immediate, high contrast */}
+        <div className={commonStyles.heroActions}>
           <button
+            type="button"
             onClick={openCalendly}
             className={`${commonStyles.heroPrimary} ${themeStyles.heroPrimary}`}
           >
@@ -76,10 +80,19 @@ const Frame = ({ children }: FrameProps) => {
           >
             View Case Studies →
           </Link>
-        </motion.div>
+        </div>
+
+        <ul
+          className={`${commonStyles.trustStrip} ${themeStyles.trustStrip}`}
+          aria-label="Key delivery guarantees"
+        >
+          <li>136K+ active users on shipped flagship</li>
+          <li>100% client-owned code &amp; IP</li>
+          <li>Direct founder-led delivery</li>
+        </ul>
 
         {calendlyModal}
-      </motion.div>
+      </div>
 
       {children && <div className={commonStyles.visualContainer}>{children}</div>}
     </div>

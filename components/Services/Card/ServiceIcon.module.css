@@ -3,14 +3,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 84px;
-  height: 84px;
-  min-width: 84px;
-  border: 1.5px solid transparent;
-  border-radius: 22px;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
   overflow: visible;
   will-change: transform;
-  transition: box-shadow 0.35s ease;
 }
 
 /* Soft accent glow behind the icon — intensifies on card hover. */
@@ -44,10 +41,9 @@
 
 @media (max-width: 480px) {
   .iconWrap {
-    width: 68px;
-    height: 68px;
-    min-width: 68px;
-    border-radius: 17px;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
   }
 }
 
