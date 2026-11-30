@@ -321,43 +321,16 @@
 
 @media (max-width: 719px) {
   .section {
-    padding: 44px 16px;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   .inner {
-    width: 100%;
-  }
-
-  .head {
-    margin-bottom: 1.5rem;
-  }
-
-  .grid {
-    gap: 0;
+    width: min(100%, calc(100vw - 32px));
   }
 
   .card {
     min-height: auto;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    padding: 24px 0;
-    border-top: 1px solid var(--line-blueprint, #dce5f6);
-  }
-
-  .card:last-child {
-    border-bottom: 1px solid var(--line-blueprint, #dce5f6);
-  }
-
-  .cardFeatured {
-    border-left: 3px solid var(--brand-blue, #4573df);
-    padding-left: 16px;
-  }
-
-  .card:hover {
-    transform: none;
-    box-shadow: none;
   }
 
   .actions {

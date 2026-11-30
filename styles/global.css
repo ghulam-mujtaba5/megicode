@@ -342,10 +342,8 @@ body.dark {
 
 @media (max-width: 700px) {
   .service-hero-gradient {
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 2.5rem 1rem 1.75rem !important;
+    border-radius: 22px !important;
+    padding: 2.5rem 1rem !important;
   }
 
   .service-hero-gradient h1 {
@@ -365,24 +363,12 @@ body.dark {
   }
 }
 
-/* Mobile-specific viewport & client UX fixes */
+/* Mobile-specific viewport fixes */
 @media (max-width: 768px) {
-  html {
-    scroll-padding-top: 72px;
-    -webkit-tap-highlight-color: rgba(69, 115, 223, 0.14);
-  }
-
   body {
     /* Prevent mobile browser UI from creating layout shifts */
     position: relative;
     overflow-x: hidden;
-  }
-
-  /* Prevent iOS Safari auto-zoom when focusing form controls */
-  input,
-  textarea,
-  select {
-    font-size: max(16px, 1rem);
   }
 
   .page-container {

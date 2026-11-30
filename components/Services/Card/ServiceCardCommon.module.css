@@ -223,46 +223,17 @@
   gap: 0.65rem;
 }
 
-@media (max-width: 768px) {
-  .card {
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
-  }
-
-  .card::before,
-  .revealGlow,
-  .accentBar {
-    display: none !important;
-  }
-
-  .card:hover {
-    transform: none;
-  }
-
+@media (max-width: 480px) {
   .cardContent {
-    padding: 1.5rem 0.25rem;
+    padding: 1.5rem 1.25rem;
     gap: 1rem;
   }
 
-  .ctaRow {
-    min-height: 44px;
-  }
-}
-
-@media (max-width: 480px) {
-  .cardContent {
-    padding: 1.35rem 0;
-    gap: 0.9rem;
-  }
-
   .title {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 
   .description {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
   }
 }

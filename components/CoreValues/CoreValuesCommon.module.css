@@ -112,46 +112,23 @@
 
 @media (max-width: 768px) {
   .coreValuesSection {
-    padding: 4rem 16px;
-  }
-
-  .header {
-    margin-bottom: 2rem;
+    padding: 6rem 1.5rem;
   }
 
   .title {
-    font-size: 2rem;
+    font-size: 2.4rem;
   }
 
   .subtitle {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
   }
 
   .valuesGrid {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 1.5rem;
   }
 
   .valueCard {
-    padding: 1.5rem 0;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    backdrop-filter: none;
-    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
-  }
-
-  .valueCard:last-child {
-    border-bottom: 1px solid var(--line-blueprint, #dce5f6) !important;
-  }
-
-  .valueCard:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .iconWrapper {
-    margin-bottom: 1rem;
+    padding: 2rem;
   }
 }

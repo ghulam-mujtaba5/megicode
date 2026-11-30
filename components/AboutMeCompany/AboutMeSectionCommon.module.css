@@ -16,13 +16,10 @@
 
 @media (max-width: 768px) {
   .cardSurface {
-    width: 100%;
-    padding: 0 16px;
-    margin: 0;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    padding: 1.2rem 0.8rem;
+    margin-top: 1.2rem;
+    margin-bottom: 1.2rem;
+    border-radius: 13px;
   }
   .title {
     font-size: 1.5rem;
@@ -36,15 +33,12 @@
   .missionStatement {
     font-size: 1rem;
   }
-  .learnMore {
-    min-height: 44px;
-  }
 }
 
 @media (max-width: 480px) {
   .cardSurface {
-    padding: 0 16px;
-    border-radius: 0;
+    padding: 1rem 0.8rem;
+    border-radius: 9px;
   }
   .title {
     font-size: 1.14rem;
@@ -189,21 +183,21 @@
 
 @media (max-width: 576px) {
   .container {
-    padding: 36px 0;
+    padding: 40px 0;
   }
 
   .title {
-    font-size: 1.5rem;
+    font-size: 22px;
     margin-bottom: 10px;
-    padding-left: 0;
+    padding-left: 2%;
   }
 
   .description {
-    font-size: 1rem;
-    text-align: left;
+    font-size: 18px;
+    text-align: justify;
   }
 
   .aboutMeSection {
-    padding: 0;
+    padding: 25px 25px;
   }
 }

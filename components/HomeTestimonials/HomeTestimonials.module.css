@@ -244,34 +244,6 @@
 
 @media (max-width: 560px) {
   .section {
-    padding: 44px 16px;
-  }
-
-  .header {
-    margin-bottom: 1.5rem;
-  }
-
-  .grid {
-    gap: 0;
-  }
-
-  .card {
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    padding: 22px 0;
-    border-top: 1px solid var(--line-blueprint, #dce5f6);
-  }
-
-  .card:last-child {
-    border-bottom: 1px solid var(--line-blueprint, #dce5f6);
-  }
-
-  .outcomeChip,
-  .cta {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
+    padding: 48px 16px;
   }
 }

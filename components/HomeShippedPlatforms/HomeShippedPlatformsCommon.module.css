@@ -439,39 +439,15 @@
 
 @media (max-width: 560px) {
   .section {
-    padding: 48px 16px;
+    padding: 58px 16px 56px;
   }
 
   .header {
-    margin-bottom: 24px;
-  }
-
-  .grid {
-    gap: 0;
+    margin-bottom: 30px;
   }
 
   .card {
-    padding: 24px 0;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  .card::before,
-  .glow {
-    display: none;
-  }
-
-  .card + .card {
-    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
-  }
-
-  .analyticsLink,
-  .cta {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
+    padding: 22px;
   }
 
   .lightbox {

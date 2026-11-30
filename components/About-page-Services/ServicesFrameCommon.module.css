@@ -699,52 +699,27 @@
   }
 
   .section {
-    padding: 48px 16px 44px;
+    padding: 56px 4% 52px;
   }
   .sectionHead {
-    margin-bottom: 28px;
+    margin-bottom: 36px;
     gap: 10px;
   }
   .situationGrid {
     grid-template-columns: 1fr;
-    margin-top: 0;
-    gap: 0;
-  }
-  .situationCard {
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
-  }
-  .situationCard:last-child {
-    border-bottom: 1px solid var(--line-blueprint, #dce5f6) !important;
-  }
-  .situationCard::before,
-  .situationCard::after {
-    display: none;
-  }
-  .situationCard:hover {
-    transform: none;
+    margin-top: -12px;
+    gap: 10px;
   }
   .situationLink {
     min-height: 0;
-    padding: 20px 4px;
-  }
-
-  .bentoCard {
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
+    padding: 20px;
   }
 
   .cardInner {
-    padding: 20px 4px;
+    padding: 20px;
   }
   .cardInnerLarge {
-    padding: 20px 4px;
+    padding: 22px;
     gap: 13px;
   }
   .cardTitleFeatured {

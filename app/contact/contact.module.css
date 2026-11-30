@@ -373,31 +373,16 @@
   max-width: 100%;
 }
 
-/* Force mobile card constraints — flat borderless layout */
+/* Force mobile card constraints */
 @media (max-width: 767px) {
   .card {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     margin: 0 !important;
-    padding: 1rem 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    padding: 0.875rem !important;
     box-sizing: border-box !important;
     overflow: hidden;
-  }
-
-  .card + .card {
-    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
-    padding-top: 1.5rem !important;
-  }
-
-  .card:hover {
-    transform: none;
   }
 }
 
@@ -820,29 +805,21 @@
     overflow: hidden;
   }
   .faqSection {
-    padding: 1.5rem 16px 2rem;
+    padding: 2rem 1rem 1.5rem 1rem;
   }
   .faqContainer {
-    gap: 0;
-    padding: 0;
+    gap: 1.1rem;
+    padding: 0 0.5rem;
   }
   .faqItem {
-    padding: 0.75rem 0;
-    margin: 0;
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
-  }
-  .faqItem:last-child {
-    border-bottom: 1px solid var(--line-blueprint, #dce5f6) !important;
+    padding: 1.1rem 1rem 0.7rem 1rem;
+    margin: 0 0.2rem;
+    border-radius: 14px;
   }
   .faqQuestion {
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     font-weight: 700;
-    padding: 0.75rem 0;
-    min-height: 44px;
+    padding: 1rem 0.5rem 1rem 0.5rem;
   }
   .faqAnswer {
     padding-left: 1.2rem;
@@ -1375,7 +1352,7 @@
   }
 
   .card {
-    padding: 0.75rem 0;
+    padding: 1rem;
   }
 
   .formGrid {

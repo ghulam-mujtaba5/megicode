@@ -310,45 +310,12 @@
 
 @media (max-width: 768px) {
   .showcaseSection {
-    padding: 2.5rem 16px;
+    padding: 3rem 1rem;
   }
 
   .projectsGrid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .projectCard {
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    padding: 20px 0;
-    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
-  }
-
-  .projectCard:last-child {
-    border-bottom: 1px solid var(--line-blueprint, #dce5f6) !important;
-  }
-
-  .projectCard:hover,
-  .projectCard:focus-within {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .imageContainer {
-    border-radius: 12px;
-  }
-
-  .projectContent {
-    padding: 1rem 0 0;
-  }
-
-  .detailLink {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
   }
 
   .offerPrimary,

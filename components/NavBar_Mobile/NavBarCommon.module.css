@@ -20,10 +20,9 @@
   box-sizing: border-box;
 }
 .navBar {
-  position: fixed;
-  top: 0;
-  right: 0;
-  z-index: 95;
+  position: absolute;
+  top: 0px;
+  right: 0px;
   font-family: var(--font-body), sans-serif;
   display: none; /* Initially hide the navbar */
   font-size: 22px;
@@ -41,64 +40,52 @@
   padding: 0;
   margin: 0;
 }
-/* Menu toggle button — 44x44 accessible touch target */
+/* Menu toggle button */
 .menuToggle {
-  width: 44px;
-  height: 44px;
-  position: fixed;
-  top: calc(14px + env(safe-area-inset-top));
-  right: 14px;
+  margin-top: 10px;
+  width: 30px;
+  height: 30px;
+  position: relative;
+  top: 25px;
+  right: 30px;
   transform: rotate(0deg);
-  transition:
-    transform 0.35s ease,
-    background-color 0.2s ease;
+  transition: 0.5s ease-in-out;
   cursor: pointer;
-  z-index: 98; /* Ensure the button is above the menu list */
-  background: color-mix(in srgb, var(--surface-card, #ffffff) 85%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--line-blueprint, #dce5f6);
-  border-radius: 12px;
+  z-index: 4; /* Ensure the button is above the menu list */
+  background-color: transparent; /* Background color of the button */
+  border: none; /* Remove default border */
   outline: none;
-  padding: 0;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-}
-
-[data-theme='dark'] .menuToggle {
-  background: color-mix(in srgb, var(--surface-card, #1d222b) 85%, transparent);
-  border-color: var(--line-blueprint, #2c3648);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 /* Styles for the hamburger icon lines */
 .menuIcon {
   display: block;
   position: absolute;
-  height: 2.5px;
-  width: 22px;
-  border-radius: 2px;
+  margin-top: 3px;
+  height: 3px;
+  width: 100%;
+  border-radius: 1px;
   opacity: 1;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
   transition: 0.25s ease-in-out;
 }
 
 /* Hamburger icon styles */
 .menuIcon:nth-child(1) {
-  top: 13px;
+  top: 0px;
 }
 
 .menuIcon:nth-child(2) {
-  top: 20px;
+  top: 9px;
 }
 
 .menuIcon:nth-child(3) {
-  top: 27px;
+  top: 18px;
 }
 /* Open state styles for the hamburger icon */
 .menuToggle.open .menuIcon:nth-child(1) {
-  top: 20px;
-  transform: translateX(-50%) rotate(135deg);
+  top: 8px;
+  transform: rotate(135deg);
 }
 
 .menuToggle.open .menuIcon:nth-child(2) {
@@ -106,41 +93,38 @@
 }
 
 .menuToggle.open .menuIcon:nth-child(3) {
-  top: 20px;
-  transform: translateX(-50%) rotate(-135deg);
+  top: 8px;
+  transform: rotate(-135deg);
 }
 
 /* Styles for the menu container */
 .menuContainer {
-  position: fixed;
-  margin-top: 0;
-  margin-right: 0;
-  padding-top: 54px;
-  padding-bottom: 10px;
-  top: calc(14px + env(safe-area-inset-top));
-  right: 14px;
+  position: absolute;
+  margin-top: 12px; /* for postion */
+  margin-right: 12px;
+
+  padding-top: 42px;
+  padding-bottom: 8px; /* f0r top and bottom empty space */
+  top: 0;
+  right: 0;
   height: auto;
-  max-height: calc(100dvh - 32px);
-  width: min(250px, calc(100vw - 28px));
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
-  border-radius: 16px;
-  overflow-y: auto;
+  width: min(224px, calc(100vw - 24px));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
   transition:
     opacity 0.3s ease,
     transform 0.3s ease;
   opacity: 0;
   transform: translateX(10px);
   pointer-events: none;
-  z-index: 97;
+  z-index: 3;
 }
 
 /* Styles for individual menu items */
 .menuItem {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 18px;
-  font-size: 0.98rem;
+  padding: 7px 16px;
+  font-size: 0.96rem;
   line-height: 1.35;
   transition:
     background-color 0.3s ease,
