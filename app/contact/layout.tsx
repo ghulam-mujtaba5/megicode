@@ -33,7 +33,7 @@ export default function ContactLayout({ children }: { children: React.ReactNode 
     {
       question: 'What are your pricing models?',
       answer:
-        'Megicode publishes clear starting prices for MVP Roadmaps, AI Automation, Clinic AI Receptionist setup, AI SaaS MVP builds, custom platforms, and monthly support. Roadmaps are paid upfront, automation and clinic setups usually start with 60% upfront, and larger builds use milestone-based pricing after scope approval.',
+        'Every engagement starts with a free introductory call. Megicode publishes clear starting prices for AI Automation, AI SaaS MVP builds, custom platforms, MVP roadmaps, and monthly support. Roadmap sprints are paid upfront, automation setups usually start with 60% upfront, and larger builds use milestone-based pricing after scope approval.',
     },
   ]);
 

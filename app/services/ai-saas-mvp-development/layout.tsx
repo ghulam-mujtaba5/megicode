@@ -58,12 +58,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     category: 'AI Development',
     offers: [
       {
-        name: 'MVP Roadmap',
+        name: 'Free Introductory Call',
         description:
-          'Feature scope, architecture, build sequence, AI feature planning, budget logic, and launch roadmap.',
-        price: '400',
+          'Complimentary 20-30 minute discovery call to clarify MVP scope, AI feasibility, timeline, and budget range before building.',
+        price: '0',
         priceCurrency: 'USD',
-        deliveryTime: '1-2 weeks',
+        deliveryTime: '20-30 minutes',
       },
       {
         name: 'Lean AI SaaS MVP',

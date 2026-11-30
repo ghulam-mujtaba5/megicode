@@ -7,19 +7,18 @@ import PricingPageClient from './PricingPageClient';
 export const metadata = {
   title: 'Pricing | Megicode AI Automation, SaaS MVPs & Business Platforms',
   description:
-    'Transparent starting prices for Megicode AI automation, clinic AI receptionist, SaaS MVP, custom platform, roadmap, and monthly support packages.',
+    'Transparent starting prices for Megicode AI automation, SaaS MVP, custom platform, roadmap, and monthly support packages—starting with a free introductory call.',
   keywords: [
     'Megicode pricing',
     'AI automation pricing',
     'AI SaaS MVP development cost',
-    'clinic AI receptionist pricing',
     'custom business platform pricing',
     'MVP roadmap pricing',
   ],
   openGraph: {
     title: 'Megicode Pricing',
     description:
-      'Clear starting prices for AI automation, SaaS MVPs, clinic AI receptionist systems, and custom business platforms.',
+      'Clear starting prices for AI automation, SaaS MVPs, and custom business platforms—starting with a free introductory call.',
     url: 'https://www.megicode.com/pricing',
     siteName: 'Megicode',
     images: [
@@ -35,7 +34,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Megicode Pricing',
     description:
-      'Transparent starting prices for AI automation, SaaS MVPs, clinic AI receptionist systems, and custom platforms.',
+      'Transparent starting prices for AI automation, SaaS MVPs, and custom platforms—starting with a free introductory call.',
     images: ['/meta/twitter-card.png'],
   },
   alternates: {

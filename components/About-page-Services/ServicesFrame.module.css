@@ -10,9 +10,10 @@
 
 /* ─── Section header ──────────────────────────────────────────────────────── */
 .eyebrow {
-  background: rgba(69, 115, 223, 0.09);
+  background: transparent;
   color: #4573df;
-  border: 1px solid rgba(69, 115, 223, 0.16);
+  border: none;
+  padding: 0;
 }
 
 .sectionTitle {

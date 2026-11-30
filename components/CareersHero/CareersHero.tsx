@@ -41,7 +41,7 @@ const CareersHero: React.FC = () => {
             </p>
             <div className={common.stats}>
               <div className={common.stat}>
-                <span className={common.statNumber}>15K+</span>
+                <span className={common.statNumber}>136K+</span>
                 <span className={common.statLabel}>Active Platform Users</span>
               </div>
               <div className={common.stat}>

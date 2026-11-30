@@ -1,108 +1,92 @@
-# Project: Megicode Technical SEO, GEO & CRO Overhaul
+# Project: MegiCode Cold Outreach Deliverability & Zoho Mail Outbox Automation
 
 ## Architecture
-- **Framework**: Next.js 16 (App Router) + React 19 + TypeScript + CSS Modules / Tailwind.
-- **Core Modules**:
-  - `lib/metadata.ts`: Centralized canonical URL formatting, OpenGraph metadata, and JSON-LD schema generators (Organization, WebSite, ProfessionalService, Service, FAQPage, BreadcrumbList, Founder Person, AggregateRating, CreativeWork).
-  - `app/layout.tsx`: Root layout injecting global JSON-LD graph (`Organization`, `WebSite` with `SearchAction`, `ProfessionalService`, `ItemList`).
-  - `app/services/`: 9 Service landing pages (including 3 Core Money Pages) with shared sections in `ServiceDetailSections.tsx`, copy in `servicePageCopy.ts`, and individual server `layout.tsx` / client `page.tsx`.
-  - `app/insights/`: 51 Insight articles with dynamic SSG/ISR rendering, TOC, reading progress, FAQ accordion, author card, and `ServiceLinkFunnel.tsx`.
-  - `components/StickyCta/`: Universal sticky strategy consultation bar triggering `CalendlyModal`.
-  - `app/contact/`: Lead capture form with dynamic URL query parameter binding (`?service=`).
-  - `scripts/seo-engine/`: Audit crawler (`audit-crawler.ts`), GSC ingest (`gsc-ingest.ts`), task sprint generator (`task-generator.ts`), Looker exporter (`export-looker.ts`).
+
+- **Environment**: Python 3.12 + `dnspython 2.8.0` + `email_validator 2.2.0` on Windows 11.
+- **Pipeline Data**: `e:\megicode\outreach\pipelines\`
+  - `campaign_today_35.csv` (Batch 1: Leads 1–35)
+  - `campaign_tomorrow_35.csv` (Batch 2: Leads 36–70)
+  - `campaign_batch3_tomorrow_35.csv` (Batch 3: Leads 71–105)
+  - `master_pipeline.json` (Unified 170-lead CRM registry)
+  - `dispatch_state.json` (Outbox dispatch tracking engine)
+- **Email Verification Engine**: `e:\megicode\outreach\scripts\verify_recipients.py`
+  - Multi-tier deliverability checking: RFC 5322 syntax validation, resilient DNS MX resolution (Google/Cloudflare DNS), RFC 7505 Null MX detection, and adaptive pre-flight SMTP banner probing with ISP egress protection.
+- **Zoho Mail Outbox Scheduling Engine**:
+  - Chrome DevTools MCP attached to active authenticated Webmail session for `ghulam@megicode.tech` on Page 45 (`https://mail.zoho.com/zm/#mail/folder/outbox`).
+  - Native "Send Later" DOM interaction pipeline using verified React component testids:
+    `new-btn-opt` (Compose) → `com_To_field` (Recipient) → `input[placeholder="Subject"]` (Subject) → `iframe.ze_area` (Body) → `com_send_later` (Schedule modal) → `presetDateList` / `custom` (Timer) → `com_schrec_send` ("Schedule and Send").
+- **Copy Standard**: Gemini Argon 4-Pillar Zero-Dollar Audit standard with mandatory proof anchors (**The Aesthetics Place** `aestheticsplace.pk` and **CampusAxis** `campusaxis.pk`) with ZERO explicit price quotes.
 
 ---
 
 ## Feature Inventory
-Every requirement from ORIGINAL_REQUEST.md is inventoried and assigned to a milestone:
 
-| # | Feature | Description | Milestone | Source |
-|---|---------|-------------|-----------|--------|
-| F1 | Canonical & Redirect Health | Normalize all URLs to `https://www.megicode.com` without trailing slash; fix `/results` redirect discrepancy; 0 redirect chains | M1 | ORIGINAL_REQUEST §R2 |
-| F2 | Schema Graph Unification | Unify `@id` URIs across `Organization`, `WebSite`, `ProfessionalService`, and `ArticleSchema`; add founder `Person` schema to `/about` and root `Organization` | M1 | ORIGINAL_REQUEST §R2 |
-| F3 | Service Schema & FAQPage Consolidation | Remove duplicate `ServiceSchema` on all 9 service pages; inject validated `faqJsonLd()` in all service layouts; add BreadcrumbList on `/privacy-policy`; clean passthrough `services/layout.tsx` | M1 | ORIGINAL_REQUEST §R2 |
-| F4 | Comprehensive SEO Audit Suite | Expand `audit-crawler.ts` to dynamically audit all public routes and enforce 100% health score in `npm run seo:audit` | M1 | ORIGINAL_REQUEST §Acceptance Criteria |
-| F5 | 40-60 Word Direct Definition Capsules | Embed high-density entity definition blocks answering exact service scope, target audience, and ROI metrics on all 9 service pages | M2 | ORIGINAL_REQUEST §R1 |
-| F6 | Transparent Pricing & Timeline Benchmarks | Render interactive USD pricing cards ($400 - $12,000+) and turnaround benchmarks (1-2 wks, 4-8 wks, 6-10 wks) on all service landing pages | M2 | ORIGINAL_REQUEST §R1 |
-| F7 | Structured Comparison Matrices | Embed responsive comparison matrices (Megicode vs Agency vs Freelancers vs In-House) across all service landing pages | M2 | ORIGINAL_REQUEST §R1 |
-| F8 | Deterministic 51-Article Reverse-Silo Matrix | Refactor `ServiceLinkFunnel.tsx` to deterministically channel 100% of 51 insight articles into the 3 core money pages | M3 | ORIGINAL_REQUEST §R3 |
-| F9 | Dynamic Sidebar & Mid-Article Funnel Callouts | Inject category-matched money page recommendation cards in article sidebar and mid-article contextual callout banners | M3 | ORIGINAL_REQUEST §R3 |
-| F10 | Universal High-Ticket Sticky Strategy Bar | Upgrade `StickyCta` into a universal desktop & mobile strategy consultation bar triggering `CalendlyModal` | M4 | ORIGINAL_REQUEST §R4 |
-| F11 | Inbound Lead Form Query Parameter Binding | Add `useSearchParams` hook on `/contact` to automatically pre-select services from inbound funnel links | M4 | ORIGINAL_REQUEST §R4 |
-| F12 | Full Build & E2E Validation | Verify `npm run seo:audit` (100% score), `npm run build` (110 static routes, exit code 0), and 0 broken links/redirects | M5 | ORIGINAL_REQUEST §Acceptance Criteria |
+| #   | Feature                                              | Description                                                                                                                                                                                               | Milestone | Source                                |
+| --- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------- |
+| F1  | Automated Email Verification Script                  | Standalone Python CLI (`verify_recipients.py`) performing RFC syntax check, DNS MX resolution, and pre-flight SMTP probe; supports `--csv`, `--annotate-csv`, `--export-deliverable`, and `--json-report` | M6        | ORIGINAL_REQUEST §R2                  |
+| F2  | Pipeline Deliverability Audit & Filtering            | Full deliverability evaluation across Batch 1, Batch 2, and Batch 3; flags invalid mailboxes and creates clean deliverable rosters to protect `megicode.tech` domain reputation                           | M6        | ORIGINAL_REQUEST §R2                  |
+| F3  | PlaceCo Bounced Lead Investigation & Recovery        | Discovered root cause of `550 NoSuchUser` (`sarah@placeco.co`); recovered verified published corporate address `info@placeco.co`; updated salutation to PlaceCo Leadership Team                           | M7        | ORIGINAL_REQUEST §R3                  |
+| F4  | PlaceCo Pipeline Parity Synchronization              | Update `campaign_today_35.csv`, `master_pipeline.json`, and `dispatch_state.json` to reflect verified `info@placeco.co` contact details and reset status for scheduling                                   | M7        | ORIGINAL_REQUEST §R3                  |
+| F5  | Zoho Mail Outbox Send Later Scheduling (Batch 1)     | Queue all remaining Batch 1 leads (Leads 12–35) and recovered PlaceCo lead into Zoho Mail Outbox with valid Send Later timestamps at progressive intervals                                                | M8        | ORIGINAL_REQUEST §R1                  |
+| F6  | Gemini Argon 4-Pillar Copy & Proof Anchor Compliance | Ensure all scheduled outreach messages strictly adhere to the 4-pillar zero-dollar audit structure with Aesthetics Place and CampusAxis anchors and 0 explicit price quotes                               | M8        | ORIGINAL_REQUEST §R1                  |
+| F7  | Batch 3 Preparation & Alignment                      | Review Batch 3 (`campaign_batch3_tomorrow_35.csv`), add missing CampusAxis proof anchors to Touch 3, and ensure readiness for next-day Outbox queueing                                                    | M9        | ORIGINAL_REQUEST Note from user       |
+| F8  | End-to-End Outreach Pipeline Verification            | Final verification across all pipeline files, Outbox delivery countdown timers (`SCO`), and bijectivity check between CSV, JSON, and live webmail state                                                   | M9        | ORIGINAL_REQUEST §Acceptance Criteria |
 
 ---
 
 ## Milestones
 
-| # | Name | Scope | Dependencies | Status |
-|---|------|-------|-------------|--------|
-| M1 | Technical SEO & Schema Graph Infrastructure | Unify JSON-LD graph, fix duplicate service schemas, inject FAQPage on service pages, add Founder Person schema, fix `/privacy-policy` breadcrumbs, resolve redirect discrepancies, dynamic `audit-crawler.ts`, passthrough `services/layout.tsx` | none | DONE |
-| M2 | GEO & AI Answer Capsules on Service Pages | Add 40-60 word Answer Capsules, Pricing/Timeline Benchmarks ($400-$12k), and Comparison Matrices in `ServiceDetailSections.tsx` and all 9 service pages | M1 | DONE |
-| M3 | Reverse-Silo Link Equity & Article Funneling | Refactor `ServiceLinkFunnel.tsx` with deterministic 51-article mapping to 3 core money pages; dynamic sidebar & mid-article callouts in `app/insights/[id]/page.tsx` | M1 | PLANNED |
-| M4 | High-Ticket B2B Conversion Optimization | Upgrade `StickyCta` to Universal Strategy Bar with Calendly integration across routes; URL param binding on `/contact` | M2, M3 | PLANNED |
-| M5 | Final E2E Audit, Build & Hardening | Run automated SEO audit across all routes, verify 110 static routes build with 0 errors, execute adversarial verification | M1, M2, M3, M4 | PLANNED |
+| #   | Name                                            | Scope                                                                                                                                                                                    | Dependencies | Status      |
+| --- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |
+| M6  | Automated Email Verification Engine & Audit     | Deploy `verify_recipients.py` CLI tool, execute syntax/MX verification on Batch 1, Batch 2, and Batch 3, generate annotated CSVs, and isolate deliverable leads                          | none         | DONE        |
+| M7  | PlaceCo Lead Recovery & Pipeline Parity         | Recover PlaceCo contact to `info@placeco.co`, update `campaign_today_35.csv`, `master_pipeline.json`, and `dispatch_state.json`, and prepare for outbox scheduling                       | M6           | DONE        |
+| M8  | Zoho Mail Outbox Send Later Execution (Batch 1) | Queue remaining Batch 1 leads (Leads 12–35 + PlaceCo) in Zoho Mail Outbox via Send Later, ensure 100% Argon copy compliance with proof anchors and 0 price quotes, and record timestamps | M6, M7       | IN_PROGRESS |
+| M9  | Batch 3 Alignment & Comprehensive E2E Gate      | Align Batch 3 copy, audit live Zoho Outbox queue state and delivery timers, verify pipeline synchronization, and obtain final gate approvals                                             | M8           | PLANNED     |
 
 ---
 
 ## Interface Contracts
 
-### Schema & Metadata Contract (`lib/metadata.ts`)
-```ts
-export function canonicalUrl(path: string): string;
-export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>): object;
-export function founderPersonJsonLd(): object;
-export function serviceJsonLd(opts: {
-  name: string;
-  description: string;
-  path: string;
-  serviceType?: string;
-  offers?: Array<{ name: string; price: number | string; priceCurrency: string; description: string; deliveryTime?: string }>;
-}): object;
-export function faqJsonLd(questions: Array<{ q: string; a: string }>): object;
-export function professionalServiceJsonLd(): object;
+### Email Verification CLI Contract (`scripts/verify_recipients.py`)
+
+```bash
+python scripts/verify_recipients.py --email "<email1>,<email2>"
+python scripts/verify_recipients.py --csv <input_csv> --annotate-csv <annotated_csv> --export-deliverable <clean_csv> --json-report <report_json> [--skip-smtp] [--timeout 3.0]
 ```
 
-### Reverse-Silo Funnel Contract (`components/Article/ServiceLinkFunnel.tsx`)
-```ts
-export type CoreMoneyPage = 
-  | '/services/ai-automation-agents'
-  | '/services/ai-saas-mvp-development'
-  | '/services/custom-web-development';
+Outputs standard deliverability categories:
 
-export interface ServiceFunnelTarget {
-  title: string;
-  href: CoreMoneyPage;
-  tagline: string;
-  description: string;
-  cta: string;
-  badge: string;
-  contactServiceParam: 'ai-automation-agents' | 'lean-ai-saas-mvp' | 'starter-business-platform';
+- `DELIVERABLE` (Status: `DELIVERABLE_MX_ACTIVE` or `DELIVERABLE_SMTP_CONFIRMED`)
+- `RISKY/CATCH_ALL` (Status: `RISKY_CATCH_ALL`)
+- `UNDELIVERABLE/INVALID` (Status: `UNDELIVERABLE_NXDOMAIN`, `UNDELIVERABLE_NO_MX`, `UNDELIVERABLE_NULL_MX`, `INVALID_SYNTAX`)
+- `UNVERIFIABLE_TIMEOUT` (Status: `UNVERIFIABLE_TIMEOUT`)
+
+### Pipeline Schema Contract (`campaign_today_35.csv` & `master_pipeline.json`)
+
+```json
+{
+  "id": "MEGI-LEAD-2026-001",
+  "company": "PlaceCo",
+  "decision_maker": {
+    "name": "PlaceCo Leadership Team",
+    "email": "info@placeco.co",
+    "verified": true,
+    "recovery_note": "Recovered from live website https://placeco.co/about replacing bounced sarah@placeco.co"
+  },
+  "status": "scheduled_outbox",
+  "scheduled_time": "2026-11-10T13:08:00+05:00"
 }
-
-export function getServiceForArticle(slugOrId: string, category: string, tags?: string[]): ServiceFunnelTarget;
-```
-
-### GEO Service Sections Contract (`app/services/ServiceDetailSections.tsx`)
-```ts
-export function ServiceAnswerCapsule(props: { slug: string; copy: any; theme?: string }): JSX.Element;
-export function ServicePricingBenchmarks(props: { slug: string; theme?: string; onConsultationClick?: () => void }): JSX.Element;
-export function ServiceComparisonMatrix(props: { slug: string; theme?: string }): JSX.Element;
 ```
 
 ---
 
 ## Code Layout
-- `lib/metadata.ts` — Metadata and Schema Generators
-- `app/layout.tsx` — Global root layout and knowledge graph
-- `app/about/layout.tsx` — About page schema (BreadcrumbList + Founder Person)
-- `app/privacy-policy/layout.tsx` — Privacy Policy layout with BreadcrumbList
-- `app/services/ServiceDetailSections.tsx` — Shared GEO sections (Answer Capsule, Pricing, Matrix)
-- `app/services/servicePageCopy.ts` — Copy definitions including 40-60 word definition blocks
-- `app/services/[slug]/layout.tsx` — Service server layout with BreadcrumbList, Service, and FAQPage JSON-LD
-- `app/services/[slug]/page.tsx` — Service client page rendering hero, GEO sections, process, deliverables, FAQs
-- `components/Article/ServiceLinkFunnel.tsx` — Deterministic reverse-silo funnel component
-- `app/insights/[id]/page.tsx` — Insight article detail page with sidebar & mid-article callouts
-- `components/StickyCta/StickyCta.tsx` & `StickyCta.module.css` — Universal B2B strategy bar
-- `app/contact/page.tsx` — Contact form with URL query parameter binding
-- `scripts/seo-engine/audit-crawler.ts` — Automated dynamic SEO audit crawler
+
+- `e:\megicode\outreach\scripts\verify_recipients.py` — Email Verification CLI & Engine
+- `e:\megicode\outreach\pipelines\campaign_today_35.csv` — Batch 1 Active Campaign Leads
+- `e:\megicode\outreach\pipelines\campaign_tomorrow_35.csv` — Batch 2 Campaign Leads
+- `e:\megicode\outreach\pipelines\campaign_batch3_tomorrow_35.csv` — Batch 3 Campaign Leads
+- `e:\megicode\outreach\pipelines\master_pipeline.json` — Master Pipeline 170-Lead Registry
+- `e:\megicode\outreach\pipelines\dispatch_state.json` — Outbox Dispatch State Tracking
+- `e:\megicode\outreach\pipelines\logs\zoho_webmail_dispatch.log` — Live Webmail Audit Log
+- `e:\megicode\outreach\GEMINI_ARGON_4_PILLAR_CAMPAIGN_MATRIX.md` — 4-Pillar Copy & Proof Standard

@@ -33,7 +33,8 @@ const Frame = ({ children }: FrameProps) => {
         <h1 id="welcome-heading" className={commonStyles.heroHeading}>
           <span className={`${commonStyles.heroTitle} ${themeStyles.heroHeadline}`}>
             <span className={commonStyles.headlineLine}>
-              Build, automate and fix <span className={commonStyles.heroTitleMuted}>—</span>
+              Build, automate and fix&nbsp;
+              <span className={commonStyles.heroTitleMuted}>—</span>
             </span>
             <span className={`${commonStyles.heroTitleAccent} ${themeStyles.heroTitleAccent}`}>
               without the cost of an <span className={commonStyles.noBreak}>in-house</span>{' '}

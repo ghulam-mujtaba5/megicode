@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense } from 'react';
+import React from 'react';
 
 import dynamic from 'next/dynamic';
 
@@ -9,6 +9,7 @@ import { breadcrumbJsonLd, serviceJsonLd } from '@/lib/metadata';
 
 import LoadingAnimation from '@/components/LoadingAnimation/LoadingAnimation';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
+import ServicesHero from '@/components/Services/Hero/ServicesHero';
 
 import Footer from '../../components/Footer/Footer';
 import ThemeToggleIcon from '../../components/Icon/sbicon';
@@ -16,9 +17,6 @@ import NewNavBar from '../../components/NavBar_Desktop_Company/NewNavBar';
 import NavBarMobile from '../../components/NavBar_Mobile/NavBar-mobile';
 import { useTheme } from '../../context/ThemeContext';
 
-const ServicesHero = dynamic(() => import('../../components/Services/Hero/ServicesHero'), {
-  loading: () => <LoadingAnimation size="medium" />,
-});
 const ServiceCard = dynamic(() => import('../../components/Services/Card/ServiceCard'), {
   loading: () => <LoadingAnimation size="medium" />,
 });
@@ -55,7 +53,6 @@ const services = [
 const coreServices = [
   {
     slug: 'ai-automation-agents',
-    badge: 'Lead automation',
     title: 'AI Automation & Agents',
     description:
       'Automate repetitive business work using AI chatbots, WhatsApp flows, CRMs, booking systems, and workflow agents that save time and capture more leads.',
@@ -68,32 +65,24 @@ const coreServices = [
     techs: ['Python', 'OpenAI', 'n8n', 'Zapier', 'Node.js'],
     ctaText: 'Automate My Leads',
     href: '/services/ai-automation-agents',
-    bestFor: 'Teams losing leads, time, and follow-ups to manual work',
-    result: 'Capture, qualify, reply, book, and follow up without staff chasing every task.',
-    path: ['Map workflow', 'Build agent', 'Connect tools'],
   },
   {
     slug: 'ai-saas-mvp-development',
-    badge: 'AI product build',
-    title: 'AI SaaS & MVP Development',
+    title: 'AI SaaS, MVP & Product Development',
     description:
-      'Turn your AI product idea into a launch-ready MVP with auth, dashboard, database, payments, AI features, admin panel, and deployment.',
+      'Turn your product idea into a launch-ready SaaS or AI MVP — complete with product architecture, auth, dashboard, database, payments, AI features, and deployment.',
     features: [
+      'End-to-End Product Development',
       'Auth & User Management',
       'AI Feature Integration',
-      'Payment Systems',
-      'Admin Dashboard',
+      'Payments & Admin Dashboard',
     ],
     techs: ['Next.js', 'OpenAI', 'Python', 'PostgreSQL', 'Stripe'],
     ctaText: 'Plan My AI MVP',
     href: '/services/ai-saas-mvp-development',
-    bestFor: 'Founders turning an AI idea into a real SaaS MVP',
-    result: 'Get the right product architecture, AI features, dashboard, and launch plan.',
-    path: ['Roadmap', 'MVP build', 'Launch'],
   },
   {
     slug: 'custom-web-development',
-    badge: 'Business platform',
     title: 'Custom Web Apps & Business Platforms',
     description:
       'Build portals, dashboards, booking systems, CRMs, and management platforms tailored to your business operations.',
@@ -106,9 +95,6 @@ const coreServices = [
     techs: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'TypeScript'],
     ctaText: 'Build My Platform',
     href: '/services/custom-web-development',
-    bestFor: 'Businesses replacing spreadsheets, manual admin, and scattered tools',
-    result: 'Turn daily operations into one clear platform your team can actually use.',
-    path: ['Model process', 'Build portal', 'Scale ops'],
   },
 ];
 
@@ -197,20 +183,15 @@ export default function ServicesPage() {
       </nav>
 
       <main id="main-content" aria-label="Services Main Content">
-        <div style={{ maxWidth: '1320px', margin: '20px auto 0', padding: '0 2rem' }}>
+        <div className="services-breadcrumb-wrap">
           <Breadcrumbs theme={theme as 'light' | 'dark'} />
         </div>
 
-        <Suspense fallback={<LoadingAnimation size="medium" />}>
-          <ServicesHero />
-        </Suspense>
+        <ServicesHero />
 
         {/* ── Core Services ────────────────────────────────────────────────── */}
         <section className="services-section" aria-labelledby="core-heading">
           <header className="section-head">
-            <span className={`eyebrow ${isDark ? 'eyebrow-dark' : 'eyebrow-light'}`}>
-              Core Services
-            </span>
             <h2
               id="core-heading"
               className={`section-title ${isDark ? 'title-dark' : 'title-light'}`}
@@ -234,10 +215,6 @@ export default function ServicesPage() {
                 techs={service.techs}
                 ctaText={service.ctaText}
                 href={service.href}
-                badge={service.badge}
-                bestFor={service.bestFor}
-                result={service.result}
-                path={service.path}
                 featured={idx === 0}
                 delay={idx * 0.1}
                 index={idx}
@@ -252,17 +229,16 @@ export default function ServicesPage() {
         >
           <header className="section-head">
             <span className={`eyebrow ${isDark ? 'eyebrow-dark' : 'eyebrow-light'}`}>
-              Supporting work
+              Additional Services
             </span>
             <h2
               id="supporting-heading"
               className={`section-title ${isDark ? 'title-dark' : 'title-light'}`}
             >
-              Added when the build needs it.
+              More ways we can help.
             </h2>
             <p className={`section-sub ${isDark ? 'sub-dark' : 'sub-light'}`}>
-              These capabilities support the core AI, MVP, and platform work without competing with
-              the main buying paths.
+              Available as standalone services or as part of a larger development project.
             </p>
           </header>
 
@@ -278,17 +254,30 @@ export default function ServicesPage() {
             ))}
           </div>
 
-          <p className={`delivery-note ${isDark ? 'note-dark' : 'note-light'}`}>
-            Need mobile apps, UX design, cloud setup, data, SEO, or roadmap support? These are
-            available as part of complete product delivery.
-          </p>
-          <a href="/pricing" className="services-pricing-cta">
-            Compare packages and starting prices →
-          </a>
+          <div className="services-pricing-cta-wrap">
+            <a href="/pricing" className="services-pricing-cta">
+              Compare packages and starting prices →
+            </a>
+          </div>
         </section>
       </main>
 
       <style jsx>{`
+        .services-breadcrumb-wrap {
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 92px 2rem 0;
+        }
+        @media (max-width: 768px) {
+          .services-breadcrumb-wrap {
+            padding: 16px 1rem 0;
+          }
+        }
+        .services-pricing-cta-wrap {
+          display: flex;
+          justify-content: center;
+          margin-top: 2rem;
+        }
         /* ── Section layout ── */
         .services-section {
           padding: 4.5rem 2rem 2.5rem;

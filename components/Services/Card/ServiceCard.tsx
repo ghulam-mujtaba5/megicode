@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { HiArrowRight, HiBolt, HiCheckCircle, HiSparkles, HiUserGroup } from 'react-icons/hi2';
+import { HiArrowRight, HiCheckCircle } from 'react-icons/hi2';
 
 import { easeOut, motion } from 'framer-motion';
 
@@ -13,8 +13,6 @@ import ServiceIcon from './ServiceIcon';
 interface ServiceCardProps {
   /** Service slug used to resolve the animated, theme-adaptive icon. */
   slug?: string;
-  /** @deprecated legacy static icon path — kept for backward compatibility. */
-  icon?: string;
   title: string;
   description: string;
   features: string[];
@@ -23,10 +21,6 @@ interface ServiceCardProps {
   delay?: number;
   index?: number;
   href?: string;
-  badge?: string;
-  bestFor?: string;
-  result?: string;
-  path?: string[];
   featured?: boolean;
 }
 
@@ -40,10 +34,6 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   delay = 0,
   index = 0,
   href,
-  badge = 'Service path',
-  bestFor = 'Founders and teams who need a reliable build partner',
-  result = 'A clearer path from idea to shipped software',
-  path = ['Scope', 'Build', 'Launch'],
   featured = false,
 }) => {
   const { theme } = useTheme();
@@ -99,16 +89,6 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
 
       <a href={href} className={commonStyles.cardLink} aria-label={`Learn more about ${title}`}>
         <div className={commonStyles.cardContent}>
-          <div className={commonStyles.topMeta}>
-            <span className={`${commonStyles.badge} ${themeStyles.badge}`}>
-              <HiSparkles size={14} aria-hidden="true" />
-              {badge}
-            </span>
-            <span className={`${commonStyles.indexPill} ${themeStyles.indexPill}`}>
-              {String(index + 1).padStart(2, '0')}
-            </span>
-          </div>
-
           <div className={commonStyles.headerRow}>
             <ServiceIcon slug={slug} index={index} />
 
@@ -119,14 +99,15 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
               >
                 {title}
               </motion.h3>
-              <span className={`${commonStyles.bestFor} ${themeStyles.bestFor}`}>
-                <HiUserGroup size={14} aria-hidden="true" />
-                {bestFor}
-              </span>
             </div>
           </div>
 
-          <motion.div variants={contentVariants} initial="hidden" animate="visible">
+          <motion.div
+            className={commonStyles.cardBody}
+            variants={contentVariants}
+            initial="hidden"
+            animate="visible"
+          >
             <motion.p
               className={`${commonStyles.description} ${themeStyles.description}`}
               variants={itemVariants}
@@ -135,30 +116,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             </motion.p>
 
             <motion.div
-              className={`${commonStyles.resultBox} ${themeStyles.resultBox}`}
-              variants={itemVariants}
-            >
-              <HiBolt size={17} aria-hidden="true" />
-              <span>{result}</span>
-            </motion.div>
-
-            <motion.div
               className={`${commonStyles.featuresContainer} ${themeStyles.featuresContainer}`}
               variants={contentVariants}
             >
-              <motion.div className={commonStyles.pathRow} variants={itemVariants}>
-                {path.slice(0, 3).map((step, stepIndex) => (
-                  <span key={step} className={`${commonStyles.pathStep} ${themeStyles.pathStep}`}>
-                    <span>{stepIndex + 1}</span>
-                    {step}
-                  </span>
-                ))}
-              </motion.div>
-
               <motion.div className={commonStyles.featuresList}>
-                {features.slice(0, 3).map((feature, index) => (
+                {features.slice(0, 4).map((feature, featureIndex) => (
                   <motion.div
-                    key={index}
+                    key={featureIndex}
                     className={`${commonStyles.feature} ${themeStyles.feature}`}
                     variants={itemVariants}
                   >
@@ -171,9 +135,9 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
               </motion.div>
 
               <motion.div className={commonStyles.techsList} variants={contentVariants}>
-                {techs.slice(0, 4).map((tech, index) => (
+                {techs.slice(0, 4).map((tech, techIndex) => (
                   <motion.span
-                    key={index}
+                    key={techIndex}
                     className={`${commonStyles.techBadge} ${themeStyles.techBadge}`}
                     variants={itemVariants}
                   >

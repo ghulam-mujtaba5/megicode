@@ -2,9 +2,9 @@
   box-sizing: border-box;
   background: var(--md-surface, #fff);
   border-radius: 18px;
-  padding: 3.5rem 2.5rem;
-  margin: 3rem auto 2rem auto;
-  width: min(100% - 2rem, 1080px);
+  padding: 3rem 2.5rem;
+  margin: 2rem auto;
+  width: min(100% - 2rem, 1180px);
   transition: box-shadow 0.3s;
 }
 

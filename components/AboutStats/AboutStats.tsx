@@ -49,12 +49,12 @@ const AboutStats = () => {
   const stats = [
     {
       iconSrc: '/icons/about-stats/software-development.png',
-      number: '15K+',
+      number: '136K+',
       label: 'Active Users Across Our Platforms',
     },
     {
       iconSrc: '/icons/about-stats/global-reach.png',
-      number: '20+',
+      number: '260+',
       label: 'Universities Reached via CampusAxis',
     },
     {

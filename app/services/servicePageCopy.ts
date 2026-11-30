@@ -918,20 +918,19 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     },
     pricingTiers: [
       {
-        name: 'Architecture & MVP Blueprint',
-        price: '$400',
-        timeline: '1 Week',
+        name: 'Free Introductory Call',
+        price: 'Free',
+        timeline: '20–30 Min',
         description:
-          'Comprehensive 1-on-1 advisory session resulting in a complete technical specification blueprint, stack recommendation, and budget plan.',
+          'Complimentary 1-on-1 introductory discovery call to review your goals, technical feasibility, scope options, and recommended next steps.',
         deliverables: [
-          'Detailed product architecture & data model blueprint',
-          'Recommended technology stack & vendor evaluations',
-          'MVP milestone scope breakdown with cost estimates',
-          'Technical risk assessment & mitigation matrix',
-          '60-minute interactive executive strategy session',
+          '20–30 minute intro call with a lead engineer',
+          'Initial scope & technical feasibility check',
+          'High-level stack & build approach guidance',
+          'Clear next-step recommendation (no obligation)',
         ],
         isPopular: false,
-        ctaText: 'Get MVP Blueprint',
+        ctaText: 'Book Free Intro Call',
       },
       {
         name: 'Fractional CTO Sprint',

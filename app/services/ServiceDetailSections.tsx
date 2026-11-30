@@ -229,7 +229,7 @@ function getEvidenceInsight(proof: string): EvidenceInsight {
       execution:
         'Megicode scopes the MVP around one core job, then adds LLM features where they improve speed, decisions, search, scoring, summaries, or support.',
       shippedProof:
-        'Relevant build: student platform serving 15,000+ active students with resources, calculators, reviews, and community workflows.',
+        'Relevant build: student platform serving 136,000+ active students with resources, calculators, reviews, and community workflows.',
     };
   }
 
@@ -1836,13 +1836,81 @@ export function ServicePricingBenchmarks({
                     transition: 'all 0.15s ease',
                   }}
                 >
-                  {tier.ctaText || 'Book Consultation'} →
+                  {tier.ctaText || 'Book Free Intro Call'} →
                 </button>
               </div>
             </article>
           );
         })}
       </div>
+
+      {resolvedSlug === 'ai-automation-agents' && (
+        <div
+          style={{
+            marginTop: '1.75rem',
+            padding: '1.5rem 1.6rem',
+            borderRadius: 18,
+            background: isDark ? 'rgba(28, 35, 49, 0.88)' : '#f8fafc',
+            border: isDark
+              ? '1px solid rgba(123, 160, 255, 0.24)'
+              : '1px solid rgba(69, 115, 223, 0.2)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1.25rem',
+          }}
+        >
+          <div style={{ flex: '1 1 340px' }}>
+            <div
+              style={{
+                fontSize: '0.74rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                color: '#4573df',
+                marginBottom: '0.35rem',
+              }}
+            >
+              Industry-Specific Package · Healthcare &amp; Clinics
+            </div>
+            <h3 style={{ margin: '0 0 0.4rem', color: headingColor, fontSize: '1.15rem' }}>
+              Clinic AI Receptionist &amp; Booking Automation — From $1,250 setup + $150/mo
+            </h3>
+            <p style={{ margin: 0, color: textColor, fontSize: '0.9rem', lineHeight: 1.55 }}>
+              2–3 week setup covering WhatsApp &amp; web inquiry capture, patient intake scripts,
+              appointment reminders, and staff handoff. Telephony, WhatsApp, and AI usage billed
+              separately.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onConsultationClick) {
+                onConsultationClick();
+              } else {
+                window.location.href = '/contact?service=clinic-ai-receptionist';
+              }
+            }}
+            style={{
+              padding: '0.8rem 1.35rem',
+              borderRadius: 999,
+              border: isDark
+                ? '1px solid rgba(69, 115, 223, 0.45)'
+                : '1px solid rgba(69, 115, 223, 0.35)',
+              background: isDark ? 'rgba(69, 115, 223, 0.14)' : '#ffffff',
+              color: isDark ? '#93c5fd' : '#1e40af',
+              fontWeight: 800,
+              fontSize: '0.9rem',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Scope Clinic Automation →
+          </button>
+        </div>
+      )}
 
       <div
         style={{

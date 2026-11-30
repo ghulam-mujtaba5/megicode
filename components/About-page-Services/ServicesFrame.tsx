@@ -341,24 +341,6 @@ const ServicesFrame = () => {
       >
         <span className={`${commonStyles.eyebrow} ${t.eyebrow}`}>How we can help</span>
 
-        {/* Connector dots flanking the eyebrow label */}
-        <div
-          aria-hidden="true"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 8,
-            margin: '6px 0 0',
-          }}
-        >
-          <div className="connector-dot connector-dot-sm" />
-          <div className="connector-h" style={{ width: 40 }} />
-          <div className="connector-dot connector-dot-accent connector-dot-sm" />
-          <div className="connector-h" style={{ width: 40 }} />
-          <div className="connector-dot connector-dot-sm" />
-        </div>
-
         <h2 id="services-heading" className={`${commonStyles.sectionTitle} ${t.sectionTitle}`}>
           What do you need help with?
         </h2>

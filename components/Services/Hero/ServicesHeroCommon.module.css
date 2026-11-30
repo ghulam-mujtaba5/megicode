@@ -1,9 +1,18 @@
 .heroSection {
   position: relative;
-  min-height: 80vh;
+  min-height: clamp(460px, 68vh, 660px);
   display: flex;
   align-items: center;
+  padding: 2.5rem 0;
   overflow: hidden;
+}
+
+.heroSection::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .gradientBg {
@@ -18,7 +27,7 @@
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 2rem;
   position: relative;
@@ -27,13 +36,13 @@
 
 .heroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 2rem;
+  gap: 3rem;
 }
 
 .content {
-  max-width: 560px;
+  max-width: 600px;
   text-align: left;
 }
 
@@ -51,60 +60,86 @@
   transform: none;
   width: 100%;
   min-width: 0;
-  max-width: 620px;
+  max-width: 580px;
   margin: 0 auto;
 }
 
-@media (max-width: 1024px) {
-  .heroGrid {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
-
-  .content {
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: center;
-  }
-}
-
 .title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.65rem);
   font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.025em;
 }
 
 .highlight {
   display: inline-block;
   position: relative;
-  padding: 0 0.5rem;
+  padding: 0;
+  transform-origin: left center;
 }
 
 .subtitle {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.6;
-  max-width: 700px;
-  margin: 0 auto;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+  max-width: 540px;
+  margin: 0;
   font-weight: 400;
+}
+
+@media (max-width: 1024px) {
+  .heroSection {
+    min-height: auto;
+    padding: 3rem 0 2.5rem;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .content {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .highlight {
+    transform-origin: center center;
+  }
+
+  .subtitle {
+    margin: 0 auto;
+  }
+
+  .visualWrap > div {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 768px) {
   .heroSection {
-    min-height: 70vh;
-    padding: 4rem 0;
+    min-height: auto;
+    padding: 2rem 0;
   }
 
   .container {
-    padding: 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .heroGrid {
+    gap: 1.5rem;
   }
 
   .title {
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(2rem, 7vw, 2.75rem);
+    margin-bottom: 1rem;
   }
 
   .subtitle {
     font-size: 1rem;
+    line-height: 1.6;
   }
 }

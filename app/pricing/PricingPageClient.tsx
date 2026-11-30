@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 
 import Link from 'next/link';
 
-import { pricingCategories, pricingEntrypoints, pricingFaqs } from '@/data/pricing';
+import { pricingCategories, pricingFaqs, pricingHeroHighlights } from '@/data/pricing';
 
 import { SITE_SOCIAL, getCopyrightText } from '@/lib/constants';
 
@@ -18,11 +18,11 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
 const paymentTerms = [
   {
-    title: 'Roadmap packages',
-    detail: 'Paid upfront before the planning sprint starts.',
+    title: 'Introductory call & roadmap',
+    detail: 'Introductory discovery calls are free; written MVP roadmap sprints are paid upfront.',
   },
   {
-    title: 'Automation and clinic setup',
+    title: 'Automation setups',
     detail: 'Usually 60% upfront and 40% before handoff.',
   },
   {
@@ -34,8 +34,8 @@ const paymentTerms = [
 const comparisonRows = [
   {
     feature: 'Best starting point',
-    starter: 'Roadmap or one workflow',
-    growth: 'Automation, clinic, MVP, or platform build',
+    starter: 'Free intro call or one workflow',
+    growth: 'Automation, MVP, or platform build',
     advanced: 'Complex workflows, roles, data, or integrations',
   },
   {
@@ -120,7 +120,7 @@ export default function PricingPageClient() {
           </div>
 
           <div className="pricing-stack" aria-label="Pricing starting points">
-            {pricingEntrypoints.slice(0, 3).map((entry, index) => (
+            {pricingHeroHighlights.map((entry, index) => (
               <div className={`stack-card stack-card-${index + 1}`} key={entry.title}>
                 <span>{entry.title}</span>
                 <strong>{entry.price}</strong>
@@ -787,10 +787,15 @@ export default function PricingPageClient() {
           display: flex;
           gap: 10px;
           overflow-x: auto;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
           padding: 8px;
           border-radius: 999px;
           background: ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.76)'};
           border: 1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(69,115,223,0.12)'};
+        }
+        .tab-list::-webkit-scrollbar {
+          display: none;
         }
         .tab-list button {
           min-height: 44px;
@@ -844,7 +849,6 @@ export default function PricingPageClient() {
           box-shadow: ${isDark
             ? '0 24px 56px rgba(0,0,0,0.32)'
             : '0 24px 56px rgba(249,115,22,0.14)'};
-          transform: translateY(-6px);
         }
         .popular-badge {
           width: fit-content;

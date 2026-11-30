@@ -43,11 +43,11 @@
 }
 
 .cardTitle {
-  color: #111827;
+  color: #0f172a;
 }
 
 .result {
-  color: #526070;
+  color: #334155;
 }
 
 .proofImageWrap {
@@ -90,8 +90,45 @@
   border: 1px solid rgba(69, 115, 223, 0.14);
 }
 
+.category {
+  color: #475569;
+}
+
+.projectName {
+  color: #0f172a;
+}
+
+.metricsGrid {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.metricValue {
+  color: #0f172a;
+}
+
+.metricLabel,
+.sourceNote {
+  color: #475569;
+}
+
+.analyticsLink {
+  color: #2d4fa2;
+}
+
+.allProjectsCta {
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+.allProjectsCta:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
 .cta {
   color: #ffffff;
-  background: linear-gradient(135deg, #4573df, #2d4fa2);
-  box-shadow: 0 14px 30px rgba(69, 115, 223, 0.24);
+  background: #4573df;
+  border: 1px solid #3b66cc;
 }

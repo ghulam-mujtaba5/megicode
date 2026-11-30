@@ -2,11 +2,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   HiArrowRight,
-  HiChatBubbleLeftRight,
   HiClock,
   HiEnvelope,
   HiExclamationCircle,
-  HiMapPin,
+  HiOutlineGlobeAlt,
   HiPaperAirplane,
 } from 'react-icons/hi2';
 
@@ -148,12 +147,9 @@ const ContactSection = ({ email = CONTACT_EMAIL }) => {
       <section className={`${commonStyles.section} ${themeStyles.section}`}>
         <div className={commonStyles.inner}>
           <div className={commonStyles.header}>
-            <span className={`${commonStyles.eyebrow} ${themeStyles.eyebrow}`}>
-              <HiChatBubbleLeftRight size={14} aria-hidden="true" />
-              Get In Touch
-            </span>
+            <span className={`${commonStyles.eyebrow} ${themeStyles.eyebrow}`}>Get In Touch</span>
             <h2 className={`${commonStyles.title} ${themeStyles.title}`}>
-              Have a project in mind?
+              Let&apos;s talk about what you need.
             </h2>
             <p className={`${commonStyles.subtitle} ${themeStyles.subtitle}`}>
               Send us a quick message and we&apos;ll reply within one business day. Need to share
@@ -273,9 +269,6 @@ const ContactSection = ({ email = CONTACT_EMAIL }) => {
               <h3 className={`${commonStyles.infoTitle} ${themeStyles.infoTitle}`}>
                 Contact Information
               </h3>
-              <p className={`${commonStyles.infoSubtitle} ${themeStyles.infoSubtitle}`}>
-                Let&apos;s start a conversation
-              </p>
 
               <ul className={commonStyles.infoList}>
                 <li className={commonStyles.infoItem}>
@@ -297,10 +290,10 @@ const ContactSection = ({ email = CONTACT_EMAIL }) => {
                     className={`${commonStyles.infoIcon} ${themeStyles.infoIcon}`}
                     aria-hidden="true"
                   >
-                    <HiMapPin size={17} />
+                    <HiOutlineGlobeAlt size={17} />
                   </span>
                   <span className={`${commonStyles.infoText} ${themeStyles.infoText}`}>
-                    Remote · Global — serving clients worldwide
+                    Working remotely with clients worldwide
                   </span>
                 </li>
                 <li className={commonStyles.infoItem}>

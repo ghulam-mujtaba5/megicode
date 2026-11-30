@@ -54,10 +54,10 @@ const projectOfferMap: Record<
   }
 > = {
   'aesthetics-clinic-platform': {
-    text: 'Want a similar clinic booking or operations system? Clinic AI Receptionist starts at $1,250 setup, and full clinic platforms start from $3,500.',
-    primaryLabel: 'View Clinic Packages',
-    primaryHref: '/pricing#packages',
-    secondaryLabel: 'Book an Intro Call',
+    text: 'Want a similar clinic booking or operations system? Explore our AI automation service or book a free introductory call to scope your workflow.',
+    primaryLabel: 'Explore AI Automation',
+    primaryHref: '/services/ai-automation-agents',
+    secondaryLabel: 'Book Free Intro Call',
     secondaryHref: '/contact?service=clinic-ai-receptionist',
   },
   'campusaxis-university-portal': {

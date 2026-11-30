@@ -53,7 +53,7 @@ export default function StickyCta() {
 
   return (
     <div className={`${styles.bar} ${shown ? styles.shown : ''}`} aria-hidden={!shown}>
-      <span className={styles.anchor}>Projects from $400</span>
+      <span className={styles.anchor}>Free intro call</span>
       <Link href="/contact?source=sticky-cta" className={styles.button} tabIndex={shown ? 0 : -1}>
         Book a free fit call
       </Link>

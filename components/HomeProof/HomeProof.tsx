@@ -13,7 +13,7 @@ const proofItems = [
     note: 'Live case studies with real architecture & outcomes',
   },
   {
-    value: '15,000+',
+    value: '136,000+',
     label: 'active users on our flagship platform',
     note: 'CampusAxis — built, scaled & operated by Megicode',
   },

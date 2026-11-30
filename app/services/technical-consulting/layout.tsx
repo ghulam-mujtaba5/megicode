@@ -56,12 +56,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     category: 'Technical Advisory',
     offers: [
       {
-        name: 'Technical Discovery & MVP Roadmap',
+        name: 'Free Introductory Call',
         description:
-          'MVP scope definition, architecture options, tech stack selection, risk analysis, and budget plan.',
-        price: '400',
+          'Complimentary 20-30 minute discovery call to review project goals, technical feasibility, scope options, and recommended next steps.',
+        price: '0',
         priceCurrency: 'USD',
-        deliveryTime: '1-2 weeks',
+        deliveryTime: '20-30 minutes',
       },
       {
         name: 'Fractional CTO & Architecture Advisory',

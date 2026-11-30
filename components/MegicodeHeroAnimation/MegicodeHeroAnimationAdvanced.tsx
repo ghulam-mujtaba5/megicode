@@ -136,13 +136,19 @@ const CLICK_RIPPLE_DURATION = 1.1; // seconds
 
 type Ripple = { id: number; x: number; y: number; t0: number };
 
-const AMBIENT_PARTICLES = Array.from({ length: 24 }, () => ({
-  baseX: (Math.random() - 0.5) * 700,
-  baseY: (Math.random() - 0.5) * 460,
-  phase: Math.random() * Math.PI * 2,
-  speed: 0.22 + Math.random() * 0.4,
-  radius: 0.7 + Math.random() * 1.6,
-  drift: 14 + Math.random() * 26,
+// Deterministic ambient particles so SSR and client hydration always match
+function seededUnit(seed: number): number {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+const AMBIENT_PARTICLES = Array.from({ length: 24 }, (_, i) => ({
+  baseX: +((seededUnit(i * 6 + 1) - 0.5) * 700).toFixed(2),
+  baseY: +((seededUnit(i * 6 + 2) - 0.5) * 460).toFixed(2),
+  phase: +(seededUnit(i * 6 + 3) * Math.PI * 2).toFixed(4),
+  speed: +(0.22 + seededUnit(i * 6 + 4) * 0.4).toFixed(4),
+  radius: +(0.7 + seededUnit(i * 6 + 5) * 1.6).toFixed(3),
+  drift: +(14 + seededUnit(i * 6 + 6) * 26).toFixed(2),
 }));
 
 const MegicodeHeroAnimationAdvanced: React.FC = () => {
@@ -313,7 +319,7 @@ const MegicodeHeroAnimationAdvanced: React.FC = () => {
         aria-label="Megicode quantum intelligence core with connected service nodes"
         role="img"
         variants={containerVariants}
-        initial="hidden"
+        initial={false}
         animate="visible"
       >
         <defs>

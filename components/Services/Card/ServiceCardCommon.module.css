@@ -10,7 +10,6 @@
   border-radius: 22px;
   padding: 0;
   height: 100%;
-  min-height: 520px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -22,7 +21,7 @@
 }
 
 .featuredCard {
-  min-height: 560px;
+  height: 100%;
 }
 
 .card:hover {
@@ -89,129 +88,53 @@
 .cardContent {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 1.15rem;
   height: 100%;
-  padding: 1.5rem;
+  padding: 1.75rem;
   position: relative;
   z-index: 1;
-}
-
-.topMeta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.badge,
-.indexPill {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.badge {
-  gap: 6px;
-  padding: 7px 11px;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.indexPill {
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  font-size: 0.8rem;
-  flex-shrink: 0;
 }
 
 .headerRow {
   display: flex;
   align-items: center;
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
 .titleBlock {
   display: flex;
   flex-direction: column;
-  gap: 8px;
   min-width: 0;
   flex: 1;
 }
 
 .title {
-  font-size: 1.22rem;
+  font-size: 1.25rem;
   font-weight: 800;
   margin: 0;
   line-height: 1.26;
-  letter-spacing: 0;
-  padding-top: 0.15rem;
+  letter-spacing: -0.015em;
 }
 
-.bestFor {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 6px;
-  font-size: 0.78rem;
-  line-height: 1.35;
-  font-weight: 700;
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1.25rem;
 }
 
 .description {
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   line-height: 1.65;
-  margin: 0 0 1rem;
+  margin: 0;
   letter-spacing: 0.005em;
-}
-
-.resultBox {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 12px 13px;
-  border-radius: 16px;
-  font-size: 0.84rem;
-  line-height: 1.35;
-  font-weight: 800;
-  margin-bottom: 1rem;
 }
 
 .featuresContainer {
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-
-.pathRow {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-}
-
-.pathStep {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 58px;
-  padding: 9px;
-  border-radius: 14px;
-  font-size: 0.72rem;
-  line-height: 1.25;
-  font-weight: 800;
-}
-
-.pathStep span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  font-size: 0.68rem;
+  gap: 1.15rem;
 }
 
 .featuresList {
@@ -301,29 +224,16 @@
 }
 
 @media (max-width: 480px) {
-  .card,
-  .featuredCard {
-    min-height: 0;
-  }
-
   .cardContent {
-    padding: 1.5rem 1.25rem 1.25rem;
-    gap: 16px;
-  }
-
-  .topMeta {
-    align-items: flex-start;
-  }
-
-  .pathRow {
-    grid-template-columns: 1fr;
+    padding: 1.5rem 1.25rem;
+    gap: 1rem;
   }
 
   .title {
-    font-size: 1.08rem;
+    font-size: 1.1rem;
   }
 
   .description {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
   }
 }

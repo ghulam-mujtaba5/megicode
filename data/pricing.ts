@@ -21,11 +21,12 @@ export type PricingCategory = {
 
 export const pricingEntrypoints = [
   {
-    title: 'MVP Roadmap',
-    price: 'From $400',
-    bestFor: 'Clarify scope before you build.',
-    cta: 'View Roadmap',
-    href: '/contact?service=mvp-roadmap',
+    title: 'Free Introductory Call',
+    price: 'Free',
+    supportText: '20–30 min discovery call',
+    bestFor: 'Clarify scope, technical approach, and budget range before you build.',
+    cta: 'Book Intro Call',
+    href: '/contact?source=home-pricing',
   },
   {
     title: 'AI Automation',
@@ -34,51 +35,49 @@ export const pricingEntrypoints = [
     cta: 'Automate Workflow',
     href: '/services/ai-automation-agents',
   },
+];
+
+export const pricingHeroHighlights = [
   {
-    title: 'Clinic AI Receptionist',
-    price: 'From $1,250 setup',
-    supportText: 'Support from $150/mo',
-    bestFor: 'Capture inquiries, bookings, reminders, and staff handoff.',
-    cta: 'Automate Clinic Bookings',
-    href: '/contact?service=clinic-ai-receptionist',
+    title: 'Free Introductory Call',
+    price: 'Free',
   },
   {
-    title: 'AI SaaS MVP',
-    price: 'From $4,500',
-    bestFor: 'Build a focused AI product with launch setup.',
-    cta: 'Plan My MVP',
-    href: '/services/ai-saas-mvp-development',
+    title: 'AI Automation',
+    price: 'From $900',
   },
   {
-    title: 'Custom Platform',
+    title: 'Custom Platform & MVP',
     price: 'From $3,500',
-    bestFor: 'Replace spreadsheets and disconnected tools.',
-    cta: 'Build My Platform',
-    href: '/services/custom-web-development',
   },
 ];
 
 export const pricingCategories: PricingCategory[] = [
   {
     id: 'roadmap',
-    label: 'Roadmap',
+    label: 'Discovery & Roadmap',
     summary:
-      'A fixed-scope planning sprint when the idea is real but the build scope is still risky.',
+      'Start with a free introductory call, or book a fixed-scope planning sprint when your build scope needs deep architecture.',
     packages: [
       {
-        name: 'MVP Roadmap Basic',
-        bestFor: 'Early founders who need the smallest useful build plan.',
-        price: '$400',
-        timeline: '5-7 business days',
-        includes: ['Core feature scope', 'Recommended stack', 'Timeline and budget logic'],
-        support: 'One handoff review included',
-        note: '100% upfront.',
-        cta: 'Start With Roadmap',
-        href: '/contact?service=mvp-roadmap-basic',
+        name: 'Free Introductory Call',
+        bestFor: 'Founders and teams who want clarity on scope, feasibility, and budget range.',
+        price: 'Free',
+        timeline: '20-30 min',
+        includes: [
+          'Live scope and feasibility review',
+          'Recommended technical approach',
+          'Estimated timeline and budget logic',
+        ],
+        support: 'Direct Q&A with lead engineer',
+        note: 'No upfront fee or obligation.',
+        cta: 'Book Free Intro Call',
+        href: '/contact?source=pricing-intro-call',
       },
       {
-        name: 'MVP Roadmap Advanced',
-        bestFor: 'Founders who need deeper architecture, launch plan, and risk review.',
+        name: 'MVP Roadmap Sprint',
+        bestFor:
+          'Founders who need written architecture, user flows, launch plan, and risk review.',
         price: '$800',
         timeline: '7-10 business days',
         includes: [
@@ -138,49 +137,6 @@ export const pricingCategories: PricingCategory[] = [
         note: 'Tool and API costs billed separately.',
         cta: 'Scope Advanced Automation',
         href: '/contact?service=automation-advanced',
-      },
-    ],
-  },
-  {
-    id: 'clinic',
-    label: 'Clinic',
-    summary:
-      'Setup plus monthly care for clinic inquiry capture, intake, reminders, and booking handoff.',
-    packages: [
-      {
-        name: 'Clinic Starter',
-        bestFor: 'Clinics starting with one inquiry or booking flow.',
-        price: '$1,250 setup + $150/mo',
-        timeline: '2-3 weeks',
-        includes: ['Intake script', 'Booking handoff', 'Basic support'],
-        support: 'Monthly support from $150/mo',
-        note: 'Telephony, WhatsApp, and AI usage billed separately.',
-        cta: 'Automate Clinic Bookings',
-        href: '/contact?service=clinic-starter',
-      },
-      {
-        name: 'Clinic Growth',
-        bestFor:
-          'Clinics handling inquiries across WhatsApp, forms, missed calls, and staff handoffs.',
-        price: '$2,250 setup + $350/mo',
-        timeline: '2-4 weeks',
-        includes: ['Booking flow', 'Reminders and routing', 'Reporting basics'],
-        support: 'Monthly support from $350/mo',
-        note: 'Telephony, WhatsApp, and AI usage billed separately.',
-        cta: 'Choose Clinic Growth',
-        href: '/contact?service=clinic-growth',
-        featured: true,
-      },
-      {
-        name: 'Clinic Premium',
-        bestFor: 'Clinics that need deeper logic, reporting, and managed improvement.',
-        price: '$3,750 setup + $650/mo',
-        timeline: '3-5 weeks',
-        includes: ['Advanced intake logic', 'Multi-channel handoff', 'Managed support'],
-        support: 'Monthly support from $650/mo',
-        note: 'Telephony, WhatsApp, and AI usage billed separately.',
-        cta: 'Scope Clinic Premium',
-        href: '/contact?service=clinic-premium',
       },
     ],
   },
@@ -315,7 +271,7 @@ export const pricingFaqs = [
   {
     question: 'What if I am not ready to build yet?',
     answer:
-      'Start with an MVP Roadmap. It gives you feature scope, architecture, timeline, and budget logic before you commit to a larger build.',
+      'Start with a free introductory call. We help clarify feature scope, technical approach, and budget logic before you commit to a larger build—or move into a deep MVP Roadmap sprint if needed.',
   },
   {
     question: 'Can we launch a smaller version first?',
@@ -330,7 +286,7 @@ export const pricingFaqs = [
   {
     question: 'How do payments work?',
     answer:
-      'Roadmap packages are paid upfront. Automation and clinic setup usually start with 60% upfront. MVP and platform builds are milestone-based.',
+      'Introductory calls are free. Deep roadmap sprints are paid upfront, automation setups usually start with 60% upfront, and MVP and platform builds are milestone-based.',
   },
   {
     question: 'Are third-party tools included?',

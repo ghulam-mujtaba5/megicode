@@ -82,7 +82,7 @@ function FAQAccordion() {
     {
       question: 'What are your pricing models?',
       answer:
-        'We publish clear starting prices for roadmap, automation, clinic AI receptionist, SaaS MVP, platform, and support packages. Fixed-scope packages are quoted clearly, while larger builds use milestone pricing after scope is confirmed.',
+        'Every engagement starts with a free introductory call. We publish clear starting prices for automation, SaaS MVP, platform, roadmap, and support packages. Fixed-scope packages are quoted clearly, while larger builds use milestone pricing after scope is confirmed.',
       icon: <HiCurrencyDollar size={18} />,
     },
   ];
@@ -353,7 +353,15 @@ export default function ContactPage() {
       </header>
 
       <main id="main-content" className={styles.container} data-theme={theme}>
-        <div style={{ maxWidth: '1320px', margin: '10px auto 0', padding: '0 1.5rem', position: 'relative', zIndex: 10 }}>
+        <div
+          style={{
+            maxWidth: '1320px',
+            margin: '10px auto 0',
+            padding: '0 1.5rem',
+            position: 'relative',
+            zIndex: 10,
+          }}
+        >
           <Breadcrumbs theme={theme as 'light' | 'dark'} />
         </div>
         <div className={styles.backgroundGradient} />
