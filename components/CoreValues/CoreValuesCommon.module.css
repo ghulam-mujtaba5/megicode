@@ -13,7 +13,7 @@
   height: 100%;
   top: 0;
   left: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(69,115,223,0.08) 0%, transparent 50%);
+  background: radial-gradient(circle at 80% 20%, rgba(69, 115, 223, 0.08) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -64,7 +64,7 @@
   border-radius: 1.5rem;
   position: relative;
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(69,115,223,0.15);
+  border: 1px solid rgba(69, 115, 223, 0.15);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
@@ -73,10 +73,10 @@
 
 .valueCard:hover {
   transform: translateY(-8px);
-  border-color: rgba(69,115,223,0.25);
-  box-shadow: 
-    0 20px 40px -10px rgba(69,115,223,0.1),
-    0 10px 20px -5px rgba(0,0,0,0.05);
+  border-color: rgba(69, 115, 223, 0.25);
+  box-shadow:
+    0 20px 40px -10px rgba(69, 115, 223, 0.1),
+    0 10px 20px -5px rgba(0, 0, 0, 0.05);
 }
 
 .iconWrapper {
@@ -112,23 +112,46 @@
 
 @media (max-width: 768px) {
   .coreValuesSection {
-    padding: 6rem 1.5rem;
+    padding: 4rem 16px;
+  }
+
+  .header {
+    margin-bottom: 2rem;
   }
 
   .title {
-    font-size: 2.4rem;
+    font-size: 2rem;
   }
 
   .subtitle {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
 
   .valuesGrid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 0;
   }
 
   .valueCard {
-    padding: 2rem;
+    padding: 1.5rem 0;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
+  }
+
+  .valueCard:last-child {
+    border-bottom: 1px solid var(--line-blueprint, #dce5f6) !important;
+  }
+
+  .valueCard:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .iconWrapper {
+    margin-bottom: 1rem;
   }
 }

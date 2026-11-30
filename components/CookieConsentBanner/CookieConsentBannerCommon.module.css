@@ -98,6 +98,7 @@
   .button,
   .buttonSecondary {
     padding: 0.5rem 1rem;
+    min-height: 44px;
     font-size: 0.97rem;
     min-width: 90px;
   }

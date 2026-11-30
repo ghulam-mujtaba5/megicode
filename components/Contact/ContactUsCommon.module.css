@@ -277,16 +277,42 @@
 
 @media (max-width: 560px) {
   .section {
-    padding: 58px 16px 56px;
+    padding: 44px 16px 48px;
   }
 
   .header {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
     gap: 11px;
   }
 
   .formCard,
   .infoCard {
-    padding: 26px 22px;
+    padding: 12px 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .infoCard {
+    border-top: 1px solid var(--line-blueprint, #dce5f6) !important;
+    padding-top: 28px !important;
+    margin-top: 8px;
+  }
+
+  .infoCardGlow {
+    display: none;
+  }
+
+  .input {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .infoLink,
+  .ctaLink {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }
