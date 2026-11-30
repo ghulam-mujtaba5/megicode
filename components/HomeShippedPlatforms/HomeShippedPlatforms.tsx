@@ -1,12 +1,7 @@
 'use client';
 
 import React from 'react';
-import {
-  HiArrowRight,
-  HiCheckBadge,
-  HiMagnifyingGlassPlus,
-  HiXMark,
-} from 'react-icons/hi2';
+import { HiArrowRight, HiCheckBadge, HiMagnifyingGlassPlus, HiXMark } from 'react-icons/hi2';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -32,10 +27,10 @@ const platforms = [
     result:
       'A student platform with real tracked usage across resources, calculators, reviews, and community workflows.',
     href: '/projects/campusaxis-university-portal',
-    stats: ['13K users', '24K views', '72K events'],
+    stats: ['136K users', '322K views', '1.5M events'],
     proofImage: {
       src: '/projects/campusaxis-analytics-proof.webp',
-      alt: 'Google Analytics dashboard for CampusAxis showing 13K users, 24K views, 13K active users, and 72K events.',
+      alt: 'Google Analytics dashboard for CampusAxis showing 136K total users, 322K views, 173K sessions, and 1.5M events.',
     },
   },
   {
@@ -178,7 +173,7 @@ export default function HomeShippedPlatforms() {
                   CampusAxis Google Analytics
                 </span>
                 <h3 className={`${commonStyles.lightboxTitle} ${themeStyles.lightboxTitle}`}>
-                  13K users, 24K views, and 72K tracked events.
+                  136K users, 322K views, and 1.5M tracked events.
                 </h3>
               </div>
               <button
@@ -194,8 +189,8 @@ export default function HomeShippedPlatforms() {
               <Image
                 src={activeProof.src}
                 alt={activeProof.alt}
-                width={1920}
-                height={876}
+                width={1902}
+                height={800}
                 className={commonStyles.lightboxImage}
                 sizes="96vw"
                 priority
