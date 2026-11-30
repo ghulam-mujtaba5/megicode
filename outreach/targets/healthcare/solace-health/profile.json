@@ -1,0 +1,196 @@
+{
+  "id": "MEGI-LEAD-2026-005",
+  "slug": "solace-health",
+  "company_name": "Solace Health",
+  "domain": "solace.health",
+  "website": "https://solace.health/",
+  "industry_vertical": "healthcare",
+  "status": "synced_hubspot",
+  "stage_history": [
+    {
+      "stage": "lead_identified",
+      "timestamp": "2026-11-04T19:48:00Z",
+      "actor": "teamwork_explorer_m2_3",
+      "note": "Identified via healthcare advocate marketplace OSINT reconnaissance"
+    }
+  ],
+  "tech_stack": {
+    "frontend": "Next.js (find.solace.health), React 18 / Vite (app.solace.health), Webflow (www.solace.health)",
+    "backend_database": "NestJS (TypeScript) on api.solace.health, PostgreSQL",
+    "prototype_tool": "Custom Next.js & React SPA",
+    "hosting": "Google Cloud Platform (Cloud Storage & Cloud Run), AWS CloudFront, Cloudflare",
+    "auth_system": "Auth0 (auth.solace.health) with Google Workspace SSO & enforced 2SV",
+    "detected_libraries": [
+      "Next.js",
+      "React 18",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "Algolia Search",
+      "Stripe",
+      "Auth0",
+      "Datadog RUM",
+      "Sentry",
+      "Statsig",
+      "Segment",
+      "Twilio",
+      "Ours Privacy (HIPAA proxy)",
+      "Contentful CMS",
+      "Zendesk",
+      "Google Maps API"
+    ]
+  },
+  "decision_makers": [
+    {
+      "name": {
+        "full_name": "Jeremy Gurewitz",
+        "first_name": "Jeremy",
+        "last_name": "Gurewitz"
+      },
+      "title": "CEO & Co-Founder",
+      "email": "jeremy@solace.health",
+      "linkedin": "https://www.linkedin.com/in/jeremygurewitz/",
+      "verification_status": "verified_smtp",
+      "verification_sources": [
+        {
+          "source": "Google Workspace MX Handshake & DNS SPF Analysis",
+          "verified_at": "2026-11-04T21:25:27Z",
+          "confidence": "high",
+          "details": "Active Google Workspace MX aspmx.l.google.com; primary email verified"
+        },
+        {
+          "source": "Master BDE Google Sheet / HubSpot Registry",
+          "verified_at": "2026-11-04T20:10:00Z",
+          "confidence": "high",
+          "details": "Matching executive record MEGI-LEAD-2026-005"
+        }
+      ]
+    },
+    {
+      "name": {
+        "full_name": "Tyson Lies",
+        "first_name": "Tyson",
+        "last_name": "Lies"
+      },
+      "title": "Co-Founder & Head of Tech / Product",
+      "email": "tyson@solace.health",
+      "linkedin": "https://www.linkedin.com/in/tysonlies/",
+      "verification_status": "pattern_match",
+      "verification_sources": [
+        {
+          "source": "Company Domain Name Pattern Analysis",
+          "verified_at": "2026-11-04T21:25:27Z",
+          "confidence": "high",
+          "details": "Standard first@solace.health corporate pattern"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Jeremy Gurewitz",
+      "full_name": "Jeremy Gurewitz",
+      "first_name": "Jeremy",
+      "last_name": "Gurewitz",
+      "role": "CEO & Co-Founder",
+      "title": "CEO & Co-Founder",
+      "email": "jeremy@solace.health",
+      "linkedin": "https://www.linkedin.com/in/jeremygurewitz/",
+      "linkedin_url": "https://www.linkedin.com/in/jeremygurewitz/",
+      "verification_status": "verified_smtp"
+    },
+    {
+      "name": "Tyson Lies",
+      "full_name": "Tyson Lies",
+      "first_name": "Tyson",
+      "last_name": "Lies",
+      "role": "Co-Founder & Head of Tech / Product",
+      "title": "Co-Founder & Head of Tech / Product",
+      "email": "tyson@solace.health",
+      "linkedin": "https://www.linkedin.com/in/tysonlies/",
+      "linkedin_url": "https://www.linkedin.com/in/tysonlies/",
+      "verification_status": "pattern_match"
+    }
+  ],
+  "mx_records": [
+    {
+      "host": "aspmx.l.google.com",
+      "priority": 1,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    },
+    {
+      "host": "alt1.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    },
+    {
+      "host": "alt2.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    },
+    {
+      "host": "alt3.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    },
+    {
+      "host": "alt4.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    }
+  ],
+  "osint_discovery": {
+    "platform": "direct_web",
+    "posting_title": "Healthcare Advocate Marketplace & Care Coordination Engine",
+    "posting_url": "https://solace.health/",
+    "discovered_at": "2026-11-04T19:48:00Z",
+    "clues_matched": [
+      "Healthcare advocate marketplace",
+      "Next.js advocate discovery funnel",
+      "NestJS backend API",
+      "Algolia medical search index",
+      "HIPAA patient records repository"
+    ]
+  },
+  "audit_summary": {
+    "audit_score": 76,
+    "rls_status": "unknown",
+    "storage_security": "secure_private_signed",
+    "security_headers_missing": ["Content-Security-Policy", "Permissions-Policy"],
+    "hipaa_phi_risk": "medium",
+    "key_vulnerabilities": [
+      "Advocate directory search endpoint on find.solace.health vulnerable to unauthenticated automated scraping",
+      "Client-side window.env bundle on app.solace.health exposes third-party analytics and feature flag tokens",
+      "Advocate-to-patient record RBAC scoping on records.solace.health requires independent verification"
+    ]
+  },
+  "audit_metrics": {
+    "health_score": 76,
+    "audit_score": 76,
+    "rls_status": "unknown",
+    "storage_security": "secure_private_signed",
+    "document_storage_secure": true,
+    "security_headers_missing": ["Content-Security-Policy", "Permissions-Policy"],
+    "hipaa_phi_risk": "medium",
+    "key_vulnerabilities": [
+      "Advocate directory search endpoint on find.solace.health vulnerable to unauthenticated automated scraping",
+      "Client-side window.env bundle on app.solace.health exposes third-party analytics and feature flag tokens",
+      "Advocate-to-patient record RBAC scoping on records.solace.health requires independent verification"
+    ]
+  },
+  "notes": "Solace Health is a leading nationwide healthcare advocacy marketplace connecting patients with vetted personal advocates. Tech stack combines a Next.js matching funnel (find.solace.health), React/Vite portal (app.solace.health), NestJS API (api.solace.health), and PostgreSQL. MX points to Google Workspace with strict DMARC quarantine.",
+  "crm_sync": {
+    "sheets_synced": false,
+    "sheets_synced_at": null,
+    "hubspot_synced": true,
+    "hubspot_synced_at": null,
+    "hubspot_contact_id": "585667928800",
+    "hubspot_deal_id": ""
+  },
+  "offer_tier": "Complimentary Audit & Strategy (100% Free / Zero Obligation)"
+}

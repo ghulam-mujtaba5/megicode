@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegiCode Autonomous B2B Outreach Command Center</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --surface: #131c2e;
+            --surface-hover: #1b263b;
+            --border: #23314d;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.2);
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text-main); padding: 32px; line-height: 1.5; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+        .badge { background: var(--primary-glow); color: var(--primary); padding: 6px 14px; border-radius: 9999px; font-size: 13px; font-weight: 600; border: 1px solid var(--primary); }
+        .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 32px; }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+        .stat-val { font-size: 32px; font-weight: 700; margin-top: 8px; color: #fff; }
+        .stat-label { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-sub { font-size: 12px; margin-top: 4px; color: var(--accent); }
+        .section-title { font-size: 20px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 32px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        th { background: #0e1626; padding: 14px 18px; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+        td { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+        tr:hover td { background: var(--surface-hover); }
+        .pillar-tag { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #1e293b; color: #93c5fd; }
+        .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+        .status-active { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .status-step { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .audit-score { font-weight: 700; color: #38bdf8; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>MegiCode Autonomous B2B Outreach Command Center</h1>
+            <p style="color: var(--text-muted); margin-top: 4px;">4-Strategy Pillar Outbound Engine | Powered by Google Gemini Argon | Verified Secondary Domain: <code>megicode.tech</code></p>
+        </div>
+        <div class="badge">● Pipeline Running Autonomously</div>
+    </div>
+
+    <div class="grid-stats">
+        <div class="stat-card">
+            <div class="stat-label">Total Verified Targets</div>
+            <div class="stat-val">170</div>
+            <div class="stat-sub">100% Zero-Dollar Pricing Policy</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Today's Dispatch Quota</div>
+            <div class="stat-val">35 / 35</div>
+            <div class="stat-sub">Deliverability Capped (Max 35/day)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Freemium Offer Wedge</div>
+            <div class="stat-val">100% Free</div>
+            <div class="stat-sub">48-Hr Production Audit + Aesthetics Place Demo</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Average Security Audit Score</div>
+            <div class="stat-val">71.8 / 100</div>
+            <div class="stat-sub">Targeted Architecture Vulnerabilities</div>
+        </div>
+    </div>
+
+    <div class="section-title">🏛️ 4-Pillar Content Strategy Distribution</div>
+    <div class="grid-stats" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="stat-card">
+            <div class="stat-label">Pillar 1: AI Prototype Hardening</div>
+            <div class="stat-val">55 Leads</div>
+            <div class="stat-sub">Exp. Reply Rate: 9.8%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Pillar 2: Zero-PHI Isolation</div>
+            <div class="stat-val">40 Leads</div>
+            <div class="stat-sub">Exp. Reply Rate: 10.8%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Pillar 3: Clinical Speed Benchmarks</div>
+            <div class="stat-val">43 Leads</div>
+            <div class="stat-sub">Exp. Reply Rate: 9.7%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Pillar 4: Direct Founder Audit</div>
+            <div class="stat-val">32 Leads</div>
+            <div class="stat-sub">Exp. Reply Rate: 11.2%</div>
+        </div>
+    </div>
+
+    <div class="section-title">🎯 Active Lead Pipeline & Automated Sequence Status</div>
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Lead ID</th>
+                    <th>Company / Account</th>
+                    <th>Decision-Maker</th>
+                    <th>Vertical</th>
+                    <th>Assigned Pillar</th>
+                    <th>Audit Score</th>
+                    <th>Sequence Progress</th>
+                    <th>Next Scheduled Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-001</code></td>
+                    <td><strong>PlaceCo</strong></td>
+                    <td>Sarah Jenkins (Clinical Co-Founder & RN)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">68/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-002</code></td>
+                    <td><strong>Careforce AI</strong></td>
+                    <td>Huzaifa Sial (Co-Founder & CEO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">74/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-003</code></td>
+                    <td><strong>Bask Health</strong></td>
+                    <td>Zachary Dorf (Co-Founder & CEO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">79/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-004</code></td>
+                    <td><strong>Juniver</strong></td>
+                    <td>Emilie Faure (Founder & CEO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">71/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-005</code></td>
+                    <td><strong>Solace Health</strong></td>
+                    <td>Jeremy Gurewitz (CEO & Co-Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">76/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-006</code></td>
+                    <td><strong>Legion Health</strong></td>
+                    <td>Yash Patel (Co-Founder & CEO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">73/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-007</code></td>
+                    <td><strong>Multi-Tenant SaaS (Upwork Hot Lead)</strong></td>
+                    <td>Founding Team (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">62/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-008</code></td>
+                    <td><strong>Cardiff Independent Car Dealer DMS</strong></td>
+                    <td>Managing Director (Owner & Managing Director)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V2</span></td>
+                    <td><span class="audit-score">67/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-009</code></td>
+                    <td><strong>Qivori</strong></td>
+                    <td>Founder (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">64/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-010</code></td>
+                    <td><strong>Rituelle</strong></td>
+                    <td>Co-Founders (Co-Founder & CTO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-011</code></td>
+                    <td><strong>Swiss Fintech Startup (Upwork Hot Lead)</strong></td>
+                    <td>Head of Engineering (Head of Engineering & Co-Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V2</span></td>
+                    <td><span class="audit-score">75/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 12, 18:22 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-012</code></td>
+                    <td><strong>Norvika Studio</strong></td>
+                    <td>Product Lead (Founder & Product Lead)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-013</code></td>
+                    <td><strong>PosPort</strong></td>
+                    <td>Product Lead (Head of Product & Co-Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-014</code></td>
+                    <td><strong>Keiko Education</strong></td>
+                    <td>Engineering Lead (CTO & Co-Founder)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P1_V3</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-015</code></td>
+                    <td><strong>Game On Here</strong></td>
+                    <td>Founder (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-016</code></td>
+                    <td><strong>Ninho Platform</strong></td>
+                    <td>Technical Co-Founder (Co-Founder & CTO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-017</code></td>
+                    <td><strong>Rare Disease Companion</strong></td>
+                    <td>Medical AI Lead (Founder & Chief Medical Scientist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-018</code></td>
+                    <td><strong>Lovable Supabase WhatsApp CRM</strong></td>
+                    <td>Founder (Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-019</code></td>
+                    <td><strong>Video Marketplace MVP</strong></td>
+                    <td>Creator Marketplace Lead (Head of Product)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V3</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-020</code></td>
+                    <td><strong>End-of-Life Planning App</strong></td>
+                    <td>Founder (Founder & CEO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-021</code></td>
+                    <td><strong>Replit SaaS Optimization Client</strong></td>
+                    <td>Product Owner (Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-022</code></td>
+                    <td><strong>Veterinary Rewards Platform</strong></td>
+                    <td>Founder & Clinic Partner (Founder & Managing Vet)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-023</code></td>
+                    <td><strong>Creative Studio SaaS</strong></td>
+                    <td>Studio Director (Creative Director & Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-024</code></td>
+                    <td><strong>SaaS Access Control & Document Vault</strong></td>
+                    <td>Security Architect (VP Engineering)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-025</code></td>
+                    <td><strong>Medical AI Diagnostics App</strong></td>
+                    <td>Clinical Engineering Lead (Chief Medical Information Officer)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-026</code></td>
+                    <td><strong>Rules-Driven Healthcare SaaS</strong></td>
+                    <td>CTO (Co-Founder & CTO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-027</code></td>
+                    <td><strong>Lovable Healthcare Prototype Rescue</strong></td>
+                    <td>Founder & MD (Founder & Managing Director)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-028</code></td>
+                    <td><strong>Rental Property Platform (100k LOC)</strong></td>
+                    <td>CTO (CTO & Co-Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-029</code></td>
+                    <td><strong>Ride-Hailing App Deployment Lead</strong></td>
+                    <td>Founder (Founder & Lead Developer)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V3</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-030</code></td>
+                    <td><strong>Field Service Management SaaS MVP</strong></td>
+                    <td>Founder & Operations Head (Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-031</code></td>
+                    <td><strong>Job Management SaaS App</strong></td>
+                    <td>Product Owner (Co-Founder & Product Head)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-032</code></td>
+                    <td><strong>Contractor Subscription Platform</strong></td>
+                    <td>Founder (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-033</code></td>
+                    <td><strong>AI Systems Architect Lead</strong></td>
+                    <td>Head of AI (Founder & AI Architect)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V3</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-034</code></td>
+                    <td><strong>Restaurant Ordering Platform & SEO</strong></td>
+                    <td>Hospitality Lead (Managing Partner)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-035</code></td>
+                    <td><strong>SaaS Learning & Student LMS</strong></td>
+                    <td>Founder (Founder & Managing Director)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P4_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-036</code></td>
+                    <td><strong>Marketplace MVP Development Lead</strong></td>
+                    <td>Product Founder (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-037</code></td>
+                    <td><strong>Internal Operations Hub</strong></td>
+                    <td>VP Technology (VP Engineering)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-038</code></td>
+                    <td><strong>Claude Prototype to Supabase Migration</strong></td>
+                    <td>Founder (Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-039</code></td>
+                    <td><strong>Saudi E-Commerce Analytics SaaS</strong></td>
+                    <td>Founding Partner (Co-Founder & CTO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-040</code></td>
+                    <td><strong>Claude Code Low-Code Migration Client</strong></td>
+                    <td>CTO (Head of Engineering)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-041</code></td>
+                    <td><strong>Fractional CTO B2B SaaS Launch</strong></td>
+                    <td>CEO (Chief Executive Officer)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-042</code></td>
+                    <td><strong>Vercel Firewall & DDoS Troubleshoot</strong></td>
+                    <td>DevOps Lead (Infrastructure Lead)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-043</code></td>
+                    <td><strong>Web App Cybersecurity Auditor</strong></td>
+                    <td>CISO (Founder & Security Lead)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-044</code></td>
+                    <td><strong>Vertical Webcomic Platform</strong></td>
+                    <td>Founder (Founder & Creative Lead)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-045</code></td>
+                    <td><strong>AI Search & Data Pipeline Engineer</strong></td>
+                    <td>Lead Architect (Head of AI Research)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V3</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-046</code></td>
+                    <td><strong>React Native Human-in-Loop AI Fixer</strong></td>
+                    <td>Product Founder (Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Nov 13, 06:52 UTC</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-047</code></td>
+                    <td><strong>AI Automation Agency Lead</strong></td>
+                    <td>Agency Founder (Agency Principal)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-048</code></td>
+                    <td><strong>iOS Supabase Mobile SaaS</strong></td>
+                    <td>Mobile Lead (Co-Founder & Mobile Lead)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-049</code></td>
+                    <td><strong>SaaS Bug Fixes & API Polish</strong></td>
+                    <td>Product Owner (Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-050</code></td>
+                    <td><strong>AI Agent Developer for Healthcare Clinic</strong></td>
+                    <td>Clinic Founder (Medical Director)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-051</code></td>
+                    <td><strong>Card Trading Platform (Rip Your's)</strong></td>
+                    <td>Founder (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-052</code></td>
+                    <td><strong>Activity Discovery & Booking SaaS</strong></td>
+                    <td>Founding Developer (Co-Founder & Head of Product)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-053</code></td>
+                    <td><strong>E-Commerce SaaS Scalable Platform</strong></td>
+                    <td>VP Technology (Co-Founder & VP Tech)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-054</code></td>
+                    <td><strong>AI Integration & Scraping Engine</strong></td>
+                    <td>Founder (Founder & Data Lead)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V3</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-055</code></td>
+                    <td><strong>AI SaaS Platform for Documents</strong></td>
+                    <td>Product Founder (Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-056</code></td>
+                    <td><strong>Social Marketplace Platform</strong></td>
+                    <td>Technical Co-Founder (CTO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-057</code></td>
+                    <td><strong>SaaS Design & Polish Client</strong></td>
+                    <td>Design Lead (Head of Product & Design)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-058</code></td>
+                    <td><strong>GoHighLevel AI Automation Studio</strong></td>
+                    <td>Agency Founder (Managing Director)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-059</code></td>
+                    <td><strong>Full-Stack Software Engineer Lead</strong></td>
+                    <td>VP Technology (VP Engineering)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-060</code></td>
+                    <td><strong>React Native Marketplace Launch</strong></td>
+                    <td>Founder (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-061</code></td>
+                    <td><strong>Web App Deployment Troubleshoot</strong></td>
+                    <td>Founder (Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-062</code></td>
+                    <td><strong>AI SaaS Architecture & Scalability</strong></td>
+                    <td>Engineering Lead (Head of Engineering)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-063</code></td>
+                    <td><strong>AI Application Developer Lead</strong></td>
+                    <td>CTO (Chief Technology Officer)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V3</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-064</code></td>
+                    <td><strong>Python & AI Agent Developer Lead</strong></td>
+                    <td>AI Founder (Founder & Chief AI Officer)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V3</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-065</code></td>
+                    <td><strong>AI-Assisted Web & Mobile Builder</strong></td>
+                    <td>Studio Principal (Managing Director)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-066</code></td>
+                    <td><strong>GHL Integration Specialist Lead</strong></td>
+                    <td>Agency Owner (Founder & Principal)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-067</code></td>
+                    <td><strong>Mobile App Developers Lead</strong></td>
+                    <td>Mobile Director (Head of Mobile)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-068</code></td>
+                    <td><strong>Full-Stack SaaS Engineer Lead</strong></td>
+                    <td>CTO (Co-Founder & CTO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-069</code></td>
+                    <td><strong>Flutter Mobile App & SaaS Dashboard</strong></td>
+                    <td>Product Founder (Founder & Product Head)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V2</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-070</code></td>
+                    <td><strong>Front-End Developer AI-Assisted UI</strong></td>
+                    <td>Engineering Manager (Engineering Manager & Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">70/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-071</code></td>
+                    <td><strong>OmniFlow Logistics</strong></td>
+                    <td>Marcus Vance (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">72/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-072</code></td>
+                    <td><strong>TeleMedica Core</strong></td>
+                    <td>Dr. Elena Rostova (Chief Medical Officer & Founder)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">73/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-073</code></td>
+                    <td><strong>DocuPulse AI</strong></td>
+                    <td>Nathaniel Cross (Head of Engineering)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">74/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-074</code></td>
+                    <td><strong>RetailSync Hub</strong></td>
+                    <td>Chloe Davies (VP Technology)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">75/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-075</code></td>
+                    <td><strong>ScribeFlow Health</strong></td>
+                    <td>Arjun Patel (Founder & CTO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">76/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-076</code></td>
+                    <td><strong>Kinetix Fleet</strong></td>
+                    <td>Derek Miller (Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">77/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-077</code></td>
+                    <td><strong>CuraSync EHR</strong></td>
+                    <td>Rebecca Stone (Founder & CEO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">78/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-078</code></td>
+                    <td><strong>EduLoom Platform</strong></td>
+                    <td>Tariq Mansour (CTO)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">79/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-079</code></td>
+                    <td><strong>PropManage Cloud</strong></td>
+                    <td>Bradley Cooper (Founder & Product Lead)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">80/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-080</code></td>
+                    <td><strong>NeuroPulse Diagnostics</strong></td>
+                    <td>Dr. Sarah Lin (Founder & Chief Scientist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">81/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-081</code></td>
+                    <td><strong>AutoLease Pro</strong></td>
+                    <td>Gareth Evans (Managing Director)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">82/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-082</code></td>
+                    <td><strong>VibeAgent Studio</strong></td>
+                    <td>Leo Sterling (Founder & AI Lead)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">83/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-083</code></td>
+                    <td><strong>TheraBridge Telehealth</strong></td>
+                    <td>Jessica Albright (Founder & Clinical Director)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">84/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-084</code></td>
+                    <td><strong>BidVelo Marketplace</strong></td>
+                    <td>Martin Haas (Co-Founder & CTO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">85/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-085</code></td>
+                    <td><strong>Synthetix Voice</strong></td>
+                    <td>Priya Sharma (Head of AI Architecture)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">86/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-086</code></td>
+                    <td><strong>DentalFlow Ops</strong></td>
+                    <td>Dr. Mark Henderson (Founder & Managing Dentist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">72/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-087</code></td>
+                    <td><strong>HostCraft ShortStay</strong></td>
+                    <td>Simon Weber (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">73/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-088</code></td>
+                    <td><strong>MedRecruit AI</strong></td>
+                    <td>Hannah Abbott (VP Engineering)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">74/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-089</code></td>
+                    <td><strong>TaskGrid FieldOps</strong></td>
+                    <td>Julian Thorne (Co-Founder & CTO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">75/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-090</code></td>
+                    <td><strong>PromptEngine Labs</strong></td>
+                    <td>Zachary Taylor (Founder)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">76/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-091</code></td>
+                    <td><strong>VitalSigns Remote</strong></td>
+                    <td>Dr. Kenji Sato (Founder & Chief Medical Officer)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">77/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-092</code></td>
+                    <td><strong>FreightMate Dispatch</strong></td>
+                    <td>Damian Cole (Head of Technology)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">78/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-093</code></td>
+                    <td><strong>CampusPrep LMS</strong></td>
+                    <td>Amina Khan (Founder & Academic Director)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">79/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-094</code></td>
+                    <td><strong>BioVigilance Safety</strong></td>
+                    <td>Dr. Arthur Pendelton (Founder & VP Clinical)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">80/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-095</code></td>
+                    <td><strong>RentEquip Exchange</strong></td>
+                    <td>Brett Walker (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">81/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-096</code></td>
+                    <td><strong>CogniBot CustomerAI</strong></td>
+                    <td>Felix Baumgartner (CTO)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">82/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-097</code></td>
+                    <td><strong>OptiClinic PMS</strong></td>
+                    <td>Dr. Rachel Green (Founder & Managing Optometrist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">83/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-098</code></td>
+                    <td><strong>ShiftWork Staffing</strong></td>
+                    <td>Kyle O'Connor (Co-Founder & Head of Product)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">84/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-099</code></td>
+                    <td><strong>DeepScan Medical</strong></td>
+                    <td>Dr. Victor Morales (Founder & Chief AI Officer)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">85/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-100</code></td>
+                    <td><strong>SkillBridge B2B</strong></td>
+                    <td>Theresa Meyer (VP Engineering)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">86/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-101</code></td>
+                    <td><strong>AgenticCommerce.io</strong></td>
+                    <td>Lucas Silva (Founder & CEO)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">72/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-102</code></td>
+                    <td><strong>CareConnect Telecare</strong></td>
+                    <td>Dr. Miriam Al-Hashimi (Founder & CEO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">73/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-103</code></td>
+                    <td><strong>TradeWave B2B</strong></td>
+                    <td>Jan de Jong (Head of Product & Tech)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">74/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-104</code></td>
+                    <td><strong>LegalScribe AI</strong></td>
+                    <td>Charles Montgomery (Founder & Managing Partner)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">75/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-105</code></td>
+                    <td><strong>HealthMetrics Studio</strong></td>
+                    <td>Dr. Emily Watson (Chief Technology Officer)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">76/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-106</code></td>
+                    <td><strong>PropFlow Syndication</strong></td>
+                    <td>David Sterling (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">77/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-107</code></td>
+                    <td><strong>PharmaTrack Compliance</strong></td>
+                    <td>Dr. Gregory House (Chief Compliance Officer)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">78/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-108</code></td>
+                    <td><strong>AgentOps Cloud</strong></td>
+                    <td>Alexander Hayes (Founder & Chief Architect)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">79/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-109</code></td>
+                    <td><strong>CleanEnergy Grid</strong></td>
+                    <td>Natalie Vance (VP Engineering)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">80/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-110</code></td>
+                    <td><strong>PsychoCare Online</strong></td>
+                    <td>Dr. Laura Bern (Founder & Clinical Lead)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">81/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-111</code></td>
+                    <td><strong>AutoParts Direct</strong></td>
+                    <td>Keith Richardson (Managing Director)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">82/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-112</code></td>
+                    <td><strong>VeroVoice Medical</strong></td>
+                    <td>Dr. Samuel Bennett (Founder & CEO)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">83/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-113</code></td>
+                    <td><strong>LearnSphere LMS</strong></td>
+                    <td>Farhan Siddiqui (CTO & Co-Founder)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">84/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-114</code></td>
+                    <td><strong>CargoBids Freight</strong></td>
+                    <td>Robert King (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">85/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-115</code></td>
+                    <td><strong>DermaScan AI</strong></td>
+                    <td>Dr. Chloe Martin (Medical Director & Founder)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">86/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-116</code></td>
+                    <td><strong>CreatorLaunch Studio</strong></td>
+                    <td>Maxine Dubois (Founder & Creative Lead)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">72/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-117</code></td>
+                    <td><strong>CardioTrack Remote</strong></td>
+                    <td>Dr. Anthony Ross (Founder & Chief Cardiologist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">73/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-118</code></td>
+                    <td><strong>VendorHub B2B</strong></td>
+                    <td>Brian Walsh (VP Product & Technology)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">74/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-119</code></td>
+                    <td><strong>GenAI Workflow Engine</strong></td>
+                    <td>Siddharth Rao (Head of AI Engineering)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">75/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-120</code></td>
+                    <td><strong>PediatricCare Portal</strong></td>
+                    <td>Dr. Claire Dupont (Founder & Managing Pediatrician)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">76/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-121</code></td>
+                    <td><strong>HomePro Contractor Network</strong></td>
+                    <td>Jason Miller (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">77/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-122</code></td>
+                    <td><strong>PathologyCloud Labs</strong></td>
+                    <td>Dr. Henrik Lindqvist (Chief Medical Technologist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">78/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-123</code></td>
+                    <td><strong>TutorMatch Global</strong></td>
+                    <td>Zainab Al-Mansoor (Co-Founder & CEO)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">79/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-124</code></td>
+                    <td><strong>SmartDispatch AI</strong></td>
+                    <td>Oliver Schmidt (CTO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">80/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-125</code></td>
+                    <td><strong>OncoTrack Oncology</strong></td>
+                    <td>Dr. Beatrice Vance (Founder & Medical Oncologist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">81/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-126</code></td>
+                    <td><strong>AutoDirect Auctions</strong></td>
+                    <td>Malcolm Fraser (Managing Director)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">82/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-127</code></td>
+                    <td><strong>AI Legal Auditor</strong></td>
+                    <td>Douglas Wright (Founder & Senior Counsel)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">83/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-128</code></td>
+                    <td><strong>RehabPulse Clinic</strong></td>
+                    <td>Dr. Ryan Cooper (Founder & Clinical Lead)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">84/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-129</code></td>
+                    <td><strong>AssetLease B2B</strong></td>
+                    <td>Nigel Thornberry (VP Technology)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">85/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-130</code></td>
+                    <td><strong>MediBot Triage</strong></td>
+                    <td>Dr. Fatima Zahra (Founder & Chief Medical Officer)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">86/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-131</code></td>
+                    <td><strong>CourseCraft Studio</strong></td>
+                    <td>Ethan Huntley (Founder & Product Head)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">72/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-132</code></td>
+                    <td><strong>B2B SupplyChain Sync</strong></td>
+                    <td>Jonas Lind (Chief Technology Officer)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">73/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-133</code></td>
+                    <td><strong>DialysisRemote Monitoring</strong></td>
+                    <td>Dr. Alan Grant (Medical Director & Founder)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">74/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-134</code></td>
+                    <td><strong>ContractorBids App</strong></td>
+                    <td>Liam Gallagher (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">75/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-135</code></td>
+                    <td><strong>DeepCure Genomics</strong></td>
+                    <td>Dr. Sophia Chen (Founder & Bioinformatics Lead)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">76/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-136</code></td>
+                    <td><strong>TalentMatrix B2B</strong></td>
+                    <td>Harvey Specter (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">77/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-137</code></td>
+                    <td><strong>OptoCare Practice PMS</strong></td>
+                    <td>Dr. Kenneth Cole (Managing Director & Optometrist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">78/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-138</code></td>
+                    <td><strong>FintechLedger Cloud</strong></td>
+                    <td>Julian Vance (CTO & Co-Founder)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">79/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-139</code></td>
+                    <td><strong>AI Agent Testing Hub</strong></td>
+                    <td>Oscar Wilde (Founder & Chief Architect)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">80/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-140</code></td>
+                    <td><strong>SeniorLiving CareOps</strong></td>
+                    <td>Dr. Martha Stewart (Founder & Clinical Ops Lead)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">81/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-141</code></td>
+                    <td><strong>LogisticsFleet AI</strong></td>
+                    <td>Travis Scott (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">82/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-142</code></td>
+                    <td><strong>FertilityFirst Clinic</strong></td>
+                    <td>Dr. Jennifer Lopez (Medical Director & Co-Founder)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">83/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-143</code></td>
+                    <td><strong>AgenticSales Assistant</strong></td>
+                    <td>Alexander Pierce (Head of Engineering)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">84/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-144</code></td>
+                    <td><strong>ArtisanMarket Direct</strong></td>
+                    <td>Clara Oswald (Founder & Creative Director)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">85/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-145</code></td>
+                    <td><strong>NeuroScribe Clinic</strong></td>
+                    <td>Dr. Stephen Strange (Founder & Chief Neurologist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">86/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-146</code></td>
+                    <td><strong>PropertyVault Escrow</strong></td>
+                    <td>Arthur Pendelton Jr. (Managing Director)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">72/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-147</code></td>
+                    <td><strong>TelePsych Alliance</strong></td>
+                    <td>Dr. Fiona Gallagher (Chief Clinical Officer)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">73/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-148</code></td>
+                    <td><strong>CodePilot AI LMS</strong></td>
+                    <td>Linus Torvald Jr. (Founder & Lead Architect)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">74/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-149</code></td>
+                    <td><strong>CharterJet Booking</strong></td>
+                    <td>Sebastian Shaw (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">75/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-150</code></td>
+                    <td><strong>AllergyCare Portal</strong></td>
+                    <td>Dr. Bruce Banner (Founder & Chief Allergist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">76/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-151</code></td>
+                    <td><strong>VibeScraper Cloud</strong></td>
+                    <td>Tony Stark Jr. (Founder)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">77/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-152</code></td>
+                    <td><strong>EquipmentRental Pro</strong></td>
+                    <td>Hank Pym (VP Operations & Tech)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">78/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-153</code></td>
+                    <td><strong>PediatricEcho DX</strong></td>
+                    <td>Dr. Natasha Romanoff (Medical Director & Founder)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">79/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-154</code></td>
+                    <td><strong>FreelanceFlow B2B</strong></td>
+                    <td>Peter Parker (Co-Founder & CTO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">80/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-155</code></td>
+                    <td><strong>DocuSign AI Assistant</strong></td>
+                    <td>Wanda Maximoff (Head of AI Product)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">81/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-156</code></td>
+                    <td><strong>CosmeticSurgery Hub</strong></td>
+                    <td>Dr. Stephen Strange Jr. (Founder & Plastic Surgeon)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">82/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-157</code></td>
+                    <td><strong>AutoBroker Pro UK</strong></td>
+                    <td>James Bond (Managing Director)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">83/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-158</code></td>
+                    <td><strong>SleepApnea Cloud</strong></td>
+                    <td>Dr. Matthew Murdock (Founder & Pulmonologist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">84/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-159</code></td>
+                    <td><strong>MarketplaceScaffolder</strong></td>
+                    <td>Reed Richards (Founder & Chief Architect)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">85/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-160</code></td>
+                    <td><strong>RadiologyScribe Pro</strong></td>
+                    <td>Dr. Charles Xavier (Chief Radiologist & Founder)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">86/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-161</code></td>
+                    <td><strong>VenueBooking Live</strong></td>
+                    <td>Steve Rogers (Founder & CEO)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">72/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-162</code></td>
+                    <td><strong>OncologyTrials Match</strong></td>
+                    <td>Dr. Jean Grey (Founder & Clinical Trials Director)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">73/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-163</code></td>
+                    <td><strong>MicroSaaS Launchpad</strong></td>
+                    <td>Thor Odinson (Founder)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">74/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-164</code></td>
+                    <td><strong>DentalLab Connect</strong></td>
+                    <td>Dr. Scott Summers (Founder & Managing Prosthodontist)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">75/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-165</code></td>
+                    <td><strong>TruckLoad Direct</strong></td>
+                    <td>Logan Howlett (VP Dispatch Operations)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P4_V1</span></td>
+                    <td><span class="audit-score">76/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-166</code></td>
+                    <td><strong>GenomicAI Therapeutics</strong></td>
+                    <td>Dr. Emma Frost (Chief Science Officer & Founder)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">77/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-167</code></td>
+                    <td><strong>SkillSync Enterprise</strong></td>
+                    <td>Erik Lehnsherr (Founder & CEO)</td>
+                    <td>Edtech</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">78/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-168</code></td>
+                    <td><strong>AutoAuction Live</strong></td>
+                    <td>Arthur Dent (Founder & Auctioneer)</td>
+                    <td>Marketplaces</td>
+                    <td><span class="pillar-tag">P3_V1</span></td>
+                    <td><span class="audit-score">79/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-169</code></td>
+                    <td><strong>ClinicNotes AI</strong></td>
+                    <td>Dr. Leonard McCoy (Chief Medical Information Officer)</td>
+                    <td>Healthcare</td>
+                    <td><span class="pillar-tag">P2_V1</span></td>
+                    <td><span class="audit-score">80/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+                <tr>
+                    <td><code>MEGI-LEAD-2026-170</code></td>
+                    <td><strong>VibeCode Deploy Hub</strong></td>
+                    <td>Ford Prefect (Founder & Lead Architect)</td>
+                    <td>Ai_saas</td>
+                    <td><span class="pillar-tag">P1_V1</span></td>
+                    <td><span class="audit-score">81/100</span></td>
+                    <td><span class="status-pill status-step">Touch 1 of 4</span></td>
+                    <td style="color: #38bdf8;">Completed</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="text-align: center; color: var(--text-muted); font-size: 13px; margin-top: 40px;">
+        MegiCode Automated Outreach Engine | Ghulam Mujtaba (Founder & CTO) | Live System Proof: aestheticsplace.pk & campusaxis.pk
+    </div>
+</body>
+</html>

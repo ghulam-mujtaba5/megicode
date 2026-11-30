@@ -1,0 +1,263 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MegiCode Brand Identity, Asset Standard & Bio Specification",
+  "description": "Single-source-of-truth brand assets, color palette, multi-tier bios, and proof anchors for MegiCode off-page SEO profiles and content syndication.",
+  "brand": {
+    "name": "MegiCode",
+    "legal_name": "MegiCode Software Services",
+    "entity_type": "Organization",
+    "founded": "2025-07",
+    "headquarters": {
+      "city": "Lahore",
+      "country": "Pakistan",
+      "region": "Punjab"
+    },
+    "contact": {
+      "email": "contact@megicode.com",
+      "support_email": "support@megicode.com",
+      "admin_email": "megicode@gmail.com",
+      "calendly": "https://calendly.com/megicode/30min"
+    },
+    "domains": {
+      "apex": "https://www.megicode.com",
+      "shield": "https://megicode.tech",
+      "insights": "https://www.megicode.com/insights",
+      "projects": "https://www.megicode.com/projects",
+      "pricing": "https://www.megicode.com/pricing",
+      "contact": "https://www.megicode.com/contact"
+    },
+    "leadership": [
+      {
+        "name": "Ghulam Mujtaba",
+        "role": "Principal Architect & CTO",
+        "bio": "AI Engineer & Principal Architect with 3+ years evaluating multi-turn LLMs for Meta and Silicon Valley clients. Google AI Professional and Google Cybersecurity certified.",
+        "education": "COMSATS University Islamabad, Lahore Campus (BSE Software Engineering, Class of 2026)"
+      },
+      {
+        "name": "Azan Wahla",
+        "role": "Chief Executive Officer (CEO)",
+        "bio": "Executive lead overseeing global client operations, sprint delivery, and product strategy."
+      }
+    ],
+    "taglines": {
+      "primary": "Your AI-Powered Technical Partner",
+      "secondary": "AI-Powered Software Development for Startups & Businesses",
+      "outcome": "From Idea to Scale — Your Fractional CTO & AI Engineering Team"
+    }
+  },
+  "color_palette": {
+    "primary_blue": {
+      "hex": "#4573df",
+      "rgb": "rgb(69, 115, 223)",
+      "role": "Core brand color, trust anchor, primary buttons, verified badges, active links."
+    },
+    "deep_blue": {
+      "hex": "#2d4fa2",
+      "rgb": "rgb(45, 79, 162)",
+      "role": "Enterprise depth, dark gradient endpoints, corporate headers."
+    },
+    "action_orange": {
+      "hex": "#ff9800",
+      "rgb": "rgb(255, 152, 0)",
+      "role": "High-salience conversion accent strictly reserved for high-priority consultation CTAs."
+    },
+    "dark_surface": {
+      "hex": "#1d2127",
+      "rgb": "rgb(29, 33, 39)",
+      "role": "Primary dark canvas, dark card backgrounds, code block surfaces."
+    },
+    "light_surfaces": [
+      {
+        "hex": "#ffffff",
+        "role": "Crisp white containers and elevated card surfaces."
+      },
+      {
+        "hex": "#f8fafc",
+        "role": "Slate-50 soft page background."
+      },
+      {
+        "hex": "#e8eaf6",
+        "role": "Subtle indigo-tinted secondary section background."
+      }
+    ],
+    "body_text": {
+      "hex": "#334155",
+      "role": "Slate-700 high-legibility body text."
+    },
+    "headline_text": {
+      "hex": "#1d2127",
+      "role": "Slate-900 high-contrast headline copy."
+    }
+  },
+  "visual_assets": {
+    "avatar_master_1_1": {
+      "path": "public/logo-icon.png",
+      "absolute_workspace_path": "e:/megicode/public/logo-icon.png",
+      "format": "PNG",
+      "aspect_ratio": "1:1",
+      "file_size_bytes": 6453,
+      "recommended_use": "Square brand avatar for Linktree, Reddit, Medium, Gravatar, and social accounts."
+    },
+    "vector_icon": {
+      "path": "public/logo-icon.svg",
+      "absolute_workspace_path": "e:/megicode/public/logo-icon.svg",
+      "format": "SVG",
+      "aspect_ratio": "Scalable",
+      "file_size_bytes": 6273,
+      "recommended_use": "Scalable vector avatar and inline UI mark."
+    },
+    "pwa_master_512": {
+      "path": "public/meta/android-chrome-512x512.png",
+      "absolute_workspace_path": "e:/megicode/public/meta/android-chrome-512x512.png",
+      "format": "PNG",
+      "dimensions": "512x512",
+      "file_size_bytes": 77611,
+      "recommended_use": "OpenAI Custom GPT builder icon, Google Schema.org Organization logo, high-res PWA master."
+    },
+    "pwa_icon_192": {
+      "path": "public/meta/android-chrome-192x192.png",
+      "absolute_workspace_path": "e:/megicode/public/meta/android-chrome-192x192.png",
+      "format": "PNG",
+      "dimensions": "192x192",
+      "file_size_bytes": 13118,
+      "recommended_use": "Mobile launcher icon and medium Web 2.0 avatar."
+    },
+    "apple_touch_icon": {
+      "path": "public/meta/apple-touch-icon.png",
+      "absolute_workspace_path": "e:/megicode/public/meta/apple-touch-icon.png",
+      "format": "PNG",
+      "dimensions": "180x180",
+      "file_size_bytes": 11229,
+      "recommended_use": "iOS home screen mark and high-density square avatar."
+    },
+    "wordmark_dark_svg": {
+      "path": "public/logo-main-dark.svg",
+      "absolute_workspace_path": "e:/megicode/public/logo-main-dark.svg",
+      "format": "SVG",
+      "file_size_bytes": 6764,
+      "recommended_use": "Scalable dark theme logo + wordmark for headers and dark banners."
+    },
+    "wordmark_light_svg": {
+      "path": "public/logo-main-light.svg",
+      "absolute_workspace_path": "e:/megicode/public/logo-main-light.svg",
+      "format": "SVG",
+      "file_size_bytes": 6677,
+      "recommended_use": "Scalable light theme logo + wordmark for white profile headers."
+    },
+    "og_social_preview": {
+      "path": "public/meta/og-image.png",
+      "absolute_workspace_path": "e:/megicode/public/meta/og-image.png",
+      "format": "PNG",
+      "dimensions": "1200x630",
+      "file_size_bytes": 51562,
+      "recommended_use": "OpenGraph social preview card for LinkedIn, Twitter, Slack, Discord."
+    },
+    "twitter_card": {
+      "path": "public/meta/twitter-card.png",
+      "absolute_workspace_path": "e:/megicode/public/meta/twitter-card.png",
+      "format": "PNG",
+      "dimensions": "1200x630",
+      "file_size_bytes": 44446,
+      "recommended_use": "Twitter / X summary_large_image card."
+    }
+  },
+  "bios": {
+    "micro": {
+      "tier": "micro",
+      "character_count": 157,
+      "max_characters": 160,
+      "text": "Megicode builds AI-powered software, SaaS MVPs, intelligent automation, and custom web platforms for startups and growing businesses. Your technical partner.",
+      "target_platforms": [
+        "X / Twitter Bio",
+        "GitHub Org Bio",
+        "Medium Author Bio",
+        "DEV.to Short Bio",
+        "Linktree Subtitle"
+      ]
+    },
+    "short": {
+      "tier": "short",
+      "word_count": 54,
+      "target_word_range": "50-60",
+      "character_count": 401,
+      "text": "Megicode is an AI software engineering agency and technical partner based in Lahore, Pakistan, serving startups and growing businesses globally. We specialize in full-stack AI SaaS MVP development, custom RAG chatbots, workflow automation, and clinic management systems. With senior engineering, transparent fixed pricing, and agile execution, we ship production-grade software in weeks, not quarters.",
+      "target_platforms": [
+        "Reddit Profile About",
+        "Linktree Description Card",
+        "Crunchbase Short Description",
+        "Product Hunt Maker Bio"
+      ]
+    },
+    "medium": {
+      "tier": "medium",
+      "word_count": 132,
+      "target_word_range": "120-150",
+      "character_count": 1016,
+      "text": "Megicode turns AI, automation, and custom software into measurable business outcomes for startups, non-technical founders, and expanding enterprises worldwide. Founded by AI Engineer Ghulam Mujtaba (Principal Architect & CTO) and Azan Wahla (CEO), Megicode bridges the gap between experimental AI prototypes and production-grade software. We eliminate the risks of bloated agency fees and fragile codebases by building secure, high-performance systems using modern engineering stacks including Next.js 15, React 19, FastAPI, Supabase, Turso, and Node.js. Our delivered platforms include Pakistan's largest student platform (CampusAxis, serving 260,000+ students across 260+ universities), The Aesthetics Place full-stack clinic operations platform, and European growth agency web portals. Whether you need a 2-week MVP roadmap sprint or an enterprise-grade multi-tenant platform, Megicode delivers senior engineering with fixed, transparent pricing. Explore our case studies and engineering insights at megicode.com.",
+      "target_platforms": [
+        "Medium Publication About",
+        "DEV.to Organization Description",
+        "Hashnode Blog Bio",
+        "Web 2.0 Tech Portals"
+      ]
+    },
+    "long": {
+      "tier": "long",
+      "word_count": 270,
+      "target_word_range": "250+",
+      "character_count": 2144,
+      "text": "Megicode is an AI software development agency and fractional technical co-founder headquartered in Lahore, Pakistan, partnering with startups, healthcare clinics, and growing enterprises across the United States, United Kingdom, Europe, the UAE, and Pakistan. Megicode specializes in guiding founders from initial concept to scalable, production-ready systems through lean AI SaaS MVP development, custom LLM integrations, autonomous workflow agents, multi-tenant web platforms, mobile applications, and comprehensive business process automation.\n\nFounded in July 2025 by Ghulam Mujtaba (CTO & Principal Architect, possessing 3+ years in multi-turn LLM evaluation for Meta and Silicon Valley clients, certified in Google AI Professional and Google Cybersecurity) and Azan Wahla (CEO), Megicode was built specifically to challenge legacy agency models that deliver fragile prototypes, vendor lock-in, or endless hourly billing. Megicode operates exclusively on fixed-scope, outcome-first engineering sprints: ranging from $400 MVP roadmap planning sessions to complete $4,500+ production SaaS deployments engineered with strict multi-tenant security, automated billing, and high-performance cloud infrastructure.\n\nKey delivered proof platforms include:\n1. The Aesthetics Place (aestheticsplace.pk) — A dual-purpose healthcare platform featuring automated WhatsApp consultation booking, electronic medical records, automated billing calculations, and a 364-entry medical AI chatbot knowledge base covering 34 aesthetic treatments.\n2. CampusAxis (campusaxis.pk) — Megicode's flagship student community portal serving 260,000+ active students across 260+ Pakistani universities with 48,700+ past papers, custom GPA and merit calculators (#1–#3 Google rankings), and verified faculty reviews.\n3. Wajdan Digital Alchemy (wajdan.co) — A high-converting European growth marketing agency web application engineered for Core Web Vitals performance and paid traffic conversion.\n\nTo eliminate technical risk and build scalable software, contact Megicode at contact@megicode.com or visit https://www.megicode.com to schedule an engineering discovery consultation.",
+      "target_platforms": [
+        "Clutch Agency Profile",
+        "GoodFirms Agency Overview",
+        "Substack Publication About",
+        "About.me Biography",
+        "Corporate Directory Listings"
+      ]
+    }
+  },
+  "proof_anchors": {
+    "the_aesthetics_place": {
+      "name": "The Aesthetics Place",
+      "live_url": "https://aestheticsplace.pk",
+      "case_study_url": "https://www.megicode.com/projects/aesthetics-clinic-platform",
+      "client": "Dr. Qandeel Sardar, Founder & CEO",
+      "industry": "Healthcare & Aesthetic Medicine",
+      "location": "Dil Chowk, Civil Lines, Sheikhupura, Pakistan",
+      "key_metrics": {
+        "digital_transformation": "0 to full website + internal clinic management portal",
+        "treatments_showcased": "7 core aesthetic procedures",
+        "booking_automation": "Manual WhatsApp to automated routing and consultation scheduling",
+        "record_lookup_speed": "Minutes to seconds",
+        "billing_errors": "Completely eliminated with automated invoice generation",
+        "ai_knowledge_base": "364-entry medical AI chatbot across 34 treatments"
+      }
+    },
+    "campusaxis": {
+      "name": "CampusAxis",
+      "live_url": "https://campusaxis.pk",
+      "case_study_url": "https://www.megicode.com/projects/campusaxis-university-portal",
+      "industry": "EdTech & Higher Education Community",
+      "scale": {
+        "active_students": "260,000+",
+        "universities_served": "260+",
+        "past_papers_library": "48,719+",
+        "study_resources": "8,136+",
+        "faculty_reviewed": "444+",
+        "google_search_dominance": "#1 to #3 rankings for university GPA and merit calculators",
+        "app_distribution": "Web and Microsoft Store"
+      }
+    },
+    "wajdan_digital_alchemy": {
+      "name": "Wajdan Digital Alchemy",
+      "live_url": "https://wajdan.co",
+      "case_study_url": "https://www.megicode.com/projects/wajdan-growth-system-website",
+      "client": "M. Wajahat Ali, Co-Founder",
+      "industry": "European Growth Marketing Agency",
+      "key_metrics": {
+        "consultation_show_up_rate": "28% to 84%",
+        "performance": "Engineered for Core Web Vitals and paid traffic conversion"
+      }
+    }
+  }
+}

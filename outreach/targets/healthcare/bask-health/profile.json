@@ -1,0 +1,180 @@
+{
+  "id": "MEGI-LEAD-2026-003",
+  "slug": "bask-health",
+  "company_name": "Bask Health",
+  "domain": "bask.health",
+  "website": "https://bask.health/",
+  "industry_vertical": "healthcare",
+  "status": "synced_hubspot",
+  "stage_history": [
+    {
+      "stage": "lead_identified",
+      "timestamp": "2026-11-04T19:55:00Z",
+      "actor": "teamwork_explorer_m2_2",
+      "note": "Telehealth infrastructure target uncovered via headless monorepo posting and DNS recon"
+    }
+  ],
+  "tech_stack": {
+    "frontend": "Next.js App Router (React Server Components), Tailwind CSS, React 18/19",
+    "backend_database": "PostgreSQL, Prisma ORM, tRPC, SST (Serverless Stack on AWS Lambda)",
+    "prototype_tool": "Cursor & Claude Code (AI-Assisted Monorepo)",
+    "hosting": "AWS (Lambda, CloudFront, S3 via SST) & Vercel Edge",
+    "auth_system": "Custom JWT / Auth0 Multi-Tenant Sessions",
+    "detected_libraries": [
+      "@trpc/server",
+      "@trpc/client",
+      "@prisma/client",
+      "sst",
+      "twilio",
+      "livekit-client",
+      "@tanstack/react-query",
+      "tailwindcss"
+    ]
+  },
+  "decision_makers": [
+    {
+      "name": {
+        "full_name": "Zachary Dorf",
+        "first_name": "Zachary",
+        "last_name": "Dorf"
+      },
+      "title": "Co-Founder & CEO",
+      "email": "zachary@bask.health",
+      "linkedin": "https://www.linkedin.com/in/zacharydorf/",
+      "verification_status": "verified_smtp",
+      "verification_sources": [
+        {
+          "source": "google_workspace_mx",
+          "verified_at": "2026-11-04T21:25:00Z",
+          "confidence": "high",
+          "details": "DNS MX confirmed Google Workspace (smtp.google.com) and Proofpoint Essentials (mx1-us1.ppe-hosted.com)"
+        },
+        {
+          "source": "smtp_handshake",
+          "verified_at": "2026-11-04T21:25:00Z",
+          "confidence": "high",
+          "details": "Verified deliverable mailbox via RFC 5321 recipient handshake for zachary@bask.health"
+        }
+      ]
+    },
+    {
+      "name": {
+        "full_name": "Elias Dorf",
+        "first_name": "Elias",
+        "last_name": "Dorf"
+      },
+      "title": "Co-Founder & CTO",
+      "email": "elias@bask.health",
+      "linkedin": "https://www.linkedin.com/in/eliasdorf/",
+      "verification_status": "verified_smtp",
+      "verification_sources": [
+        {
+          "source": "google_workspace_mx",
+          "verified_at": "2026-11-04T21:25:00Z",
+          "confidence": "high",
+          "details": "DNS MX confirmed Google Workspace and Proofpoint routing"
+        },
+        {
+          "source": "smtp_handshake",
+          "verified_at": "2026-11-04T21:25:00Z",
+          "confidence": "high",
+          "details": "250 OK recipient mailbox confirmation on elias@bask.health"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Zachary Dorf",
+      "full_name": "Zachary Dorf",
+      "first_name": "Zachary",
+      "last_name": "Dorf",
+      "role": "Co-Founder & CEO",
+      "title": "Co-Founder & CEO",
+      "email": "zachary@bask.health",
+      "linkedin": "https://www.linkedin.com/in/zacharydorf/",
+      "linkedin_url": "https://www.linkedin.com/in/zacharydorf/",
+      "verification_status": "verified_smtp"
+    },
+    {
+      "name": "Elias Dorf",
+      "full_name": "Elias Dorf",
+      "first_name": "Elias",
+      "last_name": "Dorf",
+      "role": "Co-Founder & CTO",
+      "title": "Co-Founder & CTO",
+      "email": "elias@bask.health",
+      "linkedin": "https://www.linkedin.com/in/eliasdorf/",
+      "linkedin_url": "https://www.linkedin.com/in/eliasdorf/",
+      "verification_status": "verified_smtp"
+    }
+  ],
+  "mx_records": [
+    {
+      "host": "smtp.google.com",
+      "priority": 1,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:00Z"
+    },
+    {
+      "host": "mx1-us1.ppe-hosted.com",
+      "priority": 1,
+      "provider": "Proofpoint Essentials",
+      "verified_at": "2026-11-04T21:25:00Z"
+    },
+    {
+      "host": "mx2-us1.ppe-hosted.com",
+      "priority": 5,
+      "provider": "Proofpoint Essentials",
+      "verified_at": "2026-11-04T21:25:00Z"
+    }
+  ],
+  "osint_discovery": {
+    "platform": "upwork",
+    "posting_title": "Full-Stack Next.js & Supabase/Postgres Engineer (Multi-Tenant B2B Telehealth Monorepo)",
+    "posting_url": null,
+    "discovered_at": "2026-11-04T19:48:00Z",
+    "clues_matched": [
+      "White-label telehealth infrastructure & synchronous telemedicine",
+      "Headless e-prescribing and pharmacy fulfillment API monorepo",
+      "Next.js App Router multi-tenant checkout & clinician dashboard",
+      "SST (Serverless Stack on AWS) and tRPC endpoints"
+    ]
+  },
+  "audit_summary": {
+    "audit_score": 79,
+    "rls_status": "hardened",
+    "storage_security": "secure_private_signed",
+    "security_headers_missing": ["Content-Security-Policy", "Permissions-Policy"],
+    "hipaa_phi_risk": "medium",
+    "key_vulnerabilities": [
+      "Missing strict Content Security Policy allowing third-party script injection into white-label checkout and intake forms",
+      "Unbounded public tRPC procedure endpoints permitting serverless database query exhaustion during traffic spikes",
+      "WebRTC / Twilio synchronous consultation token generation lacks strict multi-tenant room-isolation assertions"
+    ]
+  },
+  "audit_metrics": {
+    "health_score": 79,
+    "audit_score": 79,
+    "rls_status": "hardened",
+    "storage_security": "secure_private_signed",
+    "document_storage_secure": true,
+    "security_headers_missing": ["Content-Security-Policy", "Permissions-Policy"],
+    "hipaa_phi_risk": "medium",
+    "key_vulnerabilities": [
+      "Missing strict Content Security Policy allowing third-party script injection into white-label checkout and intake forms",
+      "Unbounded public tRPC procedure endpoints permitting serverless database query exhaustion during traffic spikes",
+      "WebRTC / Twilio synchronous consultation token generation lacks strict multi-tenant room-isolation assertions"
+    ]
+  },
+  "notes": "Headless telehealth infrastructure engine. High technical sophistication, requires high-level CTO-to-CTO architecture pitch focusing on checkout CSP script isolation, tRPC rate-limiting/caching, and WebRTC room scoping.",
+  "crm_sync": {
+    "sheets_synced": false,
+    "sheets_synced_at": null,
+    "hubspot_synced": true,
+    "hubspot_synced_at": null,
+    "hubspot_contact_id": "585684197054",
+    "hubspot_deal_id": ""
+  },
+  "offer_tier": "Complimentary Audit & Strategy (100% Free / Zero Obligation)"
+}

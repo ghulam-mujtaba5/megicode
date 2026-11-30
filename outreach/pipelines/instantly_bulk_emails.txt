@@ -1,0 +1,81 @@
+"Sarah Jenkins" sarah@placeco.co
+"Huzaifa Sial" huzaifa@careforce.ai
+"Zachary Dorf" zachary@bask.health
+"Emilie Faure" emilie@joinjuniver.com
+"Jeremy Gurewitz" jeremy@solace.health
+"Yash Patel" yash@legion.health
+"Founding Team" founder@upwork-saas-lead.io
+"Managing Director" forecourt@cardiff-dealer-dms.co.uk
+"Founder" founder@qivori.com
+"Co-Founders" hello@rituelle.app
+"Head of Engineering" engineering@swiss-fintech-lead.ch
+"Founding Team" founder@upwork-saas-lead.io
+"Managing Director" forecourt@cardiff-dealer-dms.co.uk
+"Founder" founder@qivori.com
+"Co-Founders" hello@rituelle.app
+"Head of Engineering" engineering@swiss-fintech-lead.ch
+"Product Lead" contact@norvika.ca
+"Product Lead" team@posport.io
+"Engineering Lead" dev@keiko-learn.com
+"Founder" hello@gameonhere.com
+"Technical Co-Founder" engineering@ninho.co
+"Sarah Jenkins" sarah@placeco.co
+"Huzaifa Sial" huzaifa@careforce.ai
+"Zachary Dorf" zachary@bask.health
+"Emilie Faure" emilie@joinjuniver.com
+"Jeremy Gurewitz" jeremy@solace.health
+"Yash Patel" yash@legion.health
+"Medical AI Lead" clinical@raredisease-app.org
+"Founder" founder@lovable-crm-sync.io
+"Creator Marketplace Lead" video@creator-videomarket.io
+"Founder" security@legacy-planning.co
+"Product Owner" hello@vibe-saas-optimize.dev
+"Founder & Clinic Partner" partners@vetrewards-portal.com
+"Studio Director" hello@creativestudio-flow.com
+"Security Architect" security@privatedocs-vault.io
+"Clinical Engineering Lead" cmio@medai-diagnostics.tech
+"CTO" tech@healthrules-engine.io
+"Founder & MD" clinical@healthprototype-audit.com
+"CTO" cto@rentalplatform-audit.io
+"Founder" dev@rideflow-deploy.app
+"Founder & Operations Head" ops@fieldservice-pro.io
+"Product Owner" product@jobtrack-live.co
+"Founder" founder@contractor-subflow.com
+"Head of AI" architect@multiagent-saas.ai
+"Hospitality Lead" orders@resto-ordering.online
+"Founder" admin@lms-studentflow.io
+"Product Founder" founder@marketmvp-builder.io
+"VP Technology" technology@ops-internalhub.co
+"Founder" dev@claudeprototype-scale.dev
+"Founding Partner" tech@saudi-retailanalytics.sa
+"CTO" migrate@lowcode-migration.tech
+"CEO" ceo@saaslaunch-fractional.io
+"DevOps Lead" devops@deploytroubleshoot.io
+"CISO" audit@webapp-auditsec.org
+"Founder" creators@webcomic-reader.app
+"Lead Architect" search@vector-searchhub.ai
+"Product Founder" founder@humanloop-aifix.co
+"Agency Founder" partners@aiauto-agencyflow.io
+"Mobile Lead" ios@ios-supasass.app
+"Product Owner" support@saaspolish-studio.com
+"Clinic Founder" director@clinic-aiagents.health
+"Founder" cards@ripyours.com
+"Founding Developer" bookings@experiencebooker.io
+"VP Technology" team@ecomsaas-scale.net
+"Founder" data@aiscrape-flow.io
+"Product Founder" support@docai-platform.tech
+"Technical Co-Founder" cto@socialmarket-app.co
+"Design Lead" product@saasdesign-polish.io
+"Agency Founder" automate@ghl-automationflow.net
+"VP Technology" recruiting@cloudstack-engineer.org
+"Founder" launch@marketmobile-launch.app
+"Founder" help@webapp-deployrescue.com
+"Engineering Lead" eng@scalablesaas-ai.io
+"CTO" cto@aiagents-chatbot.tech
+"AI Founder" ai@pythonai-agentflows.dev
+"Studio Principal" studio@aiassisted-apps.io
+"Agency Owner" owner@ghl-leadengine.com
+"Mobile Director" mobile@mobileapps-scaleflow.net
+"CTO" founders@fullstack-saashub.co
+"Product Founder" flutter@fluttersaas-flow.com
+"Engineering Manager" em@frontend-aiassisted.dev

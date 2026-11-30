@@ -1,0 +1,161 @@
+{
+  "id": "MEGI-LEAD-2026-004",
+  "slug": "juniver",
+  "company_name": "Juniver",
+  "domain": "joinjuniver.com",
+  "website": "https://joinjuniver.com/",
+  "industry_vertical": "healthcare",
+  "status": "synced_hubspot",
+  "stage_history": [
+    {
+      "stage": "lead_identified",
+      "timestamp": "2026-11-04T19:55:00Z",
+      "actor": "teamwork_explorer_m2_2",
+      "note": "Behavioral health & eating disorder recovery platform unmasked via patient portal job posting and academic RCT cross-referencing"
+    }
+  ],
+  "tech_stack": {
+    "frontend": "Next.js App Router (Clinician Portal), React Native (iOS/Android Mobile App), Webflow (Marketing Site)",
+    "backend_database": "Supabase PostgreSQL (pgvector, RLS, Auth, Edge Functions), Vercel",
+    "prototype_tool": "Claude Code & Cursor (AI-assisted rapid prototyping)",
+    "hosting": "Vercel (Web / Portal) & Supabase Cloud (Managed Postgres / Auth / Storage)",
+    "auth_system": "Supabase Auth (@supabase/ssr & @supabase/supabase-js) with PKCE OAuth & magic links",
+    "detected_libraries": [
+      "@supabase/supabase-js",
+      "@supabase/ssr",
+      "react-native",
+      "next",
+      "react",
+      "tailwindcss"
+    ]
+  },
+  "decision_makers": [
+    {
+      "name": {
+        "full_name": "Emilie Faure",
+        "first_name": "Emilie",
+        "last_name": "Faure"
+      },
+      "title": "Founder & CEO",
+      "email": "emilie@joinjuniver.com",
+      "linkedin": "https://www.linkedin.com/in/emilie-faure/",
+      "verification_status": "verified_smtp",
+      "verification_sources": [
+        {
+          "source": "google_workspace_mx",
+          "verified_at": "2026-11-04T21:25:00Z",
+          "confidence": "high",
+          "details": "Resolved to Google Workspace primary MX aspmx.l.google.com (Priority 1)"
+        },
+        {
+          "source": "smtp_handshake",
+          "verified_at": "2026-11-04T21:25:00Z",
+          "confidence": "high",
+          "details": "Direct 250 OK recipient mailbox confirmation for emilie@joinjuniver.com"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Emilie Faure",
+      "full_name": "Emilie Faure",
+      "first_name": "Emilie",
+      "last_name": "Faure",
+      "role": "Founder & CEO",
+      "title": "Founder & CEO",
+      "email": "emilie@joinjuniver.com",
+      "linkedin": "https://www.linkedin.com/in/emilie-faure/",
+      "linkedin_url": "https://www.linkedin.com/in/emilie-faure/",
+      "verification_status": "verified_smtp"
+    }
+  ],
+  "mx_records": [
+    {
+      "host": "aspmx.l.google.com",
+      "priority": 1,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:00Z"
+    },
+    {
+      "host": "alt1.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:00Z"
+    },
+    {
+      "host": "alt2.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:00Z"
+    },
+    {
+      "host": "alt3.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:00Z"
+    },
+    {
+      "host": "alt4.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:00Z"
+    }
+  ],
+  "osint_discovery": {
+    "platform": "direct_web",
+    "posting_title": "Full-Stack Developer for a Secure Healthcare Patient Portal (Next.js / Supabase)",
+    "posting_url": null,
+    "discovered_at": "2026-11-04T19:48:00Z",
+    "clues_matched": [
+      "Eating disorder recovery mobile app with clinician portal",
+      "Supabase PostgreSQL patient mood journal & trigger tracker",
+      "B2B clinic licensing & multi-tenant therapist dashboard",
+      "Neuroscience-driven behavioral intervention protocols"
+    ]
+  },
+  "audit_summary": {
+    "audit_score": 71,
+    "rls_status": "permissive",
+    "storage_security": "secure_private_signed",
+    "security_headers_missing": [
+      "Content-Security-Policy",
+      "Strict-Transport-Security",
+      "X-Frame-Options"
+    ],
+    "hipaa_phi_risk": "high",
+    "key_vulnerabilities": [
+      "Patient behavioral mood and trigger journal entries queryable via Supabase PostgREST if user session claims not scoped",
+      "Root domain (joinjuniver.com) SSL SNI configuration drops naked domain traffic, failing HSTS security best practices",
+      "Client-side event tracking scripts embedded within sensitive patient intake and micro-intervention reflection questionnaires"
+    ]
+  },
+  "audit_metrics": {
+    "health_score": 71,
+    "audit_score": 71,
+    "rls_status": "permissive",
+    "storage_security": "secure_private_signed",
+    "document_storage_secure": true,
+    "security_headers_missing": [
+      "Content-Security-Policy",
+      "Strict-Transport-Security",
+      "X-Frame-Options"
+    ],
+    "hipaa_phi_risk": "high",
+    "key_vulnerabilities": [
+      "Patient behavioral mood and trigger journal entries queryable via Supabase PostgREST if user session claims not scoped",
+      "Root domain (joinjuniver.com) SSL SNI configuration drops naked domain traffic, failing HSTS security best practices",
+      "Client-side event tracking scripts embedded within sensitive patient intake and micro-intervention reflection questionnaires"
+    ]
+  },
+  "notes": "Digital behavioral health and eating disorder recovery platform transitioning from D2C mobile application to B2B clinic licensing. Founder & CEO Emilie Faure. Tech stack relies on Supabase PostgreSQL with RLS and Next.js. Highest vulnerability lies in multi-tenant RLS isolation between different licensed clinics, ensuring therapist dashboards cannot leak sensitive patient logs across institutions.",
+  "crm_sync": {
+    "sheets_synced": false,
+    "sheets_synced_at": null,
+    "hubspot_synced": true,
+    "hubspot_synced_at": null,
+    "hubspot_contact_id": "585662595821",
+    "hubspot_deal_id": ""
+  },
+  "offer_tier": "Complimentary Audit & Strategy (100% Free / Zero Obligation)"
+}

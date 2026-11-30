@@ -1,0 +1,419 @@
+Lead_ID,Email,First_Name,Last_Name,Full_Name,Company_Name,Website,Title,LinkedIn_URL,Audit_Score,Key_Vulnerability,Offer_Tier,Touch_1_Subject,Touch_1_Body,Touch_2_Subject,Touch_2_Body,Touch_3_Subject,Touch_3_Body,Touch_4_Subject,Touch_4_Body
+MEGI-LEAD-2026-003,zachary@bask.health,Zachary,Dorf,Zachary Dorf,Bask Health,https://bask.health/,Co-Founder & CEO,https://www.linkedin.com/in/zacharydorf/,79,Missing strict Content Security Policy allowing third-party script injection into white-label checkout and intake forms,$250 Audit,Bask Health technical audit: Preparing your Next.js + tRPC monorepo for enterprise telehealth scale,"Hi Elias and Zachary,
+
+I came across Bask Health's impressive headless telehealth infrastructure—building an end-to-end monorepo that unifies asynchronous intake, e-prescribing routing, nationwide pharmacy fulfillment, and synchronous consultations tackles a massive operational hurdle for digital health brands.
+
+As Founder & CTO of MegiCode, my core engineering focus is auditing, securing, and scaling high-reliability Next.js App Router platforms backed by TypeScript, tRPC, and PostgreSQL. We recently engineered the complete clinical operations platform for Aesthetics Place (a doctor-led clinical system at https://aestheticsplace.pk), so strict multi-tenant privacy, role separation (RBAC), and HIPAA compliance are our day-to-day discipline.
+
+When scaling a white-label telehealth monorepo to enterprise healthcare partners and multi-provider networks, three technical hurdles typically surface during due diligence:
+
+1. White-Label Checkout CSP Isolation: The absence of a strict Content Security Policy on embedded checkout and intake widgets leaves third-party client domains open to DOM injection and cross-site scripting risks during patient payment and intake.
+2. Unbounded tRPC Procedure Endpoints: Publicly accessible tRPC query routers without sliding-window rate-limiting risk serverless AWS Lambda concurrency exhaustion and RDS PostgreSQL connection pool saturation during sudden traffic spikes.
+3. Synchronous WebRTC Consultation Room Scoping: Real-time Twilio/WebRTC consultation tokens require strict cryptographic tenant and encounter binding to eliminate room enumeration or session crosstalk between clinical brands.
+
+Complimentary 48-Hour Production-Readiness Audit & Strategy Session (100% Free / Zero Obligation):
+• Free Keep / Fix / Rebuild Blueprint: We preserve your existing UI and user workflows while evaluating the underlying database, RLS policies, and API layer.
+• Security & Permissions Review: Full line-by-line verification of schema, tenant isolation, and role-based permissions.
+• Secret Bleed & Server Action Review: Ensuring zero client-side service role key exposure.
+• Live Strategy & Project Demo: A brief walkthrough of our live clinical platform (Aesthetics Place at https://aestheticsplace.pk) demonstrating multi-tenant clinical RBAC and sub-3s query routing.
+• Transparent, Cost-Effective Execution Hint: If you later decide you want our team to implement the production hardening, we work on agile fixed-sprint milestones ($1,500-$3,000) or flexible boutique rates ($30-$40/hr)—delivering senior full-stack AI engineering at a fraction of typical US agency overhead ($150+/hr).
+
+Would you be open to an initial 15-minute technical sync (https://calendly.com/megicode/30min) or reviewing a sample audit report under mutual NDA this week?
+
+Best regards,
+
+Ghulam Mujtaba  
+Founder & CTO | MegiCode  
+https://megicode.com | ghulam@megicode.tech",Re: Bask Health technical audit: Preparing your Next.js + tRPC monorepo for enterprise telehealth scale,"Hi Elias and Zachary,
+
+Wanted to follow up on my note regarding Bask Health's database and API architecture.
+
+I put together a quick 3-point technical checklist on isolating multi-tenant data that engineering leads typically review before onboarding large enterprise telehealth clients:
+
+1. Enforcing organization-scoped RLS and tenant isolation at the database layer rather than relying on front-end query filters.
+2. Protecting storage buckets by replacing static public URLs with 15-minute cryptographically signed tokens for clinical intake documents and patient IDs.
+3. Validating Next.js Server Actions and tRPC procedures with strict server-side session checks to prevent unauthenticated data mutations.
+
+Happy to send over the PDF checklist or compare notes if you're currently reviewing Bask Health's permissions model.
+
+Best regards,
+
+Ghulam Mujtaba  
+Founder & CTO | MegiCode  
+https://megicode.com | ghulam@megicode.tech",Re: Bask Health technical audit: Preparing your Next.js + tRPC monorepo for enterprise telehealth scale,"Hi Elias and Zachary,
+
+Sharing a quick reference from our recent engineering build of the Aesthetics Place clinical platform (https://aestheticsplace.pk).
+
+When Dr. Qandeel Sardar brought us on, their clinic operated manually with WhatsApp scheduling and paper charts. We architected a dual-purpose Next.js App Router system with strict Role-Based Access Control (RBAC):
+
+• Treating physicians have private clinical dashboards with rich-text procedure notes, diagnostic photos, and patient histories.
+• Clinic administrators and receptionists handle appointment rosters and generate invoices, with zero programmatic access to doctor diagnosis records or clinical photos.
+• High-performance edge data layer using Turso libSQL and MongoDB cut patient record lookup to under 3 seconds, and billing calculation errors were completely eliminated.
+
+If you're currently structuring tenant boundary isolation or API security for Bask Health, I’m happy to share the exact architectural patterns we implemented.
+
+Would you have 15 minutes for a brief chat this week (https://calendly.com/megicode/30min)?
+
+Best regards,
+
+Ghulam Mujtaba  
+Founder & CTO | MegiCode  
+https://megicode.com | ghulam@megicode.tech",Re: Bask Health technical audit: Preparing your Next.js + tRPC monorepo for enterprise telehealth scale,"Hi Elias and Zachary,
+
+Looks like you may already have technical audit and backend engineering support in place for Bask Health.
+
+I’ll step back for now and won't follow up again on this thread. Feel free to keep my details handy whenever you’re preparing to scale your Next.js + tRPC monorepo, conduct security due diligence for enterprise healthcare partnerships, or harden your serverless AWS infrastructure.
+
+Wishing you and the team great momentum scaling the platform.
+
+Best regards,
+
+Ghulam Mujtaba  
+Founder & CTO | MegiCode  
+https://megicode.com | ghulam@megicode.tech"
+MEGI-LEAD-2026-002,huzaifa@careforce.ai,Huzaifa,Sial,Huzaifa Sial,Careforce AI,https://careforce.ai/,Co-Founder & CEO,https://www.linkedin.com/in/huzaifasial/,74,Voice call transcript table ('call_transcripts') in Supabase PostgreSQL lacks granular RLS policies for multi-provider clinic isolation,$250 Audit,Careforce AI technical audit: Preparing your Next.js 15 + FastAPI architecture for clinic pilots,"Hi Huzaifa and Ayush,
+
+Huge congratulations on the YC F24 batch momentum with Careforce AI. Achieving sub-700ms conversational turn-taking with LiveKit and Retell while routing phone calls into EHRs solves a massive front-desk operational headache for outpatient medical clinics.
+
+As Founder & CTO of MegiCode, my core engineering focus is auditing, securing, and scaling high-reliability Next.js 15 + Supabase (PostgreSQL, Row Level Security, Edge Functions) and FastAPI platforms. We recently engineered the complete clinical operations and booking platform for Aesthetics Place (a doctor-led clinic system at https://aestheticsplace.pk), so healthcare role hierarchies, strict tenant privacy, and audit-ready data pipelines are our day-to-day discipline.
+
+When early voice AI healthcare platforms begin onboarding regional medical practices or handling sensitive patient calls, they typically encounter three critical compliance hurdles:
+1. Permissive Row Level Security (RLS) on Transcripts: Application-level clinic filtering in FastAPI must be mirrored by strict PostgreSQL RLS policies on Supabase tables so direct client JWT queries cannot leak cross-clinic call dialog.
+2. Telephony Webhook Verification: Ingestion endpoints for telephony and audio callbacks require timing-safe cryptographic HMAC signatures and timestamp checks to prevent unauthorized transcript spoofing.
+3. Cache Privacy & Signed Audio Playback: Transient patient triage state in Redis must be encrypted at rest, and recorded call audio must be served via 15-minute cryptographically signed URLs.
+
+Complimentary 48-Hour Production-Readiness Audit & Strategy Session (100% Free / Zero Obligation):
+• Free Keep / Fix / Rebuild Blueprint: We preserve your existing UI and user workflows while evaluating the underlying database, RLS policies, and API layer.
+• Security & Permissions Review: Full line-by-line verification of schema, tenant isolation, and role-based permissions.
+• Secret Bleed & Server Action Review: Ensuring zero client-side service role key exposure.
+• Live Strategy & Project Demo: A brief walkthrough of our live clinical platform (Aesthetics Place at https://aestheticsplace.pk) demonstrating multi-tenant clinical RBAC and sub-3s query routing.
+• Transparent, Cost-Effective Execution Hint: If you later decide you want our team to implement the production hardening, we work on agile fixed-sprint milestones ($1,500-$3,000) or flexible boutique rates ($30-$40/hr)—delivering senior full-stack AI engineering at a fraction of typical US agency overhead ($150+/hr).
+
+Would you be open to an initial 15-minute technical sync (https://calendly.com/megicode/30min) or reviewing a sample audit report under mutual NDA this week?
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: Careforce AI technical audit: Preparing your Next.js 15 + FastAPI architecture for clinic pilots,"Hi Huzaifa and Ayush,
+
+Wanted to follow up on my note regarding Careforce AI's database architecture. 
+
+I put together a quick 3-point checklist on isolating multi-tenant data in PostgreSQL that founders typically review before onboarding real pilot users:
+1. Enforcing organization-scoped RLS policies at the table level rather than relying on front-end query filters.
+2. Protecting storage buckets by replacing static public URLs with 15-minute cryptographically signed tokens.
+3. Validating Next.js Server Actions with server-side session checks to prevent unauthenticated data mutations.
+
+Happy to send over the PDF checklist or compare notes if you're currently reviewing Careforce AI's permissions model.
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: Careforce AI technical audit: Preparing your Next.js 15 + FastAPI architecture for clinic pilots,"Hi Huzaifa and Ayush,
+
+Sharing a quick reference from our recent engineering build of the Aesthetics Place clinical platform (https://aestheticsplace.pk). 
+
+When Dr. Qandeel Sardar brought us on, their clinic operated manually with WhatsApp scheduling and paper charts. We architected a dual-purpose Next.js App Router system with strict Role-Based Access Control (RBAC):
+• Treating physicians have private clinical dashboards with rich-text procedure notes and patient histories.
+• Clinic administrators and receptionists handle appointment rosters and generate invoices, with zero programmatic access to doctor diagnosis records or clinical photos.
+• Data layer combines Turso libSQL at the edge for sub-5ms daily rosters with MongoDB Atlas for patient charts. Patient record lookup dropped from minutes to under 3 seconds (<3s), and billing calculation errors were completely eliminated (0 billing calculation errors).
+
+If you're currently structuring user role boundaries or database security for Careforce AI, I’m happy to share the exact PostgreSQL schema and RLS pattern we implemented. 
+
+Would you have 15 minutes for a brief chat this week (https://calendly.com/megicode/30min)?
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: Careforce AI technical audit: Preparing your Next.js 15 + FastAPI architecture for clinic pilots,"Hi Huzaifa and Ayush,
+
+Looks like you may already have technical audit and backend engineering support in place for Careforce AI. 
+
+I’ll step back for now and won't follow up again on this thread. Feel free to keep my details handy whenever you’re preparing to scale your Next.js + Supabase backend, conduct security due diligence for enterprise pilots, or transition an AI prototype into hardened production.
+
+Wishing you and the team great momentum with the launch.
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech"
+MEGI-LEAD-2026-004,emilie@joinjuniver.com,Emilie,Faure,Emilie Faure,Juniver,https://joinjuniver.com/,Founder & CEO,https://www.linkedin.com/in/emilie-faure/,71,Patient behavioral mood and trigger journal entries queryable via Supabase PostgREST if user session claims not scoped,$250 Audit,Juniver technical audit: Preparing your Next.js + Supabase platform for clinic licensing,"Hi Emilie,
+
+I came across Juniver's work pioneering neuroscience-driven eating disorder recovery—validating your urge-surfing and behavioral intervention protocols through clinical trials with King's College London tackles a critical gap in disordered eating care that traditional therapy struggles to solve.
+
+As Founder & CTO of MegiCode, my core engineering focus is auditing, securing, and scaling high-reliability Next.js App Router + Supabase (PostgreSQL, RLS, Edge Functions) platforms. We recently engineered the complete clinical operations and booking platform for Aesthetics Place (a doctor-led clinic system at https://aestheticsplace.pk), so healthcare role hierarchies, strict tenant privacy, and audit-ready data pipelines are our day-to-day discipline.
+
+As Juniver expands from a direct-to-consumer mobile app into licensing your clinician portal to external outpatient clinics, three architectural hurdles typically surface during provider due diligence:
+
+1. Multi-Tenant Row Level Security (RLS) Isolation: Default or D2C-focused Supabase database policies often rely on simple user IDs. When external therapists log in, policies must enforce strict organization-scoped isolation so Clinic A's clinicians can never query patient mood logs or binge trigger diaries belonging to Clinic B.
+2. Root Domain SSL / SNI Edge Routing: Direct requests to joinjuniver.com drop connection with TLS handshake errors before reaching your Cloudflare edge, triggering browser warning screens that damage institutional credibility during enterprise procurement.
+3. Behavioral Intake Tracking Exposure: Client-side analytics scripts loaded within sensitive symptom assessment webviews risk transmitting behavioral inputs in violation of HHS HIPAA online tracking guidance.
+
+Complimentary 48-Hour Production-Readiness Audit & Strategy Session (100% Free / Zero Obligation):
+• Free Keep / Fix / Rebuild Blueprint: We preserve your existing UI and user workflows while evaluating the underlying database, RLS policies, and API layer.
+• Security & Permissions Review: Full line-by-line verification of schema, tenant isolation, and role-based permissions.
+• Secret Bleed & Server Action Review: Ensuring zero client-side service role key exposure.
+• Live Strategy & Project Demo: A brief walkthrough of our live clinical platform (Aesthetics Place at https://aestheticsplace.pk) demonstrating multi-tenant clinical RBAC and sub-3s query routing.
+• Transparent, Cost-Effective Execution Hint: If you later decide you want our team to implement the production hardening, we work on agile fixed-sprint milestones ($1,500-$3,000) or flexible boutique rates ($30-$40/hr)—delivering senior full-stack AI engineering at a fraction of typical US agency overhead ($150+/hr).
+
+Would you be open to an initial 15-minute technical sync (https://calendly.com/megicode/30min) or reviewing a sample audit report under mutual NDA this week?
+
+Best regards,
+
+Ghulam Mujtaba  
+Founder & CTO | MegiCode  
+https://megicode.com | ghulam@megicode.tech",Re: Juniver technical audit: Preparing your Next.js + Supabase platform for clinic licensing,"Hi Emilie,
+
+Wanted to follow up on my note regarding Juniver's database architecture.
+
+I put together a quick 3-point checklist on isolating multi-tenant data in PostgreSQL that founders typically review before onboarding real clinical provider partners:
+
+1. Enforcing organization-scoped RLS policies at the table level in Supabase rather than relying on front-end query filters.
+2. Protecting storage buckets by replacing static public URLs with 15-minute cryptographically signed tokens for clinical documents and progress reports.
+3. Validating Next.js Server Actions with server-side session checks to prevent unauthenticated data mutations.
+
+Happy to send over the PDF checklist or compare notes if you're currently reviewing Juniver's permissions model.
+
+Best regards,
+
+Ghulam Mujtaba  
+Founder & CTO | MegiCode  
+https://megicode.com | ghulam@megicode.tech",Re: Juniver technical audit: Preparing your Next.js + Supabase platform for clinic licensing,"Hi Emilie,
+
+Sharing a quick reference from our recent engineering build of the Aesthetics Place clinical platform (https://aestheticsplace.pk).
+
+When Dr. Qandeel Sardar brought us on, their clinic operated manually with WhatsApp scheduling and paper charts. We architected a dual-purpose Next.js App Router system with strict Role-Based Access Control (RBAC):
+
+• Treating physicians have private clinical dashboards with rich-text procedure notes and patient histories.
+• Clinic administrators and receptionists handle appointment rosters and generate invoices, with zero programmatic access to doctor diagnosis records or clinical photos.
+• Patient record lookup dropped from minutes to under 3 seconds, and billing calculation errors were completely eliminated using our Turso libSQL and MongoDB edge architecture.
+
+If you're currently structuring provider role boundaries or database security for Juniver, I’m happy to share the exact PostgreSQL schema and RLS pattern we implemented.
+
+Would you have 15 minutes for a brief chat this week (https://calendly.com/megicode/30min)?
+
+Best regards,
+
+Ghulam Mujtaba  
+Founder & CTO | MegiCode  
+https://megicode.com | ghulam@megicode.tech",Re: Juniver technical audit: Preparing your Next.js + Supabase platform for clinic licensing,"Hi Emilie,
+
+Looks like you may already have technical audit and backend engineering support in place for Juniver.
+
+I’ll step back for now and won't follow up again on this thread. Feel free to keep my details handy whenever you’re preparing to scale your Next.js + Supabase backend, conduct security due diligence for enterprise clinic licensing, or transition an AI prototype into hardened production.
+
+Wishing you and the team great momentum with the clinic rollout.
+
+Best regards,
+
+Ghulam Mujtaba  
+Founder & CTO | MegiCode  
+https://megicode.com | ghulam@megicode.tech"
+MEGI-LEAD-2026-006,yash@legion.health,Yash,Patel,Yash Patel,Legion Health,https://legion.health/,Co-Founder & CEO,https://www.linkedin.com/in/yash-patel-legion/,73,Supabase PostgREST endpoint exposed on api.legion.health requires strict RLS audit for multi-clinic isolation,$250 Audit,Legion Health technical audit: Preparing your Next.js + Supabase backend for clinic network scaling,"Hi Yash,
+
+I’ve been following Legion Health’s progress since YC S21—enabling primary care practices and digital health platforms to integrate board-certified telepsychiatrists into their workflows in under 72 hours solves an acute clinical access bottleneck.
+
+I’m the Founder & CTO of MegiCode. We specialize in auditing, securing, and scaling high-reliability Next.js App Router and Supabase (PostgreSQL, Row Level Security, Edge Functions) architectures for clinical SaaS platforms. We recently engineered the complete clinical operations and electronic medical records platform for Aesthetics Place (a doctor-led clinical system at https://aestheticsplace.pk), so strict healthcare role hierarchies, multi-tenant isolation, and audit-ready data pipelines are our day-to-day discipline.
+
+In conducting a non-intrusive architectural review of Legion Health's public infrastructure (app.legionhealth.com on Vercel and api.legion.health on Supabase), three technical areas stood out as you scale provider onboarding across enterprise health systems:
+1. Supabase PostgREST Multi-Clinic Isolation: The direct CNAME on api.legion.health exposes PostgREST endpoints publicly. Ensuring PostgreSQL Row Level Security (RLS) policies strictly enforce JWT clinic claims (auth.jwt() -> app_metadata) rather than client-supplied query filters guarantees that Partner Clinic A can never query psychiatric encounters belonging to Partner Clinic B.
+2. Psychiatric Intake Caching Hygiene: Ensuring transient PHQ-9/GAD-7 intake state and psychiatric briefs cached in Redis are encrypted with AES-256-GCM envelope encryption and strict TTL eviction to meet HIPAA § 164.312 specifications.
+3. Healthie EHR Webhook Queue Resilience: Verifying HMAC SHA-256 signatures and idempotent deduplication tables on incoming EHR encounter syncs to prevent scheduling desynchronization.
+
+Complimentary 48-Hour Production-Readiness Audit & Strategy Session (100% Free / Zero Obligation):
+• Free Keep / Fix / Rebuild Blueprint: We preserve your existing UI and user workflows while evaluating the underlying database, RLS policies, and API layer.
+• Security & Permissions Review: Full line-by-line verification of schema, tenant isolation, and role-based permissions.
+• Secret Bleed & Server Action Review: Ensuring zero client-side service role key exposure.
+• Live Strategy & Project Demo: A brief walkthrough of our live clinical platform (Aesthetics Place at https://aestheticsplace.pk) demonstrating multi-tenant clinical RBAC and sub-3s query routing.
+• Transparent, Cost-Effective Execution Hint: If you later decide you want our team to implement the production hardening, we work on agile fixed-sprint milestones ($1,500-$3,000) or flexible boutique rates ($30-$40/hr)—delivering senior full-stack AI engineering at a fraction of typical US agency overhead ($150+/hr).
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: Legion Health technical audit: Preparing your Next.js + Supabase backend for clinic network scaling,"Hi Yash,
+
+Wanted to follow up on my note regarding Legion Health's Next.js + Supabase architecture and multi-clinic data isolation.
+
+I put together a quick 3-point technical checklist on isolating multi-tenant clinical data in PostgreSQL that digital health founders typically review before onboarding major provider groups:
+1. Enforcing multi-tenant RLS policies at the table level bound directly to verified JWT app metadata rather than relying on front-end query filters.
+2. Protecting storage buckets by replacing static file URLs with 15-minute cryptographically signed URLs for all psychiatric evaluation records and clinical charts.
+3. Validating Next.js Server Actions with server-side session checks (supabase.auth.getUser()) to prevent unauthenticated data mutations.
+
+Happy to send over the PDF checklist or compare notes if you and Cameron are currently reviewing Legion Health's permissions model.
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: Legion Health technical audit: Preparing your Next.js + Supabase backend for clinic network scaling,"Hi Yash,
+
+Sharing a quick reference from our recent engineering build of the Aesthetics Place clinical platform (https://aestheticsplace.pk).
+
+When Dr. Qandeel Sardar brought us on, their clinic operated manually with fragmented WhatsApp booking threads and paper charts. We architected a dual-purpose Next.js App Router system with strict Role-Based Access Control (RBAC):
+• Treating physicians have private clinical dashboards with rich-text procedure notes and patient histories.
+• Clinic administrators and receptionists handle appointment rosters and billing queues, with zero programmatic access to doctor diagnosis records or clinical photos.
+• Edge data infrastructure powered by Turso libSQL and MongoDB Atlas reduced patient record lookup from several minutes to under 3 seconds (<3s), while completely eliminating billing calculation errors (0 billing calculation errors).
+• Private storage architecture protected all patient procedure photography behind 15-minute cryptographically signed URL tokens.
+
+If you're currently structuring multi-provider role boundaries, Healthie EHR webhook workers, or database security for Legion Health, I’m happy to share the exact architectural patterns we implemented.
+
+Would you have 15 minutes for a brief chat this week (https://calendly.com/megicode/30min)?
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: Legion Health technical audit: Preparing your Next.js + Supabase backend for clinic network scaling,"Hi Yash,
+
+Looks like you may already have technical audit and architecture optimization support in place for Legion Health.
+
+I’ll step back for now and won't follow up again on this thread. Feel free to keep my details handy whenever you’re preparing to scale your Next.js App Router frontend, conduct security due diligence for enterprise hospital contracts, or harden your Supabase PostgreSQL cluster.
+
+Wishing you and the Legion Health team continued success expanding the telepsychiatry network.
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech"
+MEGI-LEAD-2026-001,sarah@placeco.co,Sarah,Jenkins,Sarah Jenkins,PlaceCo,https://placeco.co/,Clinical Co-Founder & RN,https://www.linkedin.com/in/sarah-jenkins-rn-placeco,68,Permissive PostgreSQL RLS policy on placement_requests and patient_transfers tables allowing cross-tenant read/write by any authenticated Supabase user,$250 Audit,PlaceCo technical audit: Preparing your Next.js + Supabase prototype for clinic pilots,"Hi Sarah,
+
+I came across PlaceCo’s work modernizing hospital discharge and post-acute care placement—automating bed matching and patient transitions to SNFs and ALFs tackles an operational bottleneck that hospital case managers and nurse navigators desperately need streamlined to prevent readmission penalties.
+
+As Founder & CTO of MegiCode, my core engineering focus is auditing, securing, and scaling high-reliability Next.js 14 App Router + Supabase (PostgreSQL, Row Level Security, Edge Functions) platforms. We recently engineered the complete clinical operations and booking platform for Aesthetics Place (a doctor-led clinic system at https://aestheticsplace.pk), so healthcare role hierarchies, strict tenant privacy, and audit-ready data pipelines are our day-to-day discipline.
+
+When early healthcare SaaS platforms built with rapid AI tooling prepare to onboard real hospital providers or handle sensitive patient transfers, they typically face three critical architectural hurdles:
+1. Permissive Row Level Security (RLS): Default database policies often allow one authenticated facility to query another facility’s referral records.
+2. Clinical Document Exposure: Patient discharge packets, nursing summaries, and Continuity of Care Documents require private storage buckets with cryptographically signed, short-lived URLs and audit trails—never static public links.
+3. Database Integrity vs. UI Rules: Healthcare readiness rules (insurance acceptance, bed type availability, mobility status) must live in PostgreSQL check constraints, not just front-end form state.
+
+Complimentary 48-Hour Production-Readiness Audit & Strategy Session (100% Free / Zero Obligation):
+• Free Keep / Fix / Rebuild Blueprint: We preserve your existing UI and user workflows while evaluating the underlying database, RLS policies, and API layer.
+• Security & Permissions Review: Full line-by-line verification of schema, tenant isolation, and role-based permissions.
+• Secret Bleed & Server Action Review: Ensuring zero client-side service role key exposure.
+• Live Strategy & Project Demo: A brief walkthrough of our live clinical platform (Aesthetics Place at https://aestheticsplace.pk) demonstrating multi-tenant clinical RBAC and sub-3s query routing.
+• Transparent, Cost-Effective Execution Hint: If you later decide you want our team to implement the production hardening, we work on agile fixed-sprint milestones ($1,500-$3,000) or flexible boutique rates ($30-$40/hr)—delivering senior full-stack AI engineering at a fraction of typical US agency overhead ($150+/hr).
+
+Would you be open to an initial 15-minute technical sync (https://calendly.com/megicode/30min) or reviewing a sample audit report under mutual NDA this week?
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: PlaceCo technical audit: Preparing your Next.js + Supabase prototype for clinic pilots,"Hi Sarah,
+
+Wanted to follow up on my note regarding PlaceCo's database architecture. 
+
+I put together a quick 3-point checklist on isolating multi-tenant data in PostgreSQL that founders typically review before onboarding real pilot users:
+1. Enforcing organization-scoped RLS policies at the table level rather than relying on front-end query filters.
+2. Protecting storage buckets by replacing static public URLs with 15-minute cryptographically signed tokens.
+3. Validating Next.js Server Actions with server-side session checks to prevent unauthenticated data mutations.
+
+Happy to send over the PDF checklist or compare notes if you're currently reviewing PlaceCo's permissions model.
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: PlaceCo technical audit: Preparing your Next.js + Supabase prototype for clinic pilots,"Hi Sarah,
+
+Sharing a quick reference from our recent engineering build of the Aesthetics Place clinical platform (https://aestheticsplace.pk). 
+
+When Dr. Qandeel Sardar brought us on, their clinic operated manually with WhatsApp scheduling and paper charts. We architected a dual-purpose Next.js App Router system with strict Role-Based Access Control (RBAC):
+• Treating physicians have private clinical dashboards with rich-text procedure notes and patient histories.
+• Clinic administrators and receptionists handle appointment rosters and generate invoices, with zero programmatic access to doctor diagnosis records or clinical photos.
+• Data layer combines Turso libSQL at the edge for sub-5ms daily rosters with MongoDB Atlas for patient charts. Patient record lookup dropped from minutes to under 3 seconds (<3s), and billing calculation errors were completely eliminated (0 billing calculation errors).
+
+If you're currently structuring user role boundaries or database security for PlaceCo, I’m happy to share the exact PostgreSQL schema and RLS pattern we implemented. 
+
+Would you have 15 minutes for a brief chat this week (https://calendly.com/megicode/30min)?
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: PlaceCo technical audit: Preparing your Next.js + Supabase prototype for clinic pilots,"Hi Sarah,
+
+Looks like you may already have technical audit and backend engineering support in place for PlaceCo. 
+
+I’ll step back for now and won't follow up again on this thread. Feel free to keep my details handy whenever you’re preparing to scale your Next.js + Supabase backend, conduct security due diligence for enterprise pilots, or transition an AI prototype into hardened production.
+
+Wishing you and the team great momentum with the launch.
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech"
+MEGI-LEAD-2026-005,jeremy@solace.health,Jeremy,Gurewitz,Jeremy Gurewitz,Solace Health,https://solace.health/,CEO & Co-Founder,https://www.linkedin.com/in/jeremygurewitz/,76,Advocate directory search endpoint on find.solace.health vulnerable to unauthenticated automated scraping,$250 Audit,Solace Health marketplace architecture: Multi-tenant data isolation & advocate matching,"Hi Jeremy,
+
+I’ve been following Solace Health’s nationwide healthcare advocate marketplace—connecting patients and family caregivers with vetted advocates to navigate complex diagnoses and fight hospital billing errors tackles a high-friction bottleneck that families desperately need solved.
+
+I’m the Founder & CTO of MegiCode. We specialize in auditing, securing, and scaling high-reliability Next.js, React, and PostgreSQL architectures for healthcare and multi-sided marketplace platforms. We recently engineered the complete clinical operations and medical records platform for Aesthetics Place (a doctor-led clinical system at https://aestheticsplace.pk), so strict healthcare role hierarchies, tenant data isolation, and audit-ready data pipelines are our day-to-day discipline.
+
+In conducting a non-intrusive architectural review of Solace Health's public client properties (find.solace.health and app.solace.health), three technical areas stood out as you prepare for broader enterprise payor and employer health plan integrations:
+1. Public Advocate Directory Enumeration: The search and matching endpoints on find.solace.health allow automated scraping of advocate credentials, hourly rates, and real-time scheduling availability without bot attestation or query rate limiting.
+2. Client-Side Telemetry & Config Bleed: The window.env script on app.solace.health exposes third-party monitoring keys and client credentials, which can be hardened against telemetry pollution and denial-of-wallet spikes.
+3. Advocate-to-Patient Multi-Tenant RBAC: Ensuring clinical care plans and insurance appeals on records.solace.health enforce strict cryptographic relationship-level authorization guards at the database layer so no cross-advocate data access is ever possible.
+
+Complimentary 48-Hour Production-Readiness Audit & Strategy Session (100% Free / Zero Obligation):
+• Free Keep / Fix / Rebuild Blueprint: We preserve your existing UI and user workflows while evaluating the underlying database, RLS policies, and API layer.
+• Security & Permissions Review: Full line-by-line verification of schema, tenant isolation, and role-based permissions.
+• Secret Bleed & Server Action Review: Ensuring zero client-side service role key exposure.
+• Live Strategy & Project Demo: A brief walkthrough of our live clinical platform (Aesthetics Place at https://aestheticsplace.pk) demonstrating multi-tenant clinical RBAC and sub-3s query routing.
+• Transparent, Cost-Effective Execution Hint: If you later decide you want our team to implement the production hardening, we work on agile fixed-sprint milestones ($1,500-$3,000) or flexible boutique rates ($30-$40/hr)—delivering senior full-stack AI engineering at a fraction of typical US agency overhead ($150+/hr).
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: Solace Health marketplace architecture: Multi-tenant data isolation & advocate matching,"Hi Jeremy,
+
+Wanted to follow up on my note regarding Solace Health's marketplace architecture and clinical data isolation.
+
+I put together a quick 3-point technical checklist on isolating multi-tenant data in PostgreSQL and Next.js that healthtech founders typically review before scaling provider networks:
+1. Enforcing multi-tenant RLS and relationship-scoped authorization guards at the database level rather than relying on front-end query filters.
+2. Protecting storage buckets by replacing static asset paths with 15-minute cryptographically signed URLs for all clinical appeals and patient diagnostic records.
+3. Validating Next.js Server Actions and backend mutations with strict server-side session checks to prevent unauthenticated state modifications.
+
+Happy to send over the PDF checklist or compare notes if you and Tyson are currently reviewing Solace Health's permissions model.
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: Solace Health marketplace architecture: Multi-tenant data isolation & advocate matching,"Hi Jeremy,
+
+Sharing a quick reference from our recent engineering build of the Aesthetics Place clinical platform (https://aestheticsplace.pk).
+
+When Dr. Qandeel Sardar brought us on, their clinic operated manually with fragmented WhatsApp booking threads and paper charts. We architected a dual-purpose Next.js App Router system with strict Role-Based Access Control (RBAC):
+• Treating physicians have private clinical dashboards with rich-text procedure notes and patient histories.
+• Clinic administrators and receptionists handle appointment rosters and billing queues, with zero programmatic access to doctor diagnosis records or clinical photos.
+• Edge data infrastructure powered by Turso libSQL and MongoDB Atlas reduced patient record lookup from several minutes to under 3 seconds (<3s), while completely eliminating billing calculation errors (0 billing calculation errors).
+• Private storage architecture protected all patient procedure photography behind 15-minute cryptographically signed URL tokens.
+
+If you're currently structuring user role boundaries, directory caching, or database security for Solace Health, I’m happy to share the exact architectural patterns we implemented.
+
+Would you have 15 minutes for a brief chat this week (https://calendly.com/megicode/30min)?
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech",Re: Solace Health marketplace architecture: Multi-tenant data isolation & advocate matching,"Hi Jeremy,
+
+Looks like you may already have technical audit and architecture optimization support in place for Solace Health.
+
+I’ll step back for now and won't follow up again on this thread. Feel free to keep my details handy whenever you’re preparing to scale your Next.js frontend, conduct security due diligence for enterprise payor contracts, or harden your PostgreSQL advocate database.
+
+Wishing you and the Solace Health team continued momentum scaling the advocate network.
+
+Best regards,
+
+Ghulam Mujtaba
+Founder & CTO | MegiCode
+https://megicode.com | ghulam@megicode.tech"

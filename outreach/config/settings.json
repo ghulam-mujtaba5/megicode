@@ -1,0 +1,265 @@
+{
+  "outreach_domain": "megicode.tech",
+  "sending_domain": "megicode.tech",
+  "max_daily_sends": 35,
+  "daily_send_limit": 35,
+  "max_daily_cold_emails": 35,
+  "min_send_interval_seconds": 180,
+  "send_interval_seconds": 180,
+  "min_interval_seconds": 180,
+  "hubspot_portal_id": "247868772",
+  "system": {
+    "engine_name": "MegiCode B2B SaaS Outreach, Technical Auditing & CRM Pipeline Engine",
+    "version": "1.0.0",
+    "environment": "production",
+    "updated_at": "2026-11-04T20:00:00Z"
+  },
+  "deliverability": {
+    "outbound_domain": "megicode.tech",
+    "corporate_apex_domain": "megicode.com",
+    "apex_redirect_target": "https://megicode.com",
+    "redirect_status_code": 301,
+    "primary_mailbox": {
+      "email": "ghulam@megicode.tech",
+      "sender_name": "Ghulam Mujtaba",
+      "sender_title": "Founder & CTO, MegiCode",
+      "provider": "Zoho Mail",
+      "organization_admin": "ghulammujtaba4045@gmail.com"
+    },
+    "mailboxes": [
+      {
+        "id": "mailbox_admin",
+        "email": "ghulam@megicode.tech",
+        "sender_name": "Ghulam Mujtaba",
+        "sender_title": "Founder & CTO, MegiCode",
+        "role": "admin_high_touch",
+        "safe_daily_limit": 35
+      },
+      {
+        "id": "mailbox_outreach",
+        "email": "outreach@megicode.tech",
+        "login_email": "ghulam.megicodeoutreach@megicode.tech",
+        "sender_name": "Ghulam | MegiCode",
+        "sender_title": "CTO & Technical Architect",
+        "role": "cold_outbound_engine",
+        "safe_daily_limit": 35
+      },
+      {
+        "id": "mailbox_team",
+        "email": "team@megicode.tech",
+        "aliases": ["partnerships@megicode.tech"],
+        "sender_name": "MegiCode Partnerships",
+        "sender_title": "Strategic Partnerships & Engineering",
+        "role": "inbound_and_warm_followup",
+        "safe_daily_limit": 35
+      }
+    ],
+    "limits": {
+      "max_cold_sends_per_day": 35,
+      "max_total_sends_per_day": 50,
+      "send_interval_seconds_min": 180,
+      "send_interval_seconds_max": 360,
+      "spam_complaint_target_percent": 0.05,
+      "spam_complaint_ceiling_percent": 0.08,
+      "emergency_shutoff_days": 7
+    },
+    "warmup_schedule": [
+      {
+        "week": 1,
+        "daily_warmup_emails": "5-8",
+        "daily_cold_emails": 0,
+        "total_daily_sends": "5-8",
+        "target_reply_rate_percent": 35,
+        "focus": "IP / Domain reputation seeding"
+      },
+      {
+        "week": 2,
+        "daily_warmup_emails": "10-15",
+        "daily_cold_emails": 0,
+        "total_daily_sends": "10-15",
+        "target_reply_rate_percent": 35,
+        "focus": "Inbox placement optimization"
+      },
+      {
+        "week": 3,
+        "daily_warmup_emails": "20-25",
+        "daily_cold_emails": "3-5",
+        "total_daily_sends": "23-30",
+        "target_reply_rate_percent": 30,
+        "focus": "First targeted cold emails sent"
+      },
+      {
+        "week": 4,
+        "daily_warmup_emails": "30-35",
+        "daily_cold_emails": "10-15",
+        "total_daily_sends": "40-50",
+        "target_reply_rate_percent": 25,
+        "focus": "Steady-state outreach cap reached"
+      }
+    ],
+    "dns_authentication": {
+      "provider": "Cloudflare",
+      "zone_id": "adb4be021f22565b4cc446742c1ec4ab",
+      "nameservers": ["ursula.ns.cloudflare.com", "koa.ns.cloudflare.com"],
+      "mx_records": [
+        { "host": "@", "value": "mx.zoho.com", "priority": 10 },
+        { "host": "@", "value": "mx2.zoho.com", "priority": 20 },
+        { "host": "@", "value": "mx3.zoho.com", "priority": 50 }
+      ],
+      "spf": {
+        "host": "@",
+        "type": "TXT",
+        "value": "v=spf1 include:zohomail.com ~all"
+      },
+      "dkim": {
+        "selector": "zmail._domainkey",
+        "type": "TXT",
+        "key_size": 2048,
+        "status": "verified"
+      },
+      "dmarc": {
+        "host": "_dmarc",
+        "type": "TXT",
+        "value": "v=DMARC1; p=none; rua=mailto:ghulam@megicode.tech; pct=100;"
+      }
+    },
+    "copy_guidelines": {
+      "format_preference": "plain_text",
+      "max_links_per_email": 2,
+      "forbidden_trigger_words": [
+        "Guaranteed",
+        "Free trial",
+        "100% discount",
+        "Urgent",
+        "Risk-free",
+        "Act now",
+        "Click here"
+      ]
+    }
+  },
+  "crm_integrations": {
+    "hubspot": {
+      "portal_id": "247868772",
+      "account_email": "megicode@gmail.com",
+      "api_base_url": "https://api.hubapi.com/crm/v3",
+      "pipeline_id": "megicode_b2b_saas_pipeline",
+      "pipeline_name": "MegiCode B2B SaaS Pipeline",
+      "rate_limit_policy": "100 requests per 10 seconds",
+      "stages": [
+        {
+          "stageId": "lead_identified",
+          "label": "1. Lead Identified & Enriched",
+          "probability": 0.05
+        },
+        { "stageId": "audit_complete", "label": "2. Technical Audit Complete", "probability": 0.1 },
+        { "stageId": "outreach_queued", "label": "3. Outreach Queued", "probability": 0.15 },
+        {
+          "stageId": "outbound_active",
+          "label": "4. Outbound Sequence Active",
+          "probability": 0.2
+        },
+        {
+          "stageId": "warm_response",
+          "label": "5. Warm Response / Conversation",
+          "probability": 0.4
+        },
+        {
+          "stageId": "audit_call_booked",
+          "label": "6. Audit Review Call Booked",
+          "probability": 0.6
+        },
+        {
+          "stageId": "proposal_delivered",
+          "label": "7. Proposal Delivered (Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation) or $5k)",
+          "probability": 0.8
+        },
+        { "stageId": "closed_won", "label": "8. Closed Won", "probability": 1.0 },
+        { "stageId": "closed_lost", "label": "9. Closed Lost / Nurture", "probability": 0.0 }
+      ],
+      "custom_properties": {
+        "contacts": [
+          "megicode_lead_source",
+          "megicode_tech_stack",
+          "megicode_audit_score",
+          "megicode_audit_summary",
+          "megicode_custom_outreach_draft",
+          "megicode_outreach_domain",
+          "megicode_assigned_bde"
+        ],
+        "deals": [
+          "dealname",
+          "pipeline",
+          "dealstage",
+          "amount",
+          "closedate",
+          "megicode_target_slug"
+        ]
+      }
+    },
+    "google_sheets": {
+      "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1efhYe9IfRLYIQSYX4TFmSBtC0lpZHkYWv6S_q-GsH5M/edit",
+      "tab_name": "BDE Master Pipeline",
+      "column_count": 22,
+      "rate_limit_policy": "300 requests per minute",
+      "columns": [
+        "Lead_ID",
+        "Date_Added",
+        "Company_Name",
+        "Website",
+        "Vertical",
+        "Contact_Name",
+        "Contact_Role",
+        "Contact_Email",
+        "Email_Status",
+        "LinkedIn_URL",
+        "Tech_Stack",
+        "Audit_Score",
+        "Key_Vulnerability",
+        "Offer_Tier",
+        "Pipeline_Stage",
+        "Outreach_Domain",
+        "Outreach_Sender",
+        "Last_Touch_Date",
+        "Cadence_Step",
+        "HubSpot_Contact_ID",
+        "HubSpot_Deal_ID",
+        "Audit_Doc_Path"
+      ]
+    }
+  },
+  "commercial_offers": {
+    "wedge_audit": {
+      "name": "48-Hour Production-Readiness Audit",
+      "price_usd": 250,
+      "turnaround_hours": 48,
+      "deliverables": [
+        "Keep / Fix / Rebuild Scope Assessment",
+        "Line-by-Line Supabase PostgreSQL RLS Lockdown",
+        "Storage Security & Signed URL Audit",
+        "Secret Bleed & Server Action Review",
+        "Executive Due Diligence & Pilot Roadmap"
+      ]
+    },
+    "production_sprints": {
+      "lean_mvp_hardening": {
+        "name": "Lean MVP Hardening Sprint",
+        "min_usd": 4500,
+        "max_usd": 6500,
+        "timeline_weeks": "4-6"
+      },
+      "core_production_platform": {
+        "name": "Full Production SaaS Build Sprint",
+        "min_usd": 6500,
+        "max_usd": 12000,
+        "timeline_weeks": "6-10"
+      }
+    }
+  },
+  "assets_and_links": {
+    "calendly_discovery": "https://calendly.com/megicode/30min",
+    "hubspot_meetings": "https://meetings-na2.hubspot.com/megicode",
+    "agency_website": "https://megicode.com",
+    "production_reference_clinic": "https://aestheticsplace.pk",
+    "founder_credly_badge": "https://www.credly.com/go/0O7aHDNz"
+  }
+}

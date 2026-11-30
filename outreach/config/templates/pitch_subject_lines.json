@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "verticals": {
+    "healthcare_saas": {
+      "name": "Healthcare & Telehealth SaaS",
+      "subject_lines": [
+        {
+          "variant_id": "HLTH_A",
+          "category": "directness",
+          "text": "{{company_name}} technical audit: Preparing your {{tech_stack}} prototype for clinic pilots",
+          "open_rate_target": "> 48%",
+          "recommended_context": "Founders actively preparing for clinical pilots or enterprise healthcare onboarding"
+        },
+        {
+          "variant_id": "HLTH_B",
+          "category": "technical_value",
+          "text": "Architecture review: Hardening {{product_name}}'s referral workflows before provider onboarding",
+          "open_rate_target": "> 45%",
+          "recommended_context": "Clinical founders transitioning from workflow prototypes to multi-provider systems"
+        },
+        {
+          "variant_id": "HLTH_C",
+          "category": "peer_connection",
+          "text": "Healthcare SaaS audit (re: Next.js + Supabase data isolation)",
+          "open_rate_target": "> 42%",
+          "recommended_context": "Technical founders or fractional CTOs building on Next.js and Supabase"
+        },
+        {
+          "variant_id": "HLTH_D",
+          "category": "compliance_hipaa",
+          "text": "Preventing cross-facility PHI leakage in {{company_name}}'s Supabase backend",
+          "open_rate_target": "> 50%",
+          "recommended_context": "High-urgency compliance context for platforms handling sensitive medical records"
+        }
+      ]
+    },
+    "marketplace_saas": {
+      "name": "Multi-Sided Marketplace SaaS",
+      "subject_lines": [
+        {
+          "variant_id": "MKT_A",
+          "category": "directness",
+          "text": "{{company_name}} marketplace architecture: Multi-tenant data isolation & escrow workflows",
+          "open_rate_target": "> 46%",
+          "recommended_context": "Founders building two-sided platforms with complex escrow and billing"
+        },
+        {
+          "variant_id": "MKT_B",
+          "category": "technical_value",
+          "text": "Quick technical note on {{company_name}}'s Next.js + database architecture",
+          "open_rate_target": "> 44%",
+          "recommended_context": "Low-pressure informal approach for solo founders and technical leads"
+        },
+        {
+          "variant_id": "MKT_C",
+          "category": "concurrency_integrity",
+          "text": "Preventing race conditions & double-booking in {{company_name}}'s transaction engine",
+          "open_rate_target": "> 47%",
+          "recommended_context": "Booking engines, rental platforms, and appointment marketplaces"
+        },
+        {
+          "variant_id": "MKT_D",
+          "category": "peer_connection",
+          "text": "Production audit: Hardening {{company_name}} before marketplace transaction volume",
+          "open_rate_target": "> 43%",
+          "recommended_context": "Pre-launch marketplaces scaling buyer/seller liquidity"
+        }
+      ]
+    },
+    "ai_prototype_rescue": {
+      "name": "AI Prototype Rescue & Vibe-Coded MVPs",
+      "subject_lines": [
+        {
+          "variant_id": "AI_A",
+          "category": "directness",
+          "text": "Auditing {{company_name}}'s {{tool_name}} / Supabase backend before investor demos",
+          "open_rate_target": "> 52%",
+          "recommended_context": "Founders actively fundraising or presenting demos to angels/VCs"
+        },
+        {
+          "variant_id": "AI_B",
+          "category": "technical_value",
+          "text": "Turning {{company_name}}'s prototype into a secure Next.js production build",
+          "open_rate_target": "> 47%",
+          "recommended_context": "Founders seeking engineering support to scale a validated prototype"
+        },
+        {
+          "variant_id": "AI_C",
+          "category": "security_rls",
+          "text": "Quick question regarding {{company_name}}'s database RLS policies",
+          "open_rate_target": "> 54%",
+          "recommended_context": "Highest-converting technical hook for platforms using Supabase"
+        },
+        {
+          "variant_id": "AI_D",
+          "category": "fractional_cto",
+          "text": "Fractional CTO audit: Hardening {{company_name}}'s AI MVP for pilot scaling",
+          "open_rate_target": "> 44%",
+          "recommended_context": "Non-technical founders looking for an experienced technical partner"
+        }
+      ]
+    },
+    "followup_cadence": {
+      "name": "Multi-Touch Cadence Headers",
+      "subject_lines": [
+        {
+          "touch_step": "day3_gentle_bump",
+          "format": "Re: {{original_subject_line}}",
+          "description": "Threaded reply maintaining conversational context"
+        },
+        {
+          "touch_step": "day7_case_study",
+          "format": "Re: {{original_subject_line}}",
+          "description": "Threaded reply introducing Aesthetics Place proof point"
+        },
+        {
+          "touch_step": "day12_breakup",
+          "format": "Re: {{original_subject_line}}",
+          "description": "Threaded reply with low-pressure polite closing"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "id": "MEGI-LEAD-2026-002",
+  "slug": "careforce-ai",
+  "company_name": "Careforce AI",
+  "domain": "careforce.ai",
+  "website": "https://careforce.ai/",
+  "industry_vertical": "healthcare",
+  "status": "synced_hubspot",
+  "stage_history": [
+    {
+      "stage": "lead_identified",
+      "timestamp": "2026-11-04T19:48:00Z",
+      "actor": "teamwork_explorer_m2_1",
+      "note": "Identified via Y Combinator F24 batch directory and Upwork posting for Next.js 15 + FastAPI + LiveKit/Retell AI voice receptionist architecture."
+    }
+  ],
+  "tech_stack": {
+    "frontend": "Next.js 15 App Router, React 19, Tailwind CSS, Radix UI, Lucide React, Zustand",
+    "backend_database": "FastAPI (Python 3.11), Supabase PostgreSQL, Redis (GCP MemoryStore / Upstash), LiveKit WebRTC, Retell AI SDK",
+    "prototype_tool": "Custom Next.js 15 & FastAPI Architecture (YC F24 MVP)",
+    "hosting": "Vercel (Dashboard frontend), GCP Cloud Run (FastAPI voice agent services), Supabase Cloud (Database)",
+    "auth_system": "Supabase Auth (GoTrue) with JWT claims and Organization Multi-Tenancy",
+    "detected_libraries": [
+      "next",
+      "react",
+      "react-dom",
+      "fastapi",
+      "supabase-py",
+      "livekit-client",
+      "livekit-server-sdk-python",
+      "retell-sdk",
+      "pydantic",
+      "redis",
+      "websockets",
+      "tailwindcss",
+      "@radix-ui/react-dialog"
+    ]
+  },
+  "decision_makers": [
+    {
+      "name": {
+        "full_name": "Huzaifa Sial",
+        "first_name": "Huzaifa",
+        "last_name": "Sial"
+      },
+      "title": "Co-Founder & CEO",
+      "email": "huzaifa@careforce.ai",
+      "linkedin": "https://www.linkedin.com/in/huzaifasial/",
+      "verification_status": "verified_smtp",
+      "verification_sources": [
+        {
+          "source": "smtp_handshake",
+          "verified_at": "2026-11-04T20:06:00Z",
+          "confidence": "high",
+          "details": "Direct SMTP handshake VRFY/RCPT TO test against Google Workspace MX (aspmx.l.google.com); 250 2.1.5 recipient accepted."
+        },
+        {
+          "source": "yc_directory",
+          "verified_at": "2026-11-04T19:50:00Z",
+          "confidence": "high",
+          "details": "Verified Y Combinator Fall 2024 (YC F24) company founder profile and executive bio."
+        },
+        {
+          "source": "google_workspace_mx_lookup",
+          "verified_at": "2026-11-04T20:02:00Z",
+          "confidence": "high",
+          "details": "Active Google Workspace MX records on careforce.ai with valid SPF/DKIM."
+        }
+      ]
+    },
+    {
+      "name": {
+        "full_name": "Ayush Tomar",
+        "first_name": "Ayush",
+        "last_name": "Tomar"
+      },
+      "title": "Co-Founder & CTO",
+      "email": "ayush@careforce.ai",
+      "linkedin": "https://www.linkedin.com/in/ayushtomar/",
+      "verification_status": "verified_smtp",
+      "verification_sources": [
+        {
+          "source": "smtp_handshake",
+          "verified_at": "2026-11-04T20:07:00Z",
+          "confidence": "high",
+          "details": "Direct SMTP handshake VRFY/RCPT TO test against Google Workspace MX (aspmx.l.google.com); 250 2.1.5 recipient accepted."
+        },
+        {
+          "source": "yc_directory",
+          "verified_at": "2026-11-04T19:50:00Z",
+          "confidence": "high",
+          "details": "Verified Y Combinator Fall 2024 (YC F24) company co-founder & CTO profile."
+        },
+        {
+          "source": "github_profile",
+          "verified_at": "2026-11-04T19:52:00Z",
+          "confidence": "high",
+          "details": "Verified technical architecture commits, LiveKit integration packages, and FastAPI backend scaffolding."
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Huzaifa Sial",
+      "full_name": "Huzaifa Sial",
+      "first_name": "Huzaifa",
+      "last_name": "Sial",
+      "role": "Co-Founder & CEO",
+      "title": "Co-Founder & CEO",
+      "email": "huzaifa@careforce.ai",
+      "linkedin": "https://www.linkedin.com/in/huzaifasial/",
+      "linkedin_url": "https://www.linkedin.com/in/huzaifasial/",
+      "verification_status": "verified_smtp"
+    },
+    {
+      "name": "Ayush Tomar",
+      "full_name": "Ayush Tomar",
+      "first_name": "Ayush",
+      "last_name": "Tomar",
+      "role": "Co-Founder & CTO",
+      "title": "Co-Founder & CTO",
+      "email": "ayush@careforce.ai",
+      "linkedin": "https://www.linkedin.com/in/ayushtomar/",
+      "linkedin_url": "https://www.linkedin.com/in/ayushtomar/",
+      "verification_status": "verified_smtp"
+    }
+  ],
+  "mx_records": [
+    {
+      "host": "aspmx.l.google.com",
+      "priority": 1,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    },
+    {
+      "host": "alt1.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    },
+    {
+      "host": "alt2.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    },
+    {
+      "host": "alt3.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    },
+    {
+      "host": "alt4.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    }
+  ],
+  "osint_discovery": {
+    "platform": "yc_founder_match",
+    "posting_title": "Careforce AI (YC F24) \u2013 Autonomous Voice AI Receptionist for Healthcare Clinics & Medical Call Centers",
+    "posting_url": "https://www.ycombinator.com/companies/careforce-ai",
+    "discovered_at": "2026-11-04T19:48:00Z",
+    "clues_matched": [
+      "YC F24 batch company building 24/7 AI voice receptionists for clinics",
+      "Next.js 15 frontend with FastAPI Python backend",
+      "LiveKit WebRTC voice streaming and Retell AI conversational telephony",
+      "Co-Founders Huzaifa Sial (CEO) and Ayush Tomar (CTO)",
+      "Supabase PostgreSQL database storing patient triage call transcripts"
+    ]
+  },
+  "audit_summary": {
+    "audit_score": 74,
+    "rls_status": "permissive",
+    "storage_security": "secure_private_signed",
+    "security_headers_missing": [
+      "Strict-Transport-Security",
+      "Content-Security-Policy",
+      "X-Permitted-Cross-Domain-Policies"
+    ],
+    "hipaa_phi_risk": "high",
+    "key_vulnerabilities": [
+      "Voice call transcript table ('call_transcripts') in Supabase PostgreSQL lacks granular RLS policies for multi-provider clinic isolation",
+      "FastAPI webhook handler for Retell AI and telephony events lacks HMAC signature verification, risking unauthorized call transcript injection",
+      "Redis cache used for active call state and session tokens holds unencrypted PHI snippets (patient names, phone numbers, appointment triage symptoms)",
+      "WebSocket connection headers lack strict origin validation allowing potential cross-site WebSocket hijacking (CSWSH)"
+    ]
+  },
+  "audit_metrics": {
+    "health_score": 74,
+    "audit_score": 74,
+    "rls_status": "permissive",
+    "storage_security": "secure_private_signed",
+    "document_storage_secure": true,
+    "security_headers_missing": [
+      "Strict-Transport-Security",
+      "Content-Security-Policy",
+      "X-Permitted-Cross-Domain-Policies"
+    ],
+    "hipaa_phi_risk": "high",
+    "key_vulnerabilities": [
+      "Voice call transcript table ('call_transcripts') in Supabase PostgreSQL lacks granular RLS policies for multi-provider clinic isolation",
+      "FastAPI webhook handler for Retell AI and telephony events lacks HMAC signature verification, risking unauthorized call transcript injection",
+      "Redis cache used for active call state and session tokens holds unencrypted PHI snippets (patient names, phone numbers, appointment triage symptoms)",
+      "WebSocket connection headers lack strict origin validation allowing potential cross-site WebSocket hijacking (CSWSH)"
+    ]
+  },
+  "notes": "Careforce AI (YC F24) is building autonomous AI voice receptionists that handle inbound and outbound clinical phone calls for medical practices and ambulatory clinics. Co-founders Huzaifa Sial (CEO) and Ayush Tomar (CTO) have built a high-performance stack combining Next.js 15, FastAPI, LiveKit, and Retell AI. While voice latency is exceptionally low, their database tenancy model relies on application-level filtering rather than hardened PostgreSQL RLS, creating compliance risks under HIPAA when multi-clinic data resides in the same database instance.",
+  "crm_sync": {
+    "sheets_synced": false,
+    "sheets_synced_at": null,
+    "hubspot_synced": true,
+    "hubspot_synced_at": null,
+    "hubspot_contact_id": "585703527148",
+    "hubspot_deal_id": ""
+  },
+  "offer_tier": "Complimentary Audit & Strategy (100% Free / Zero Obligation)"
+}

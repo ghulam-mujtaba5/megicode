@@ -105,3 +105,9 @@ tmp-*.log
 temp_coverage/
 temp_performance/
 megicode-financial-export-*.xlsx
+
+# Python caches & coverage
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage

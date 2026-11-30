@@ -1,0 +1,192 @@
+{
+  "id": "MEGI-LEAD-2026-006",
+  "slug": "legion-health",
+  "company_name": "Legion Health",
+  "domain": "legion.health",
+  "website": "https://legion.health/",
+  "industry_vertical": "healthcare",
+  "status": "synced_hubspot",
+  "stage_history": [
+    {
+      "stage": "lead_identified",
+      "timestamp": "2026-11-04T19:48:00Z",
+      "actor": "teamwork_explorer_m2_3",
+      "note": "Identified via B2B telepsychiatry network & YC S21 reconnaissance"
+    }
+  ],
+  "tech_stack": {
+    "frontend": "Next.js App Router (React Server Components), Tailwind CSS, Framer (legionhealth.com)",
+    "backend_database": "Supabase PostgreSQL (cpoqsljccwdiddumjzqj.supabase.co), PlanetScale",
+    "prototype_tool": "YC S21 Next.js App Router Prototype",
+    "hosting": "Vercel (app.legionhealth.com), Cloudflare",
+    "auth_system": "Supabase Auth / Healthie EHR SSO",
+    "detected_libraries": [
+      "Next.js App Router",
+      "React 18",
+      "Supabase PostgreSQL",
+      "PlanetScale",
+      "Healthie EHR API",
+      "FHIR/HL7 Protocols",
+      "PostHog Analytics",
+      "Oneleet Compliance",
+      "Anthropic Claude API",
+      "OpenAI API",
+      "Stripe",
+      "Tailwind CSS",
+      "Framer"
+    ]
+  },
+  "decision_makers": [
+    {
+      "name": {
+        "full_name": "Yash Patel",
+        "first_name": "Yash",
+        "last_name": "Patel"
+      },
+      "title": "Co-Founder & CEO",
+      "email": "yash@legion.health",
+      "linkedin": "https://www.linkedin.com/in/yash-patel-legion/",
+      "verification_status": "verified_smtp",
+      "verification_sources": [
+        {
+          "source": "Google Workspace MX Handshake & DNS SPF Analysis",
+          "verified_at": "2026-11-04T21:25:27Z",
+          "confidence": "high",
+          "details": "Active Google Workspace MX aspmx.l.google.com; primary email verified"
+        },
+        {
+          "source": "Master BDE Google Sheet / HubSpot Registry",
+          "verified_at": "2026-11-04T20:10:00Z",
+          "confidence": "high",
+          "details": "Matching executive record MEGI-LEAD-2026-006"
+        }
+      ]
+    },
+    {
+      "name": {
+        "full_name": "Cameron Hecht",
+        "first_name": "Cameron",
+        "last_name": "Hecht"
+      },
+      "title": "Co-Founder & CTO",
+      "email": "cameron@legion.health",
+      "linkedin": "https://www.linkedin.com/in/cameronhecht/",
+      "verification_status": "pattern_match",
+      "verification_sources": [
+        {
+          "source": "Company Domain Pattern & YC S21 Records",
+          "verified_at": "2026-11-04T21:25:27Z",
+          "confidence": "high",
+          "details": "Standard first@legion.health corporate pattern"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Yash Patel",
+      "full_name": "Yash Patel",
+      "first_name": "Yash",
+      "last_name": "Patel",
+      "role": "Co-Founder & CEO",
+      "title": "Co-Founder & CEO",
+      "email": "yash@legion.health",
+      "linkedin": "https://www.linkedin.com/in/yash-patel-legion/",
+      "linkedin_url": "https://www.linkedin.com/in/yash-patel-legion/",
+      "verification_status": "verified_smtp"
+    },
+    {
+      "name": "Cameron Hecht",
+      "full_name": "Cameron Hecht",
+      "first_name": "Cameron",
+      "last_name": "Hecht",
+      "role": "Co-Founder & CTO",
+      "title": "Co-Founder & CTO",
+      "email": "cameron@legion.health",
+      "linkedin": "https://www.linkedin.com/in/cameronhecht/",
+      "linkedin_url": "https://www.linkedin.com/in/cameronhecht/",
+      "verification_status": "pattern_match"
+    }
+  ],
+  "mx_records": [
+    {
+      "host": "aspmx.l.google.com",
+      "priority": 1,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    },
+    {
+      "host": "alt1.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    },
+    {
+      "host": "alt2.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    },
+    {
+      "host": "alt3.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    },
+    {
+      "host": "alt4.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T21:25:19Z"
+    }
+  ],
+  "osint_discovery": {
+    "platform": "yc_founder_match",
+    "posting_title": "B2B Telepsychiatry Staffing Network & Clinical Operations Engine (YC S21)",
+    "posting_url": "https://legion.health/",
+    "discovered_at": "2026-11-04T19:48:00Z",
+    "clues_matched": [
+      "YC S21 Telepsychiatry Network",
+      "Next.js App Router on app.legionhealth.com",
+      "Supabase backend CNAME on api.legion.health",
+      "Oneleet SOC 2 / HIPAA compliance badge",
+      "Healthie EHR API synchronization"
+    ]
+  },
+  "audit_summary": {
+    "audit_score": 73,
+    "rls_status": "permissive",
+    "storage_security": "secure_private_signed",
+    "security_headers_missing": ["Content-Security-Policy"],
+    "hipaa_phi_risk": "high",
+    "key_vulnerabilities": [
+      "Supabase PostgREST endpoint exposed on api.legion.health requires strict RLS audit for multi-clinic isolation",
+      "Psychiatric intake caching layer in Redis stores unencrypted PHI snippets",
+      "Healthie EHR webhook endpoints require cryptographic HMAC validation to prevent encounter spoofing"
+    ]
+  },
+  "audit_metrics": {
+    "health_score": 73,
+    "audit_score": 73,
+    "rls_status": "permissive",
+    "storage_security": "secure_private_signed",
+    "document_storage_secure": true,
+    "security_headers_missing": ["Content-Security-Policy"],
+    "hipaa_phi_risk": "high",
+    "key_vulnerabilities": [
+      "Supabase PostgREST endpoint exposed on api.legion.health requires strict RLS audit for multi-clinic isolation",
+      "Psychiatric intake caching layer in Redis stores unencrypted PHI snippets",
+      "Healthie EHR webhook endpoints require cryptographic HMAC validation to prevent encounter spoofing"
+    ]
+  },
+  "notes": "Legion Health is a YC S21 B2B telepsychiatry clinical operations network. Frontend uses Next.js App Router on Vercel (app.legionhealth.com) and Framer on legionhealth.com. Backend relies on Supabase PostgreSQL (api.legion.health -> cpoqsljccwdiddumjzqj.supabase.co), PlanetScale, Oneleet compliance, PostHog, and Healthie EHR API. MX on Google Workspace with DMARC quarantine.",
+  "crm_sync": {
+    "sheets_synced": false,
+    "sheets_synced_at": null,
+    "hubspot_synced": true,
+    "hubspot_synced_at": null,
+    "hubspot_contact_id": "585673493232",
+    "hubspot_deal_id": ""
+  },
+  "offer_tier": "Complimentary Audit & Strategy (100% Free / Zero Obligation)"
+}

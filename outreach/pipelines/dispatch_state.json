@@ -1,0 +1,2300 @@
+{
+  "current_date": "2026-11-10",
+  "today_dispatches": 35,
+  "lead_states": {
+    "MEGI-LEAD-2026-001": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T11:59:17+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "UNDELIVERABLE_BOUNCE",
+          "recipient": "sarah@placeco.co",
+          "subject": "zero-phi leakage in multi-tenant clinical apps"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T13:45:00+05:00",
+          "recovered_at": "2026-11-10T13:45:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "QUEUED_FOR_OUTBOX_SCHEDULE",
+          "active_recipient": "info@placeco.co",
+          "recipient": "info@placeco.co",
+          "secondary_recipient": "bella70738@gmail.com",
+          "subject": "zero-phi leakage in multi-tenant clinical apps",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"],
+          "recovery_note": "Recovered verified published corporate address info@placeco.co (demo route: bella70738@gmail.com; HQ: 303 Innovation Drive, Austin, TX 78701) replacing bounced sarah@placeco.co (550 NoSuchUser)"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:15:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX",
+          "active_recipient": "info@placeco.co",
+          "recipient": "info@placeco.co",
+          "subject": "zero-phi leakage in multi-tenant clinical apps",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"]
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T13:45:00+05:00",
+      "next_scheduled_at": "2026-11-10T15:56:00+05:00",
+      "recovery_status": "READY_FOR_OUTBOX_RESCHEDULE",
+      "active_recipient": "info@placeco.co"
+    },
+    "MEGI-LEAD-2026-002": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T12:01:56+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "DELIVERED",
+          "recipient": "huzaifa@careforce.ai",
+          "subject": "zero-phi leakage in multi-tenant clinical apps"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T12:01:56+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-LEAD-2026-003": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T12:03:28+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "DELIVERED",
+          "recipient": "zachary@bask.health",
+          "subject": "zero-phi leakage in multi-tenant clinical apps"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T12:03:28+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-LEAD-2026-004": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T12:04:27+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "DELIVERED",
+          "recipient": "emilie@joinjuniver.com",
+          "subject": "zero-phi leakage in multi-tenant clinical apps"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T12:04:27+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-LEAD-2026-005": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T12:05:29+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "DELIVERED",
+          "recipient": "jeremy@solace.health",
+          "subject": "rls policies + bolt/lovable scaffolding"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T12:05:29+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-LEAD-2026-006": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T12:06:42+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "DELIVERED",
+          "recipient": "yash@legion.health",
+          "subject": "zero-phi leakage in multi-tenant clinical apps"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T12:06:42+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-LEAD-2026-007": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T12:35:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "DELIVERED_OUTBOX",
+          "recipient": "founder@upwork-saas-lead.io",
+          "subject": "rls policies + bolt/lovable scaffolding"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T12:35:00+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-LEAD-2026-008": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T12:32:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "DELIVERED_OUTBOX",
+          "recipient": "forecourt@cardiff-dealer-dms.co.uk",
+          "subject": "sub-3s clinical queries (turso + next.js 16)"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T12:32:00+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-LEAD-2026-009": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T12:47:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX",
+          "recipient": "founder@qivori.com",
+          "subject": "rls policies + bolt/lovable scaffolding"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T12:47:00+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-LEAD-2026-010": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T12:54:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX",
+          "recipient": "hello@rituelle.app",
+          "subject": "zero-phi leakage in multi-tenant clinical apps"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T12:54:00+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-LEAD-2026-011": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:22:46.695349+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T13:01:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX",
+          "recipient": "engineering@swiss-fintech-lead.ch",
+          "subject": "sub-3s clinical queries (turso + next.js 16)"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T13:01:00+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00"
+    },
+    "MEGI-HOT-001": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-002": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-003": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-004": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-005": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-006": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-007": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-008": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-009": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-010": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-011": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-012": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-013": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-014": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-015": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-016": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-017": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-018": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-019": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-020": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-021": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-022": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-023": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-HOT-024": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-09T18:36:15.845506+00:00",
+      "next_scheduled_at": "2026-11-12T18:36:15.845506+00:00"
+    },
+    "MEGI-LEAD-2026-012": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:20:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX",
+          "recipient": "contact@norvika.ca",
+          "subject": "48-hr production audit for your repo (free)",
+          "scheduled_for": "2026-11-10T15:20:00+05:00",
+          "outbox_timer": "Active",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"],
+          "pricing_audit_passed": true
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T15:20:00+05:00",
+      "next_scheduled_at": "2026-11-12T18:22:46.695349+00:00",
+      "active_recipient": "contact@norvika.ca",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-013": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "team@posport.io",
+          "subject": "sub-3s clinical queries (turso + next.js 16)",
+          "quarantine_reason": "Domain 'posport.io' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "team@posport.io",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-014": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "dev@keiko-learn.com",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "quarantine_reason": "Domain 'keiko-learn.com' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "dev@keiko-learn.com",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-015": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "hello@gameonhere.com",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "quarantine_reason": "No MX records published; A record exists (44.232.173.249). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "hello@gameonhere.com",
+      "deliverability_status": "UNDELIVERABLE_NO_MX"
+    },
+    "MEGI-LEAD-2026-016": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "engineering@ninho.co",
+          "subject": "48-hr production audit for your repo (free)",
+          "quarantine_reason": "RFC 7505 Null MX (. 0) - domain refuses all mail. Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "engineering@ninho.co",
+      "deliverability_status": "UNDELIVERABLE_NULL_MX"
+    },
+    "MEGI-LEAD-2026-017": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "clinical@raredisease-app.org",
+          "subject": "zero-phi leakage in multi-tenant clinical apps",
+          "quarantine_reason": "Domain 'raredisease-app.org' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "clinical@raredisease-app.org",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-018": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "founder@lovable-crm-sync.io",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "quarantine_reason": "Domain 'lovable-crm-sync.io' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "founder@lovable-crm-sync.io",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-019": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "video@creator-videomarket.io",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "quarantine_reason": "Domain 'creator-videomarket.io' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "video@creator-videomarket.io",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-020": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "security@legacy-planning.co",
+          "subject": "zero-phi leakage in multi-tenant clinical apps",
+          "quarantine_reason": "Domain 'legacy-planning.co' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "security@legacy-planning.co",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-021": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "hello@vibe-saas-optimize.dev",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "quarantine_reason": "Domain 'vibe-saas-optimize.dev' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "hello@vibe-saas-optimize.dev",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-022": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "partners@vetrewards-portal.com",
+          "subject": "sub-3s clinical queries (turso + next.js 16)",
+          "quarantine_reason": "Domain 'vetrewards-portal.com' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "partners@vetrewards-portal.com",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-023": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "hello@creativestudio-flow.com",
+          "subject": "48-hr production audit for your repo (free)",
+          "quarantine_reason": "Domain 'creativestudio-flow.com' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "hello@creativestudio-flow.com",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-024": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "security@privatedocs-vault.io",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "quarantine_reason": "Domain 'privatedocs-vault.io' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "security@privatedocs-vault.io",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-025": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "cmio@medai-diagnostics.tech",
+          "subject": "zero-phi leakage in multi-tenant clinical apps",
+          "quarantine_reason": "Domain 'medai-diagnostics.tech' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "cmio@medai-diagnostics.tech",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-026": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "tech@healthrules-engine.io",
+          "subject": "zero-phi leakage in multi-tenant clinical apps",
+          "quarantine_reason": "Domain 'healthrules-engine.io' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "tech@healthrules-engine.io",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-027": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "clinical@healthprototype-audit.com",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "quarantine_reason": "Domain 'healthprototype-audit.com' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "clinical@healthprototype-audit.com",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-028": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "cto@rentalplatform-audit.io",
+          "subject": "48-hr production audit for your repo (free)",
+          "quarantine_reason": "Domain 'rentalplatform-audit.io' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "cto@rentalplatform-audit.io",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-029": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "dev@rideflow-deploy.app",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "quarantine_reason": "Domain 'rideflow-deploy.app' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "dev@rideflow-deploy.app",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-030": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "ops@fieldservice-pro.io",
+          "subject": "sub-3s clinical queries (turso + next.js 16)",
+          "quarantine_reason": "Domain 'fieldservice-pro.io' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "ops@fieldservice-pro.io",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-031": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "product@jobtrack-live.co",
+          "subject": "48-hr production audit for your repo (free)",
+          "quarantine_reason": "Domain 'jobtrack-live.co' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "product@jobtrack-live.co",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-032": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "founder@contractor-subflow.com",
+          "subject": "sub-3s clinical queries (turso + next.js 16)",
+          "quarantine_reason": "Domain 'contractor-subflow.com' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "founder@contractor-subflow.com",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-033": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "architect@multiagent-saas.ai",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "quarantine_reason": "Domain 'multiagent-saas.ai' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "architect@multiagent-saas.ai",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-034": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "orders@resto-ordering.online",
+          "subject": "sub-3s clinical queries (turso + next.js 16)",
+          "quarantine_reason": "Domain 'resto-ordering.online' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "orders@resto-ordering.online",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-035": {
+      "current_step": 0,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:10:00+05:00",
+          "mode": "QUARANTINED_PRE_FLIGHT",
+          "status": "QUARANTINED_UNDELIVERABLE",
+          "recipient": "admin@lms-studentflow.io",
+          "subject": "48-hr production audit for your repo (free)",
+          "quarantine_reason": "Domain 'lms-studentflow.io' does not exist (NXDOMAIN). Prevented hard bounce and Zoho sender reputation damage.",
+          "prevented_bounce": true
+        }
+      ],
+      "last_dispatched_at": null,
+      "next_scheduled_at": null,
+      "active_recipient": "admin@lms-studentflow.io",
+      "deliverability_status": "UNDELIVERABLE_NXDOMAIN"
+    },
+    "MEGI-LEAD-2026-036": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-037": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-038": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-039": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-040": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-041": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-042": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-043": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-044": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-045": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-046": {
+      "current_step": 1,
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+          "mode": "SIMULATED",
+          "status": "SENT"
+        }
+      ],
+      "last_dispatched_at": "2026-11-10T06:52:04.940857+00:00",
+      "next_scheduled_at": "2026-11-13T06:52:04.940857+00:00"
+    },
+    "MEGI-LEAD-2026-071": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T10:00:00+05:00",
+      "next_scheduled_at": "2026-11-14T10:00:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "chris@loops.so",
+      "zoho_message_id": "1794348128466155000",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T10:00:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "chris@loops.so",
+          "subject": "sub-3s query performance & edge architecture for Loops",
+          "zoho_message_id": "1794348128466155000",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-072": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T10:10:00+05:00",
+      "next_scheduled_at": "2026-11-14T10:10:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "dima@novu.co",
+      "zoho_message_id": "1794348130518138300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T10:10:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "dima@novu.co",
+          "subject": "sub-3s query performance & edge architecture for Novu",
+          "zoho_message_id": "1794348130518138300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-073": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T10:20:00+05:00",
+      "next_scheduled_at": "2026-11-14T10:20:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "steven@dub.co",
+      "zoho_message_id": "1794348132521138400",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T10:20:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "steven@dub.co",
+          "subject": "sub-3s query performance & edge architecture for Dub.co",
+          "zoho_message_id": "1794348132521138400",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-074": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T10:30:00+05:00",
+      "next_scheduled_at": "2026-11-14T10:30:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "rohit@portkey.ai",
+      "zoho_message_id": "1794348134493138400",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T10:30:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "rohit@portkey.ai",
+          "subject": "sub-3s query performance & edge architecture for Portkey",
+          "zoho_message_id": "1794348134493138400",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-075": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T10:40:00+05:00",
+      "next_scheduled_at": "2026-11-14T10:40:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "matt@trigger.dev",
+      "zoho_message_id": "1794348136481155000",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T10:40:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "matt@trigger.dev",
+          "subject": "sub-3s query performance & edge architecture for Trigger.dev",
+          "zoho_message_id": "1794348136481155000",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-076": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T10:50:00+05:00",
+      "next_scheduled_at": "2026-11-14T10:50:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "tony@inngest.com",
+      "zoho_message_id": "1794348138426155300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T10:50:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "tony@inngest.com",
+          "subject": "sub-3s query performance & edge architecture for Inngest",
+          "zoho_message_id": "1794348138426155300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-077": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T11:00:00+05:00",
+      "next_scheduled_at": "2026-11-14T11:00:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "corry@openpipe.ai",
+      "zoho_message_id": "1794348140407155100",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T11:00:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "corry@openpipe.ai",
+          "subject": "sub-3s query performance & edge architecture for OpenPipe",
+          "zoho_message_id": "1794348140407155100",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-078": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T11:10:00+05:00",
+      "next_scheduled_at": "2026-11-14T11:10:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "cole@helicone.ai",
+      "zoho_message_id": "1794348142467155000",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T11:10:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "cole@helicone.ai",
+          "subject": "sub-3s query performance & edge architecture for Helicone",
+          "zoho_message_id": "1794348142467155000",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-079": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T11:20:00+05:00",
+      "next_scheduled_at": "2026-11-14T11:20:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "cesar@latitude.so",
+      "zoho_message_id": "1794348144441138400",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T11:20:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "cesar@latitude.so",
+          "subject": "sub-3s query performance & edge architecture for Latitude",
+          "zoho_message_id": "1794348144441138400",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-080": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T11:30:00+05:00",
+      "next_scheduled_at": "2026-11-14T11:30:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "sagar@speakeasyapi.dev",
+      "zoho_message_id": "1794348146473138300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T11:30:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "sagar@speakeasyapi.dev",
+          "subject": "sub-3s query performance & edge architecture for Speakeasy",
+          "zoho_message_id": "1794348146473138300",
+          "outbox_timer": "Active",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"]
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-081": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T11:40:00+05:00",
+      "next_scheduled_at": "2026-11-14T11:40:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "magnus@promptlayer.com",
+      "zoho_message_id": "1794348148448155000",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T11:40:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "magnus@promptlayer.com",
+          "subject": "sub-3s query performance & edge architecture for PromptLayer",
+          "zoho_message_id": "1794348148448155000",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-082": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T11:50:00+05:00",
+      "next_scheduled_at": "2026-11-14T11:50:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "james@posthog.com",
+      "zoho_message_id": "1794348150482138300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T11:50:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "james@posthog.com",
+          "subject": "sub-3s query performance & edge architecture for PostHog",
+          "zoho_message_id": "1794348150482138300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-083": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T12:00:00+05:00",
+      "next_scheduled_at": "2026-11-14T12:00:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "nicolas@attio.com",
+      "zoho_message_id": "1794348152503138300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T12:00:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "nicolas@attio.com",
+          "subject": "sub-3s query performance & edge architecture for Attio",
+          "zoho_message_id": "1794348152503138300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-084": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T12:10:00+05:00",
+      "next_scheduled_at": "2026-11-14T12:10:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "enes@upstash.com",
+      "zoho_message_id": "1794348154574155100",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T12:10:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "enes@upstash.com",
+          "subject": "sub-3s query performance & edge architecture for Upstash",
+          "zoho_message_id": "1794348154574155100",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-085": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T12:20:00+05:00",
+      "next_scheduled_at": "2026-11-14T12:20:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "enzo@june.so",
+      "zoho_message_id": "1794348156622138400",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T12:20:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "enzo@june.so",
+          "subject": "sub-3s query performance & edge architecture for June.so",
+          "zoho_message_id": "1794348156622138400",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-086": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T12:30:00+05:00",
+      "next_scheduled_at": "2026-11-14T12:30:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "javi@tinybird.co",
+      "zoho_message_id": "1794348158681155300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T12:30:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "javi@tinybird.co",
+          "subject": "sub-3s query performance & edge architecture for Tinybird",
+          "zoho_message_id": "1794348158681155300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-087": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T12:40:00+05:00",
+      "next_scheduled_at": "2026-11-14T12:40:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "birk@polar.sh",
+      "zoho_message_id": "1794348160639138400",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T12:40:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "birk@polar.sh",
+          "subject": "sub-3s query performance & edge architecture for Polar.sh",
+          "zoho_message_id": "1794348160639138400",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-088": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T12:50:00+05:00",
+      "next_scheduled_at": "2026-11-14T12:50:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "sujay@convex.dev",
+      "zoho_message_id": "1794348162626155300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T12:50:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "sujay@convex.dev",
+          "subject": "sub-3s query performance & edge architecture for Convex",
+          "zoho_message_id": "1794348162626155300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-089": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T13:00:00+05:00",
+      "next_scheduled_at": "2026-11-14T13:00:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "stephen@incident.io",
+      "zoho_message_id": "1794348164588155100",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T13:00:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "stephen@incident.io",
+          "subject": "sub-3s query performance & edge architecture for incident.io",
+          "zoho_message_id": "1794348164588155100",
+          "outbox_timer": "Active",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"]
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-090": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T13:10:00+05:00",
+      "next_scheduled_at": "2026-11-14T13:10:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "anh-tho@getlago.com",
+      "zoho_message_id": "1794348166574155100",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T13:10:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "anh-tho@getlago.com",
+          "subject": "sub-3s query performance & edge architecture for Lago",
+          "zoho_message_id": "1794348166574155100",
+          "outbox_timer": "Active",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"]
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-091": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T13:20:00+05:00",
+      "next_scheduled_at": "2026-11-14T13:20:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "don@deciphex.com",
+      "zoho_message_id": "1794348168515155000",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T13:20:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "don@deciphex.com",
+          "subject": "sub-3s query performance & edge architecture for Deciphex",
+          "zoho_message_id": "1794348168515155000",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-092": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T13:30:00+05:00",
+      "next_scheduled_at": "2026-11-14T13:30:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "jonathan@zushealth.com",
+      "zoho_message_id": "1794348170517155100",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T13:30:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "jonathan@zushealth.com",
+          "subject": "sub-3s query performance & edge architecture for Zus Health",
+          "zoho_message_id": "1794348170517155100",
+          "outbox_timer": "Active",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"]
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-093": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T13:40:00+05:00",
+      "next_scheduled_at": "2026-11-14T13:40:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "lucia@osmind.org",
+      "zoho_message_id": "1794348172493138300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T13:40:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "lucia@osmind.org",
+          "subject": "sub-3s query performance & edge architecture for Osmind",
+          "zoho_message_id": "1794348172493138300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-094": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T13:50:00+05:00",
+      "next_scheduled_at": "2026-11-14T13:50:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "erica@gethealthie.com",
+      "zoho_message_id": "1794348174423155100",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T13:50:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "erica@gethealthie.com",
+          "subject": "sub-3s query performance & edge architecture for Healthie",
+          "zoho_message_id": "1794348174423155100",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-095": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T14:00:00+05:00",
+      "next_scheduled_at": "2026-11-14T14:00:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "abhy@fold.health",
+      "zoho_message_id": "1794348176399138400",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T14:00:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "abhy@fold.health",
+          "subject": "sub-3s query performance & edge architecture for Fold Health",
+          "zoho_message_id": "1794348176399138400",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-096": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T14:10:00+05:00",
+      "next_scheduled_at": "2026-11-14T14:10:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "nate@ribbonhealth.com",
+      "zoho_message_id": "1794348178403155100",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T14:10:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "nate@ribbonhealth.com",
+          "subject": "sub-3s query performance & edge architecture for Ribbon Health",
+          "zoho_message_id": "1794348178403155100",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-097": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T14:20:00+05:00",
+      "next_scheduled_at": "2026-11-14T14:20:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "dimitri@moderntreasury.com",
+      "zoho_message_id": "1794348180436155100",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T14:20:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "dimitri@moderntreasury.com",
+          "subject": "sub-3s query performance & edge architecture for Modern Treasury",
+          "zoho_message_id": "1794348180436155100",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-098": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T14:30:00+05:00",
+      "next_scheduled_at": "2026-11-14T14:30:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "kyle@middesk.com",
+      "zoho_message_id": "1794348182463155300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T14:30:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "kyle@middesk.com",
+          "subject": "sub-3s query performance & edge architecture for Middesk",
+          "zoho_message_id": "1794348182463155300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-099": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T14:40:00+05:00",
+      "next_scheduled_at": "2026-11-14T14:40:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "rick@withpersona.com",
+      "zoho_message_id": "1794348184464155000",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T14:40:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "rick@withpersona.com",
+          "subject": "sub-3s query performance & edge architecture for Persona",
+          "zoho_message_id": "1794348184464155000",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-100": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T14:50:00+05:00",
+      "next_scheduled_at": "2026-11-14T14:50:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "bo@lithic.com",
+      "zoho_message_id": "1794348186760138300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T14:50:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "bo@lithic.com",
+          "subject": "sub-3s query performance & edge architecture for Lithic",
+          "zoho_message_id": "1794348186760138300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-101": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T15:00:00+05:00",
+      "next_scheduled_at": "2026-11-14T15:00:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "soups@sardine.ai",
+      "zoho_message_id": "1794348188729155000",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T15:00:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "soups@sardine.ai",
+          "subject": "sub-3s query performance & edge architecture for Sardine",
+          "zoho_message_id": "1794348188729155000",
+          "outbox_timer": "Active",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"]
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-102": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T15:10:00+05:00",
+      "next_scheduled_at": "2026-11-14T15:10:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "thomas@raycast.com",
+      "zoho_message_id": "1794348190858138300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T15:10:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "thomas@raycast.com",
+          "subject": "sub-3s query performance & edge architecture for Raycast",
+          "zoho_message_id": "1794348190858138300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-103": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T15:20:00+05:00",
+      "next_scheduled_at": "2026-11-14T15:20:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "zeno@resend.com",
+      "zoho_message_id": "1794348192907138300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T15:20:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "zeno@resend.com",
+          "subject": "sub-3s query performance & edge architecture for Resend",
+          "zoho_message_id": "1794348192907138300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-104": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T15:30:00+05:00",
+      "next_scheduled_at": "2026-11-14T15:30:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "peer@cal.com",
+      "zoho_message_id": "1794348194881155300",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T15:30:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "peer@cal.com",
+          "subject": "sub-3s query performance & edge architecture for Cal.com",
+          "zoho_message_id": "1794348194881155300",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-105": {
+      "current_step": 1,
+      "last_dispatched_at": "2026-11-11T15:40:00+05:00",
+      "next_scheduled_at": "2026-11-14T15:40:00+05:00",
+      "status": "SCHEDULED_OUTBOX_BATCH3",
+      "active_recipient": "akash@vellum.ai",
+      "zoho_message_id": "1794348197315155100",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-11T15:40:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "SCHEDULED_OUTBOX_BATCH3",
+          "recipient": "akash@vellum.ai",
+          "subject": "sub-3s query performance & edge architecture for Vellum",
+          "zoho_message_id": "1794348197315155100",
+          "outbox_timer": "Active"
+        }
+      ],
+      "engine": "Zoho MCP Server (Native API Outbox)",
+      "deliverability_status": "DELIVERABLE_MX_ACTIVE"
+    },
+    "MEGI-LEAD-2026-080-BF": {
+      "company_name": "NeuroPulse Diagnostics",
+      "active_recipient": "sarah@neuropulsedx.com",
+      "current_step": 1,
+      "deliverability_status": "UNVERIFIED_DISPATCHED",
+      "last_dispatched_at": "2026-11-10T15:24:00+05:00",
+      "backfill_origin": "future_leads_100.json:index_9",
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:24:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "DISPATCHED_BACKFILL_UNVERIFIED",
+          "recipient": "sarah@neuropulsedx.com",
+          "subject": "zero-phi leakage in multi-tenant clinical apps",
+          "scheduled_for": "2026-11-10T15:24:00+05:00",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"],
+          "pricing_audit_passed": true,
+          "backfill_origin": "future_leads_100.json:index_9"
+        }
+      ]
+    },
+    "MEGI-LEAD-2026-089-BF": {
+      "company_name": "TaskGrid FieldOps",
+      "active_recipient": "julian@taskgrid.io",
+      "current_step": 0,
+      "deliverability_status": "UNDELIVERABLE_BOUNCE",
+      "last_dispatched_at": "2026-11-10T15:31:00+05:00",
+      "next_scheduled_at": null,
+      "backfill_origin": "future_leads_100.json:index_18",
+      "bounce_details": {
+        "bounced_at": "2026-11-10T15:31:06+05:00",
+        "error_code": "5.1.3",
+        "diagnostic_code": "smtp; The email account that you tried to reach does not exist... https://support.google.com/mail/?p=NoSuchUser",
+        "reporting_mta": "dns; googlemail.com",
+        "remote_mta": "dns; aspmx.l.google.com",
+        "source_ndr": "mailer-daemon@googlemail.com"
+      },
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:31:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "DISPATCHED_BACKFILL_UNVERIFIED",
+          "recipient": "julian@taskgrid.io",
+          "subject": "sub-3s clinical queries (turso + next.js 16)",
+          "scheduled_for": "2026-11-10T15:31:00+05:00",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"],
+          "pricing_audit_passed": true,
+          "backfill_origin": "future_leads_100.json:index_18"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:31:06+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "UNDELIVERABLE_BOUNCE",
+          "recipient": "julian@taskgrid.io",
+          "bounce_code": "5.1.3",
+          "diagnostic_code": "smtp; The email account that you tried to reach does not exist",
+          "reporting_mta": "dns; googlemail.com",
+          "remote_mta": "dns; aspmx.l.google.com",
+          "ndr_source": "mailer-daemon@googlemail.com"
+        }
+      ]
+    },
+    "MEGI-LEAD-2026-090-BF": {
+      "company_name": "PromptEngine Labs",
+      "active_recipient": "zach@promptengine.dev",
+      "current_step": 0,
+      "deliverability_status": "UNDELIVERABLE_BOUNCE",
+      "last_dispatched_at": "2026-11-10T15:38:00+05:00",
+      "next_scheduled_at": null,
+      "backfill_origin": "future_leads_100.json:index_19",
+      "bounce_details": {
+        "bounced_at": "2026-11-10T15:38:05+05:00",
+        "error_code": "554 5.7.1",
+        "diagnostic_code": "5.7.1 <zach@promptengine.dev>: Relay access denied",
+        "reporting_mta": "dns; mx.zohomail.com",
+        "remote_mta": "dns; eforward3.registrar-servers.com",
+        "source_ndr": "mailer-daemon@mail.zoho.com"
+      },
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:38:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "DISPATCHED_BACKFILL_UNVERIFIED",
+          "recipient": "zach@promptengine.dev",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "scheduled_for": "2026-11-10T15:38:00+05:00",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"],
+          "pricing_audit_passed": true,
+          "backfill_origin": "future_leads_100.json:index_19"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:38:05+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "UNDELIVERABLE_BOUNCE",
+          "recipient": "zach@promptengine.dev",
+          "bounce_code": "554 5.7.1",
+          "diagnostic_code": "5.7.1 <zach@promptengine.dev>: Relay access denied",
+          "reporting_mta": "dns; mx.zohomail.com",
+          "remote_mta": "dns; eforward3.registrar-servers.com",
+          "ndr_source": "mailer-daemon@mail.zoho.com"
+        }
+      ]
+    },
+    "MEGI-LEAD-2026-092-BF": {
+      "company_name": "FreightMate Dispatch",
+      "active_recipient": "damian@freightmate.co",
+      "current_step": 0,
+      "deliverability_status": "UNDELIVERABLE_BOUNCE",
+      "last_dispatched_at": "2026-11-10T15:45:00+05:00",
+      "next_scheduled_at": null,
+      "backfill_origin": "future_leads_100.json:index_21",
+      "bounce_details": {
+        "bounced_at": "2026-11-10T15:45:08+05:00",
+        "error_code": "550 5.1.1",
+        "diagnostic_code": "5.1.1 The email account that you tried to reach does not exist... NoSuchUser",
+        "reporting_mta": "dns; mx.zohomail.com",
+        "remote_mta": "dns; aspmx.l.google.com",
+        "source_ndr": "mailer-daemon@mail.zoho.com"
+      },
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:45:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "DISPATCHED_BACKFILL_UNVERIFIED",
+          "recipient": "damian@freightmate.co",
+          "subject": "48-hr production audit for your repo (free)",
+          "scheduled_for": "2026-11-10T15:45:00+05:00",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"],
+          "pricing_audit_passed": true,
+          "backfill_origin": "future_leads_100.json:index_21"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:45:08+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "UNDELIVERABLE_BOUNCE",
+          "recipient": "damian@freightmate.co",
+          "bounce_code": "550 5.1.1",
+          "diagnostic_code": "5.1.1 The email account that you tried to reach does not exist... NoSuchUser",
+          "reporting_mta": "dns; mx.zohomail.com",
+          "remote_mta": "dns; aspmx.l.google.com",
+          "ndr_source": "mailer-daemon@mail.zoho.com"
+        }
+      ]
+    },
+    "MEGI-LEAD-2026-101-BF": {
+      "company_name": "AgenticCommerce.io",
+      "active_recipient": "lucas@agenticcommerce.io",
+      "current_step": 0,
+      "deliverability_status": "UNDELIVERABLE_BOUNCE",
+      "last_dispatched_at": "2026-11-10T15:52:00+05:00",
+      "next_scheduled_at": null,
+      "backfill_origin": "future_leads_100.json:index_30",
+      "bounce_details": {
+        "bounced_at": "2026-11-10T15:52:04+05:00",
+        "error_code": "554 5.7.1",
+        "diagnostic_code": "5.7.1 <lucas@agenticcommerce.io>: Relay access denied",
+        "reporting_mta": "dns; mx.zohomail.com",
+        "remote_mta": "dns; eforward3.registrar-servers.com",
+        "source_ndr": "mailer-daemon@mail.zoho.com"
+      },
+      "history": [
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:52:00+05:00",
+          "mode": "SCHEDULED_OUTBOX",
+          "status": "DISPATCHED_BACKFILL_UNVERIFIED",
+          "recipient": "lucas@agenticcommerce.io",
+          "subject": "rls policies + bolt/lovable scaffolding",
+          "scheduled_for": "2026-11-10T15:52:00+05:00",
+          "proof_anchors_verified": ["aestheticsplace.pk", "campusaxis.pk"],
+          "pricing_audit_passed": true,
+          "backfill_origin": "future_leads_100.json:index_30"
+        },
+        {
+          "step": 1,
+          "dispatched_at": "2026-11-10T15:52:04+05:00",
+          "mode": "LIVE_WEBMAIL",
+          "status": "UNDELIVERABLE_BOUNCE",
+          "recipient": "lucas@agenticcommerce.io",
+          "bounce_code": "554 5.7.1",
+          "diagnostic_code": "5.7.1 <lucas@agenticcommerce.io>: Relay access denied",
+          "reporting_mta": "dns; mx.zohomail.com",
+          "remote_mta": "dns; eforward3.registrar-servers.com",
+          "ndr_source": "mailer-daemon@mail.zoho.com"
+        }
+      ]
+    }
+  },
+  "ndr_bounces": [
+    {
+      "timestamp": "2026-11-10T11:59:17+05:00",
+      "lead_id": "MEGI-LEAD-2026-001",
+      "company": "PlaceCo",
+      "recipient": "sarah@placeco.co",
+      "error_code": "550 NoSuchUser",
+      "diagnostic_code": "550 5.1.1 The email account that you tried to reach does not exist",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; aspmx.l.google.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:21:01+05:00",
+      "lead_id": "MEGI-LEAD-2026-001",
+      "company": "PlaceCo",
+      "recipient": "info@placeco.co",
+      "error_code": "550 5.1.1",
+      "diagnostic_code": "5.1.1 The email account that you tried to reach does not exist... https://support.google.com/mail/?p=NoSuchUser 41be03b00d2f7-cdd8da51555si2749415a12.400 - gsmtp",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; aspmx.l.google.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:31:06+05:00",
+      "lead_id": "MEGI-LEAD-2026-089",
+      "reconciled_lead_id": "MEGI-LEAD-2026-089-BF",
+      "company": "TaskGrid FieldOps",
+      "recipient": "julian@taskgrid.io",
+      "error_code": "5.1.3",
+      "diagnostic_code": "smtp; The email account that you tried to reach does not exist. Please try double-checking the recipient's email address for typos or unnecessary spaces. For more information, go to https://support.google.com/mail/?p=NoSuchUser",
+      "reporting_mta": "dns; googlemail.com",
+      "remote_mta": "dns; aspmx.l.google.com",
+      "source_ndr": "mailer-daemon@googlemail.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:38:05+05:00",
+      "lead_id": "MEGI-LEAD-2026-090",
+      "reconciled_lead_id": "MEGI-LEAD-2026-090-BF",
+      "company": "PromptEngine Labs",
+      "recipient": "zach@promptengine.dev",
+      "error_code": "554 5.7.1",
+      "diagnostic_code": "5.7.1 <zach@promptengine.dev>: Relay access denied",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; eforward3.registrar-servers.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:45:08+05:00",
+      "lead_id": "MEGI-LEAD-2026-092",
+      "reconciled_lead_id": "MEGI-LEAD-2026-092-BF",
+      "company": "FreightMate Dispatch",
+      "recipient": "damian@freightmate.co",
+      "error_code": "550 5.1.1",
+      "diagnostic_code": "5.1.1 The email account that you tried to reach does not exist. Please try double-checking the recipient's email address for typos or unnecessary spaces. For more information, go to https://support.google.com/mail/?p=NoSuchUser 41be03b00d2f7-cdd8d835586si2821540a12.103 - gsmtp",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; aspmx.l.google.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:52:04+05:00",
+      "lead_id": "MEGI-LEAD-2026-101",
+      "reconciled_lead_id": "MEGI-LEAD-2026-101-BF",
+      "company": "AgenticCommerce.io",
+      "recipient": "lucas@agenticcommerce.io",
+      "error_code": "554 5.7.1",
+      "diagnostic_code": "5.7.1 <lucas@agenticcommerce.io>: Relay access denied",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; eforward3.registrar-servers.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    }
+  ],
+  "incident_bounces": [
+    {
+      "timestamp": "2026-11-10T11:59:17+05:00",
+      "lead_id": "MEGI-LEAD-2026-001",
+      "company": "PlaceCo",
+      "recipient": "sarah@placeco.co",
+      "error_code": "550 NoSuchUser",
+      "diagnostic_code": "550 5.1.1 The email account that you tried to reach does not exist",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; aspmx.l.google.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:21:01+05:00",
+      "lead_id": "MEGI-LEAD-2026-001",
+      "company": "PlaceCo",
+      "recipient": "info@placeco.co",
+      "error_code": "550 5.1.1",
+      "diagnostic_code": "5.1.1 The email account that you tried to reach does not exist... https://support.google.com/mail/?p=NoSuchUser 41be03b00d2f7-cdd8da51555si2749415a12.400 - gsmtp",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; aspmx.l.google.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:31:06+05:00",
+      "lead_id": "MEGI-LEAD-2026-089",
+      "reconciled_lead_id": "MEGI-LEAD-2026-089-BF",
+      "company": "TaskGrid FieldOps",
+      "recipient": "julian@taskgrid.io",
+      "error_code": "5.1.3",
+      "diagnostic_code": "smtp; The email account that you tried to reach does not exist. Please try double-checking the recipient's email address for typos or unnecessary spaces. For more information, go to https://support.google.com/mail/?p=NoSuchUser",
+      "reporting_mta": "dns; googlemail.com",
+      "remote_mta": "dns; aspmx.l.google.com",
+      "source_ndr": "mailer-daemon@googlemail.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:38:05+05:00",
+      "lead_id": "MEGI-LEAD-2026-090",
+      "reconciled_lead_id": "MEGI-LEAD-2026-090-BF",
+      "company": "PromptEngine Labs",
+      "recipient": "zach@promptengine.dev",
+      "error_code": "554 5.7.1",
+      "diagnostic_code": "5.7.1 <zach@promptengine.dev>: Relay access denied",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; eforward3.registrar-servers.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:45:08+05:00",
+      "lead_id": "MEGI-LEAD-2026-092",
+      "reconciled_lead_id": "MEGI-LEAD-2026-092-BF",
+      "company": "FreightMate Dispatch",
+      "recipient": "damian@freightmate.co",
+      "error_code": "550 5.1.1",
+      "diagnostic_code": "5.1.1 The email account that you tried to reach does not exist. Please try double-checking the recipient's email address for typos or unnecessary spaces. For more information, go to https://support.google.com/mail/?p=NoSuchUser 41be03b00d2f7-cdd8d835586si2821540a12.103 - gsmtp",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; aspmx.l.google.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    },
+    {
+      "timestamp": "2026-11-10T15:52:04+05:00",
+      "lead_id": "MEGI-LEAD-2026-101",
+      "reconciled_lead_id": "MEGI-LEAD-2026-101-BF",
+      "company": "AgenticCommerce.io",
+      "recipient": "lucas@agenticcommerce.io",
+      "error_code": "554 5.7.1",
+      "diagnostic_code": "5.7.1 <lucas@agenticcommerce.io>: Relay access denied",
+      "reporting_mta": "dns; mx.zohomail.com",
+      "remote_mta": "dns; eforward3.registrar-servers.com",
+      "source_ndr": "mailer-daemon@mail.zoho.com",
+      "status": "UNDELIVERABLE_BOUNCE"
+    }
+  ]
+}

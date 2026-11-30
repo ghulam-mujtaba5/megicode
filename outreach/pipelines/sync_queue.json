@@ -1,0 +1,307 @@
+{
+  "queue_version": "1.0.0",
+  "updated_at": "2026-11-04T22:25:00Z",
+  "stats": {
+    "total_jobs": 6,
+    "pending": 6,
+    "in_progress": 0,
+    "completed": 0,
+    "failed": 0
+  },
+  "jobs": [
+    {
+      "job_id": "SYNC-JOB-2026-0001",
+      "action": "upsert_lead",
+      "lead_id": "MEGI-LEAD-2026-001",
+      "target_slug": "placeco",
+      "destinations": ["google_sheets", "hubspot"],
+      "priority": "high",
+      "status": "pending",
+      "retry_count": 0,
+      "max_retries": 3,
+      "next_retry_at": null,
+      "destination_results": {
+        "google_sheets": {
+          "status": "pending",
+          "synced_at": null,
+          "row_id": null,
+          "error": null
+        },
+        "hubspot": {
+          "status": "pending",
+          "synced_at": null,
+          "hubspot_contact_id": null,
+          "hubspot_deal_id": null,
+          "error": null
+        }
+      },
+      "payload_snapshot": {
+        "lead_id": "MEGI-LEAD-2026-001",
+        "company_name": "PlaceCo",
+        "website": "https://placeco.co/",
+        "vertical": "Healthcare SaaS",
+        "contact_name": "Sarah Jenkins",
+        "contact_email": "sarah@placeco.co",
+        "contact_role": "Clinical Co-Founder & RN",
+        "linkedin_url": "https://www.linkedin.com/in/sarah-jenkins-rn-placeco",
+        "tech_stack": "Next.js 14 App Router, Supabase PostgreSQL, Lovable AI Prototype, Tailwind CSS, Vercel",
+        "audit_score": 68,
+        "key_vulnerability": "Permissive PostgreSQL RLS policy on placement_requests table allows cross-tenant query; public discharge-packets storage exposes patient documents",
+        "pipeline_stage": "Audited",
+        "outreach_domain": "megicode.tech",
+        "outreach_sender": "ghulam@megicode.tech",
+        "audit_doc_path": "targets/healthcare/placeco/audit.md",
+        "pitch_doc_path": "targets/healthcare/placeco/pitch.md",
+        "outreach_draft_subject": "PlaceCo technical audit: Preparing your Next.js + Supabase prototype for clinic pilots",
+        "offer_tier": "Complimentary 48-Hour Production-Readiness Audit -> $5,000 Sprint"
+      },
+      "created_at": "2026-11-04T22:25:00Z",
+      "completed_at": null
+    },
+    {
+      "job_id": "SYNC-JOB-2026-0002",
+      "action": "upsert_lead",
+      "lead_id": "MEGI-LEAD-2026-002",
+      "target_slug": "careforce-ai",
+      "destinations": ["google_sheets", "hubspot"],
+      "priority": "high",
+      "status": "pending",
+      "retry_count": 0,
+      "max_retries": 3,
+      "next_retry_at": null,
+      "destination_results": {
+        "google_sheets": {
+          "status": "pending",
+          "synced_at": null,
+          "row_id": null,
+          "error": null
+        },
+        "hubspot": {
+          "status": "pending",
+          "synced_at": null,
+          "hubspot_contact_id": null,
+          "hubspot_deal_id": null,
+          "error": null
+        }
+      },
+      "payload_snapshot": {
+        "lead_id": "MEGI-LEAD-2026-002",
+        "company_name": "Careforce AI",
+        "website": "https://careforce.ai/",
+        "vertical": "Healthcare SaaS",
+        "contact_name": "Huzaifa Sial",
+        "contact_email": "huzaifa@careforce.ai",
+        "contact_role": "Co-Founder & CEO",
+        "linkedin_url": "https://www.linkedin.com/in/huzaifasial/",
+        "tech_stack": "Next.js 15, React 19, FastAPI, Supabase PostgreSQL, Redis, LiveKit WebRTC, GCP",
+        "audit_score": 74,
+        "key_vulnerability": "Voice call transcript table lacks granular RLS policies for multi-provider clinic isolation; FastAPI webhook lacks HMAC signature verification",
+        "pipeline_stage": "Audited",
+        "outreach_domain": "megicode.tech",
+        "outreach_sender": "ghulam@megicode.tech",
+        "audit_doc_path": "targets/healthcare/careforce-ai/audit.md",
+        "pitch_doc_path": "targets/healthcare/careforce-ai/pitch.md",
+        "outreach_draft_subject": "Careforce AI technical audit: Preparing your Next.js 15 + FastAPI architecture for clinic pilots",
+        "offer_tier": "Complimentary 48-Hour Production-Readiness Audit -> $5,000 Sprint"
+      },
+      "created_at": "2026-11-04T22:25:00Z",
+      "completed_at": null
+    },
+    {
+      "job_id": "SYNC-JOB-2026-0003",
+      "action": "upsert_lead",
+      "lead_id": "MEGI-LEAD-2026-003",
+      "target_slug": "bask-health",
+      "destinations": ["google_sheets", "hubspot"],
+      "priority": "normal",
+      "status": "pending",
+      "retry_count": 0,
+      "max_retries": 3,
+      "next_retry_at": null,
+      "destination_results": {
+        "google_sheets": {
+          "status": "pending",
+          "synced_at": null,
+          "row_id": null,
+          "error": null
+        },
+        "hubspot": {
+          "status": "pending",
+          "synced_at": null,
+          "hubspot_contact_id": null,
+          "hubspot_deal_id": null,
+          "error": null
+        }
+      },
+      "payload_snapshot": {
+        "lead_id": "MEGI-LEAD-2026-003",
+        "company_name": "Bask Health",
+        "website": "https://bask.health/",
+        "vertical": "Healthcare SaaS",
+        "contact_name": "Zachary Dorf",
+        "contact_email": "zachary@bask.health",
+        "contact_role": "Co-Founder & CEO",
+        "linkedin_url": "https://www.linkedin.com/in/zacharydorf/",
+        "tech_stack": "Next.js App Router, Prisma ORM, tRPC, PostgreSQL, SST, AWS Lambda",
+        "audit_score": 79,
+        "key_vulnerability": "Missing strict Content Security Policy allowing script injection into checkout; unbounded public tRPC procedures permit serverless DB query exhaustion",
+        "pipeline_stage": "Audited",
+        "outreach_domain": "megicode.tech",
+        "outreach_sender": "ghulam@megicode.tech",
+        "audit_doc_path": "targets/healthcare/bask-health/audit.md",
+        "pitch_doc_path": "targets/healthcare/bask-health/pitch.md",
+        "outreach_draft_subject": "Bask Health technical audit: Preparing your Next.js + tRPC monorepo for enterprise telehealth scale",
+        "offer_tier": "Complimentary 48-Hour Production-Readiness Audit -> $5,000 Sprint"
+      },
+      "created_at": "2026-11-04T22:25:00Z",
+      "completed_at": null
+    },
+    {
+      "job_id": "SYNC-JOB-2026-0004",
+      "action": "upsert_lead",
+      "lead_id": "MEGI-LEAD-2026-004",
+      "target_slug": "juniver",
+      "destinations": ["google_sheets", "hubspot"],
+      "priority": "normal",
+      "status": "pending",
+      "retry_count": 0,
+      "max_retries": 3,
+      "next_retry_at": null,
+      "destination_results": {
+        "google_sheets": {
+          "status": "pending",
+          "synced_at": null,
+          "row_id": null,
+          "error": null
+        },
+        "hubspot": {
+          "status": "pending",
+          "synced_at": null,
+          "hubspot_contact_id": null,
+          "hubspot_deal_id": null,
+          "error": null
+        }
+      },
+      "payload_snapshot": {
+        "lead_id": "MEGI-LEAD-2026-004",
+        "company_name": "Juniver",
+        "website": "https://joinjuniver.com/",
+        "vertical": "Healthcare SaaS",
+        "contact_name": "Emilie Faure",
+        "contact_email": "emilie@joinjuniver.com",
+        "contact_role": "Founder & CEO",
+        "linkedin_url": "https://www.linkedin.com/in/emilie-faure/",
+        "tech_stack": "Next.js App Router, Webflow, React Native, Supabase PostgreSQL, Edge Functions",
+        "audit_score": 71,
+        "key_vulnerability": "Patient mood journal entries queryable via Supabase PostgREST if claims not scoped; root domain SSL SNI drops naked traffic",
+        "pipeline_stage": "Audited",
+        "outreach_domain": "megicode.tech",
+        "outreach_sender": "ghulam@megicode.tech",
+        "audit_doc_path": "targets/healthcare/juniver/audit.md",
+        "pitch_doc_path": "targets/healthcare/juniver/pitch.md",
+        "outreach_draft_subject": "Juniver technical audit: Hardening your Next.js + Supabase clinician portal for B2B clinic licensing",
+        "offer_tier": "Complimentary 48-Hour Production-Readiness Audit -> $5,000 Sprint"
+      },
+      "created_at": "2026-11-04T22:25:00Z",
+      "completed_at": null
+    },
+    {
+      "job_id": "SYNC-JOB-2026-0005",
+      "action": "upsert_lead",
+      "lead_id": "MEGI-LEAD-2026-005",
+      "target_slug": "solace-health",
+      "destinations": ["google_sheets", "hubspot"],
+      "priority": "normal",
+      "status": "pending",
+      "retry_count": 0,
+      "max_retries": 3,
+      "next_retry_at": null,
+      "destination_results": {
+        "google_sheets": {
+          "status": "pending",
+          "synced_at": null,
+          "row_id": null,
+          "error": null
+        },
+        "hubspot": {
+          "status": "pending",
+          "synced_at": null,
+          "hubspot_contact_id": null,
+          "hubspot_deal_id": null,
+          "error": null
+        }
+      },
+      "payload_snapshot": {
+        "lead_id": "MEGI-LEAD-2026-005",
+        "company_name": "Solace Health",
+        "website": "https://solace.health/",
+        "vertical": "Marketplace SaaS",
+        "contact_name": "Jeremy Gurewitz",
+        "contact_email": "jeremy@solace.health",
+        "contact_role": "CEO & Co-Founder",
+        "linkedin_url": "https://www.linkedin.com/in/jeremygurewitz/",
+        "tech_stack": "Next.js, React 18, TypeScript, NestJS, PostgreSQL, Vercel, GCP, AWS CloudFront",
+        "audit_score": 76,
+        "key_vulnerability": "Advocate directory search endpoint on find.solace.health vulnerable to unauthenticated automated scraping; client window.env exposes telemetry tokens",
+        "pipeline_stage": "Audited",
+        "outreach_domain": "megicode.tech",
+        "outreach_sender": "ghulam@megicode.tech",
+        "audit_doc_path": "targets/healthcare/solace-health/audit.md",
+        "pitch_doc_path": "targets/healthcare/solace-health/pitch.md",
+        "outreach_draft_subject": "Solace Health marketplace architecture: Multi-tenant data isolation & advocate matching",
+        "offer_tier": "Complimentary 48-Hour Production-Readiness Audit -> $5,000 Sprint"
+      },
+      "created_at": "2026-11-04T22:25:00Z",
+      "completed_at": null
+    },
+    {
+      "job_id": "SYNC-JOB-2026-0006",
+      "action": "upsert_lead",
+      "lead_id": "MEGI-LEAD-2026-006",
+      "target_slug": "legion-health",
+      "destinations": ["google_sheets", "hubspot"],
+      "priority": "normal",
+      "status": "pending",
+      "retry_count": 0,
+      "max_retries": 3,
+      "next_retry_at": null,
+      "destination_results": {
+        "google_sheets": {
+          "status": "pending",
+          "synced_at": null,
+          "row_id": null,
+          "error": null
+        },
+        "hubspot": {
+          "status": "pending",
+          "synced_at": null,
+          "hubspot_contact_id": null,
+          "hubspot_deal_id": null,
+          "error": null
+        }
+      },
+      "payload_snapshot": {
+        "lead_id": "MEGI-LEAD-2026-006",
+        "company_name": "Legion Health",
+        "website": "https://legion.health/",
+        "vertical": "Healthcare SaaS",
+        "contact_name": "Yash Patel",
+        "contact_email": "yash@legion.health",
+        "contact_role": "Co-Founder & CEO",
+        "linkedin_url": "https://www.linkedin.com/in/yash-patel-legion/",
+        "tech_stack": "Next.js App Router, Supabase PostgreSQL, PlanetScale, Healthie EHR API, Node.js, Vercel",
+        "audit_score": 73,
+        "key_vulnerability": "Psychiatric intake caching layer in Redis stores unencrypted PHI snippets; Supabase PostgREST on api.legion.health requires strict RLS multi-clinic isolation",
+        "pipeline_stage": "Audited",
+        "outreach_domain": "megicode.tech",
+        "outreach_sender": "ghulam@megicode.tech",
+        "audit_doc_path": "targets/healthcare/legion-health/audit.md",
+        "pitch_doc_path": "targets/healthcare/legion-health/pitch.md",
+        "outreach_draft_subject": "Legion Health technical audit: Preparing your Next.js + Supabase backend for clinic network scaling",
+        "offer_tier": "Complimentary 48-Hour Production-Readiness Audit -> $5,000 Sprint"
+      },
+      "created_at": "2026-11-04T22:25:00Z",
+      "completed_at": null
+    }
+  ]
+}

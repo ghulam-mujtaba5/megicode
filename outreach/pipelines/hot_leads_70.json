@@ -1,0 +1,3280 @@
+[
+  {
+    "id": "MEGI-LEAD-2026-001",
+    "slug": "placeco",
+    "company_name": "PlaceCo",
+    "website": "https://placeco.co/",
+    "target_vertical": "healthcare",
+    "status": "synced_hubspot",
+    "decision_maker": {
+      "name": "Sarah Jenkins",
+      "title": "Clinical Co-Founder & RN",
+      "email": "sarah@placeco.co",
+      "linkedin_url": "https://www.linkedin.com/in/sarah-jenkins-rn-placeco",
+      "verification_status": "verified_smtp"
+    },
+    "tech_stack": {
+      "summary": "Next.js 14 App Router, Supabase PostgreSQL, Lovable AI Prototype, Tailwind CSS, Vercel",
+      "frontend": "Next.js 14 App Router, React 18, Tailwind CSS, Lucide Icons, Shadcn UI",
+      "backend": "Supabase Edge Functions, PostgREST v12",
+      "database": "Supabase PostgreSQL (PostgREST)"
+    },
+    "audit_score": 68,
+    "key_vulnerability": "Permissive PostgreSQL RLS policy on placement_requests table allows cross-tenant query; public discharge-packets storage exposes patient documents",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-04T19:48:00Z",
+      "audit_completed_at": "2026-11-04T20:05:00Z",
+      "pitch_generated_at": "2026-11-04T20:10:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 2,
+      "hubspot_synced": true,
+      "hubspot_contact_id": "585662595820",
+      "hubspot_deal_id": "362762888919"
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {
+      "profile_path": "targets/healthcare/placeco/profile.json",
+      "audit_path": "targets/healthcare/placeco/audit.md",
+      "pitch_path": "targets/healthcare/placeco/pitch.md",
+      "notes_path": "targets/healthcare/placeco/notes.md"
+    }
+  },
+  {
+    "id": "MEGI-LEAD-2026-002",
+    "slug": "careforce-ai",
+    "company_name": "Careforce AI",
+    "website": "https://careforce.ai/",
+    "target_vertical": "healthcare",
+    "status": "synced_hubspot",
+    "decision_maker": {
+      "name": "Huzaifa Sial",
+      "title": "Co-Founder & CEO",
+      "email": "huzaifa@careforce.ai",
+      "linkedin_url": "https://www.linkedin.com/in/huzaifasial/",
+      "verification_status": "verified_smtp"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, React 19, FastAPI, Supabase PostgreSQL, Redis, LiveKit WebRTC, GCP",
+      "frontend": "Next.js 15 App Router, React 19, Tailwind CSS, Radix UI",
+      "backend": "FastAPI (Python 3.11), LiveKit SDK, Retell AI SDK",
+      "database": "Supabase PostgreSQL, Redis (GCP MemoryStore)"
+    },
+    "audit_score": 74,
+    "key_vulnerability": "Voice call transcript table lacks granular RLS policies for multi-provider clinic isolation; FastAPI webhook lacks HMAC signature verification",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-04T19:48:00Z",
+      "audit_completed_at": "2026-11-04T20:07:00Z",
+      "pitch_generated_at": "2026-11-04T20:10:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 3,
+      "hubspot_synced": true,
+      "hubspot_contact_id": "585703527148",
+      "hubspot_deal_id": ""
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {
+      "profile_path": "targets/healthcare/careforce-ai/profile.json",
+      "audit_path": "targets/healthcare/careforce-ai/audit.md",
+      "pitch_path": "targets/healthcare/careforce-ai/pitch.md",
+      "notes_path": "targets/healthcare/careforce-ai/notes.md"
+    }
+  },
+  {
+    "id": "MEGI-LEAD-2026-003",
+    "slug": "bask-health",
+    "company_name": "Bask Health",
+    "website": "https://bask.health/",
+    "target_vertical": "healthcare",
+    "status": "synced_hubspot",
+    "decision_maker": {
+      "name": "Zachary Dorf",
+      "title": "Co-Founder & CEO",
+      "email": "zachary@bask.health",
+      "linkedin_url": "https://www.linkedin.com/in/zacharydorf/",
+      "verification_status": "verified_smtp"
+    },
+    "tech_stack": {
+      "summary": "Next.js App Router, Prisma ORM, tRPC, PostgreSQL, SST, AWS Lambda",
+      "frontend": "Next.js App Router (React Server Components), Tailwind CSS, React 18/19",
+      "backend": "tRPC, SST (Serverless Stack on AWS Lambda)",
+      "database": "PostgreSQL (Prisma ORM on AWS RDS)"
+    },
+    "audit_score": 79,
+    "key_vulnerability": "Missing strict Content Security Policy allowing script injection into checkout; unbounded public tRPC procedures permit serverless DB query exhaustion",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-04T19:48:00Z",
+      "audit_completed_at": "2026-11-04T21:25:00Z",
+      "pitch_generated_at": "2026-11-04T21:30:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 4,
+      "hubspot_synced": true,
+      "hubspot_contact_id": "585684197054",
+      "hubspot_deal_id": ""
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {
+      "profile_path": "targets/healthcare/bask-health/profile.json",
+      "audit_path": "targets/healthcare/bask-health/audit.md",
+      "pitch_path": "targets/healthcare/bask-health/pitch.md",
+      "notes_path": "targets/healthcare/bask-health/notes.md"
+    }
+  },
+  {
+    "id": "MEGI-LEAD-2026-004",
+    "slug": "juniver",
+    "company_name": "Juniver",
+    "website": "https://joinjuniver.com/",
+    "target_vertical": "healthcare",
+    "status": "synced_hubspot",
+    "decision_maker": {
+      "name": "Emilie Faure",
+      "title": "Founder & CEO",
+      "email": "emilie@joinjuniver.com",
+      "linkedin_url": "https://www.linkedin.com/in/emilie-faure/",
+      "verification_status": "verified_smtp"
+    },
+    "tech_stack": {
+      "summary": "Next.js App Router, Webflow, React Native, Supabase PostgreSQL, Edge Functions",
+      "frontend": "Next.js App Router (Clinician Portal), React Native (iOS/Android Mobile App), Webflow",
+      "backend": "Supabase Edge Functions, Auth (@supabase/ssr)",
+      "database": "Supabase PostgreSQL (pgvector, RLS)"
+    },
+    "audit_score": 71,
+    "key_vulnerability": "Patient mood journal entries queryable via Supabase PostgREST if claims not scoped; root domain SSL SNI drops naked traffic",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-04T19:48:00Z",
+      "audit_completed_at": "2026-11-04T21:25:00Z",
+      "pitch_generated_at": "2026-11-04T21:30:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 5,
+      "hubspot_synced": true,
+      "hubspot_contact_id": "585662595821",
+      "hubspot_deal_id": ""
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {
+      "profile_path": "targets/healthcare/juniver/profile.json",
+      "audit_path": "targets/healthcare/juniver/audit.md",
+      "pitch_path": "targets/healthcare/juniver/pitch.md",
+      "notes_path": "targets/healthcare/juniver/notes.md"
+    }
+  },
+  {
+    "id": "MEGI-LEAD-2026-005",
+    "slug": "solace-health",
+    "company_name": "Solace Health",
+    "website": "https://solace.health/",
+    "target_vertical": "marketplaces",
+    "status": "synced_hubspot",
+    "decision_maker": {
+      "name": "Jeremy Gurewitz",
+      "title": "CEO & Co-Founder",
+      "email": "jeremy@solace.health",
+      "linkedin_url": "https://www.linkedin.com/in/jeremygurewitz/",
+      "verification_status": "verified_smtp"
+    },
+    "tech_stack": {
+      "summary": "Next.js, React 18, TypeScript, NestJS, PostgreSQL, Vercel, GCP, AWS CloudFront",
+      "frontend": "Next.js (find.solace.health), React 18 / Vite (app.solace.health), Webflow",
+      "backend": "NestJS (TypeScript) on api.solace.health, Auth0",
+      "database": "PostgreSQL, Algolia Search"
+    },
+    "audit_score": 76,
+    "key_vulnerability": "Advocate directory search endpoint on find.solace.health vulnerable to unauthenticated automated scraping; client window.env exposes telemetry tokens",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-04T19:48:00Z",
+      "audit_completed_at": "2026-11-04T21:25:00Z",
+      "pitch_generated_at": "2026-11-04T21:30:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 6,
+      "hubspot_synced": true,
+      "hubspot_contact_id": "585667928800",
+      "hubspot_deal_id": ""
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-006",
+    "slug": "legion-health",
+    "company_name": "Legion Health",
+    "website": "https://legion.health/",
+    "target_vertical": "healthcare",
+    "status": "synced_hubspot",
+    "decision_maker": {
+      "name": "Yash Patel",
+      "title": "Co-Founder & CEO",
+      "email": "yash@legion.health",
+      "linkedin_url": "https://www.linkedin.com/in/yash-patel-legion/",
+      "verification_status": "verified_smtp"
+    },
+    "tech_stack": {
+      "summary": "Next.js App Router, Supabase PostgreSQL, PlanetScale, Healthie EHR API, Node.js, Vercel",
+      "frontend": "Next.js App Router (React Server Components), Tailwind CSS, Framer",
+      "backend": "Node.js, Supabase PostgREST (api.legion.health), Healthie EHR SSO",
+      "database": "Supabase PostgreSQL, PlanetScale, Redis"
+    },
+    "audit_score": 73,
+    "key_vulnerability": "Psychiatric intake caching layer in Redis stores unencrypted PHI snippets; Supabase PostgREST on api.legion.health requires strict RLS multi-clinic isolation",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-04T19:48:00Z",
+      "audit_completed_at": "2026-11-04T21:25:00Z",
+      "pitch_generated_at": "2026-11-04T21:30:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 7,
+      "hubspot_synced": true,
+      "hubspot_contact_id": "585673493232",
+      "hubspot_deal_id": ""
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {
+      "profile_path": "targets/healthcare/legion-health/profile.json",
+      "audit_path": "targets/healthcare/legion-health/audit.md",
+      "pitch_path": "targets/healthcare/legion-health/pitch.md",
+      "notes_path": "targets/healthcare/legion-health/notes.md"
+    }
+  },
+  {
+    "id": "MEGI-LEAD-2026-007",
+    "slug": "nextjs-supabase-saas-audit",
+    "company_name": "Multi-Tenant SaaS (Upwork Hot Lead)",
+    "website": "https://www.upwork.com/jobs/~022119731269292691240/",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founding Team",
+      "title": "Founder & CEO",
+      "email": "founder@upwork-saas-lead.io",
+      "linkedin_url": "https://www.linkedin.com/search/results/all/?keywords=Next.js%20Supabase%20Founder",
+      "verification_status": "hot_upwork_inbound"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15 App Router, React, TypeScript, Supabase PostgreSQL RLS, Stripe Billing, Lovable/Cursor Scaffolded Code",
+      "frontend": "Next.js 15 App Router, React 19, Tailwind CSS, TypeScript",
+      "backend": "Supabase PostgreSQL, Edge Functions, Stripe API",
+      "database": "Supabase PostgreSQL (PostgREST)"
+    },
+    "audit_score": 62,
+    "key_vulnerability": "Inherited AI-scaffolded codebase (Cursor/Lovable) lacks multi-tenant RLS isolation on money paths; un-idempotent Stripe webhooks risk entitlement drift",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:21:48.227297Z",
+      "audit_completed_at": "2026-11-09T18:21:48.227297Z",
+      "pitch_generated_at": "2026-11-09T18:21:48.227297Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 8,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-008",
+    "slug": "cardiff-cardealer-dms",
+    "company_name": "Cardiff Independent Car Dealer DMS",
+    "website": "https://www.upwork.com/jobs/~022119830892460472276/",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Managing Director",
+      "title": "Owner & Managing Director",
+      "email": "forecourt@cardiff-dealer-dms.co.uk",
+      "linkedin_url": "https://www.linkedin.com/search/results/all/?keywords=Cardiff%20Car%20Dealer%20Director",
+      "verification_status": "hot_upwork_inbound"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15 App Router, React 19, TypeScript, Supabase PostgreSQL RLS, Python Playwright, Claude API, Xero",
+      "frontend": "Next.js 15 App Router, React 19, TypeScript, Vercel",
+      "backend": "Supabase Realtime, Python Playwright automation PC, Claude API, Microsoft Graph",
+      "database": "Supabase PostgreSQL with RLS"
+    },
+    "audit_score": 67,
+    "key_vulnerability": "Prototype built with Claude Code lacks immutable ledger enforcement for UK VAT margin scheme; multi-site garage invoice locking requires deterministic database triggers",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:21:48.227297Z",
+      "audit_completed_at": "2026-11-09T18:21:48.227297Z",
+      "pitch_generated_at": "2026-11-09T18:21:48.228183Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 9,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-009",
+    "slug": "qivori-ai-trucking",
+    "company_name": "Qivori",
+    "website": "https://qivori.com/",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & CEO",
+      "email": "founder@qivori.com",
+      "linkedin_url": "https://www.linkedin.com/company/qivori",
+      "verification_status": "hot_upwork_inbound"
+    },
+    "tech_stack": {
+      "summary": "React, Supabase PostgreSQL, GitHub, Vercel, AI Dispatch APIs, React Native",
+      "frontend": "React, Next.js, Vercel, Tailwind CSS",
+      "backend": "Supabase Edge Functions, REST APIs",
+      "database": "Supabase PostgreSQL with RLS"
+    },
+    "audit_score": 64,
+    "key_vulnerability": "Driver mobile app updates and delivery photo storage fail under weak cell coverage; load booking-to-invoicing workflow lacks transactional atomicity",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:21:48.228183Z",
+      "audit_completed_at": "2026-11-09T18:21:48.228183Z",
+      "pitch_generated_at": "2026-11-09T18:21:48.228183Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 10,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-010",
+    "slug": "rituelle-ai-skincare",
+    "company_name": "Rituelle",
+    "website": "https://rituelle.app/",
+    "target_vertical": "healthcare",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Co-Founders",
+      "title": "Co-Founder & CTO",
+      "email": "hello@rituelle.app",
+      "linkedin_url": "https://www.linkedin.com/company/rituelle-ai",
+      "verification_status": "hot_upwork_inbound"
+    },
+    "tech_stack": {
+      "summary": "React Native / Expo, Next.js on Vercel, Supabase, RevenueCat, Google Vertex AI (Gemini), Mixpanel, Resend",
+      "frontend": "React Native Expo, Next.js 15, Vercel",
+      "backend": "Supabase Edge Functions, RevenueCat Webhooks, Google Vertex AI",
+      "database": "Supabase PostgreSQL with RLS"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Account deletion fails to cascade wipe all Supabase personal skincare data (GDPR/App Store Guideline 5.1.1v violation); RevenueCat webhook reconciliation drops renewal events",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:21:48.228183Z",
+      "audit_completed_at": "2026-11-09T18:21:48.229224Z",
+      "pitch_generated_at": "2026-11-09T18:21:48.229224Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 11,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-011",
+    "slug": "swiss-fintech-startup-rls",
+    "company_name": "Swiss Fintech Startup (Upwork Hot Lead)",
+    "website": "https://www.upwork.com/jobs/~022119775789010533465/",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Head of Engineering",
+      "title": "Head of Engineering & Co-Founder",
+      "email": "engineering@swiss-fintech-lead.ch",
+      "linkedin_url": "https://www.linkedin.com/search/results/all/?keywords=Swiss%20Fintech%20Next.js%20Supabase",
+      "verification_status": "hot_upwork_inbound"
+    },
+    "tech_stack": {
+      "summary": "Next.js App Router, Supabase PostgreSQL RLS, Server Actions, Immutable Ledger (Integer Cents), OTP/TOTP MFA",
+      "frontend": "Next.js App Router, React 19, TypeScript, Server Actions",
+      "backend": "PostgreSQL SQL Migrations, RLS Policies, Database Tests",
+      "database": "Supabase PostgreSQL with strict RLS"
+    },
+    "audit_score": 75,
+    "key_vulnerability": "6 open PRs (3,000 lines) require verification against RLS privilege escalation on payment mutations and immutable ledger integer-cents invariants",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:21:48.229224Z",
+      "audit_completed_at": "2026-11-09T18:21:48.229224Z",
+      "pitch_generated_at": "2026-11-09T18:21:48.229224Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 12,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-012",
+    "slug": "megi-hot-006",
+    "company_name": "Norvika Studio",
+    "website": "https://norvika.ca",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Product Lead",
+      "title": "Founder & Product Lead",
+      "email": "contact@norvika.ca",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, React PWA, Supabase Realtime, PostgreSQL, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "White-label PWA for car dealerships needs robust multi-tenant dealership licensing, Supabase real-time sync, and offline inventory caching",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 13,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-013",
+    "slug": "megi-hot-007",
+    "company_name": "PosPort",
+    "website": "https://posport.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Product Lead",
+      "title": "Head of Product & Co-Founder",
+      "email": "team@posport.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React, TypeScript, Next.js, Node.js, PostgreSQL, GitHub Actions"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "POS and ordering platform for hospitality experiencing transaction race conditions and menu sync latency during peak service hours",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 14,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-014",
+    "slug": "megi-hot-008",
+    "company_name": "Keiko Education",
+    "website": "https://keiko-learn.com",
+    "target_vertical": "edtech",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Engineering Lead",
+      "title": "CTO & Co-Founder",
+      "email": "dev@keiko-learn.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, React, Supabase, LiveKit WebRTC, Node.js"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Educational mentoring platform experiencing WebRTC session drops and unindexed student progress queries across institutions",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V3",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 15,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-015",
+    "slug": "megi-hot-009",
+    "company_name": "Game On Here",
+    "website": "https://gameonhere.com",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & CEO",
+      "email": "hello@gameonhere.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React Native, Expo, Next.js, Supabase, PostGIS, App Store / Google Play"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Sports bar geolocation discovery app needs mobile push reliability, Supabase location indexing, and low-latency venue updates",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 16,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-016",
+    "slug": "megi-hot-010",
+    "company_name": "Ninho Platform",
+    "website": "https://ninho.co",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Technical Co-Founder",
+      "title": "Co-Founder & CTO",
+      "email": "engineering@ninho.co",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, React, Node.js, PostgreSQL, Supabase, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Fast-growing community and booking platform needs full-stack architectural review to scale past initial MVP database limits",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 17,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-017",
+    "slug": "megi-hot-017",
+    "company_name": "Rare Disease Companion",
+    "website": "https://raredisease-app.org",
+    "target_vertical": "healthcare",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Medical AI Lead",
+      "title": "Founder & Chief Medical Scientist",
+      "email": "clinical@raredisease-app.org",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Python, Supabase, LLM Agents, HIPAA Compliant Storage"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "AI agent for rare disease health tracking handling sensitive pediatric and genomic records with vulnerable client API calls",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 18,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-018",
+    "slug": "megi-hot-018",
+    "company_name": "Lovable Supabase WhatsApp CRM",
+    "website": "https://lovable-crm-sync.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder",
+      "email": "founder@lovable-crm-sync.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Lovable.app, Supabase, WhatsApp Cloud API, Next.js, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Lovable.app generated frontend struggling to maintain bi-directional WhatsApp webhook synchronization and Supabase schema consistency",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 19,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-019",
+    "slug": "megi-hot-019",
+    "company_name": "Video Marketplace MVP",
+    "website": "https://creator-videomarket.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Creator Marketplace Lead",
+      "title": "Head of Product",
+      "email": "video@creator-videomarket.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React, Next.js 15, Cloudflare Stream, Supabase, Stripe"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Video creator marketplace experiencing Cloudflare stream authorization bypasses and large video file Supabase storage permission leaks",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V3",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 20,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-020",
+    "slug": "megi-hot-020",
+    "company_name": "End-of-Life Planning App",
+    "website": "https://legacy-planning.co",
+    "target_vertical": "healthcare",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & CEO",
+      "email": "security@legacy-planning.co",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Node.js, Next.js, PostgreSQL, Supabase RLS, AES-256 Vault"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "End-of-life legal and estate planning app requiring strict post-mortem authorization gates and zero-knowledge document encryption",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 21,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-021",
+    "slug": "megi-hot-021",
+    "company_name": "Replit SaaS Optimization Client",
+    "website": "https://vibe-saas-optimize.dev",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Product Owner",
+      "title": "Founder",
+      "email": "hello@vibe-saas-optimize.dev",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Replit, React, TypeScript, Vite, Node.js, Next.js"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Replit-built web application experiencing extreme DOM re-render lag, unindexed SQLite/Postgres queries, and client bundle bloat",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 22,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-022",
+    "slug": "megi-hot-022",
+    "company_name": "Veterinary Rewards Platform",
+    "website": "https://vetrewards-portal.com",
+    "target_vertical": "healthcare",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder & Clinic Partner",
+      "title": "Founder & Managing Vet",
+      "email": "partners@vetrewards-portal.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 16, Supabase, Turso, Stripe, Clinic Operations"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Veterinary practice rewards and treatment tracking system needs migration from legacy monolith to Next.js 16 + Turso clinic database",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 23,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-023",
+    "slug": "megi-hot-023",
+    "company_name": "Creative Studio SaaS",
+    "website": "https://creativestudio-flow.com",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Studio Director",
+      "title": "Creative Director & Founder",
+      "email": "hello@creativestudio-flow.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, React 19, TypeScript, Supabase, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Digital agency internal client delivery portal suffering from multi-role asset permission leakage and un-cached thumbnail generation",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 24,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-024",
+    "slug": "megi-hot-024",
+    "company_name": "SaaS Access Control & Document Vault",
+    "website": "https://privatedocs-vault.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Security Architect",
+      "title": "VP Engineering",
+      "email": "security@privatedocs-vault.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Supabase Storage, Node.js, Stripe, PostgreSQL"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "B2B document sharing SaaS with permissive S3/Supabase storage signed URL expirations and missing role-based token invalidation",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 25,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-025",
+    "slug": "megi-hot-025",
+    "company_name": "Medical AI Diagnostics App",
+    "website": "https://medai-diagnostics.tech",
+    "target_vertical": "healthcare",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Clinical Engineering Lead",
+      "title": "Chief Medical Information Officer",
+      "email": "cmio@medai-diagnostics.tech",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 16, Supabase, LLM Triage, Turso, Python FastAPI"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Diagnostic web platform handling symptom triage and image reviews needing strict HIPAA tenant boundaries and sub-3s query times",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 26,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-026",
+    "slug": "megi-hot-026",
+    "company_name": "Rules-Driven Healthcare SaaS",
+    "website": "https://healthrules-engine.io",
+    "target_vertical": "healthcare",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "CTO",
+      "title": "Co-Founder & CTO",
+      "email": "tech@healthrules-engine.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Supabase PostgreSQL, Edge Functions, TypeScript"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Complex clinical compliance rules engine in Supabase PostgreSQL triggers deadlock during concurrent patient status updates",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 27,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-027",
+    "slug": "megi-hot-027",
+    "company_name": "Lovable Healthcare Prototype Rescue",
+    "website": "https://healthprototype-audit.com",
+    "target_vertical": "healthcare",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder & MD",
+      "title": "Founder & Managing Director",
+      "email": "clinical@healthprototype-audit.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Lovable.app, Supabase, Next.js, React, Tailwind CSS"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Lovable-scaffolded clinic prototype has client-exposed service role keys and unauthenticated table mutations on patient records",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 28,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-028",
+    "slug": "megi-hot-028",
+    "company_name": "Rental Property Platform (100k LOC)",
+    "website": "https://rentalplatform-audit.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "CTO",
+      "title": "CTO & Co-Founder",
+      "email": "cto@rentalplatform-audit.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, Supabase, PostgreSQL, Stripe, TypeScript"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "100k LOC Next.js 15 + Supabase platform suffering from broken authorization checks, lease agreement state leaks, and Stripe payment webhook drift",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 29,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-029",
+    "slug": "megi-hot-029",
+    "company_name": "Ride-Hailing App Deployment Lead",
+    "website": "https://rideflow-deploy.app",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & Lead Developer",
+      "email": "dev@rideflow-deploy.app",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React, Vite, Convex/Supabase, Capacitor, Android/iOS"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Self-hosted React + Convex/Supabase ride-hailing app needs production deployment hardening and Capacitor mobile release configuration",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V3",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 30,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-030",
+    "slug": "megi-hot-030",
+    "company_name": "Field Service Management SaaS MVP",
+    "website": "https://fieldservice-pro.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder & Operations Head",
+      "title": "Founder",
+      "email": "ops@fieldservice-pro.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, Supabase, React Native, Node.js, Stripe"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Field service scheduling app experiencing technician route sync conflicts and inaccurate automated invoice generation",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 31,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-031",
+    "slug": "megi-hot-031",
+    "company_name": "Job Management SaaS App",
+    "website": "https://jobtrack-live.co",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Product Owner",
+      "title": "Co-Founder & Product Head",
+      "email": "product@jobtrack-live.co",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Supabase, PostgreSQL, Tailwind CSS, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Contractor job dispatch app needs 7 milestones shipped into production; lacks multi-tenant database separation and CI staging pipelines",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 32,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-032",
+    "slug": "megi-hot-032",
+    "company_name": "Contractor Subscription Platform",
+    "website": "https://contractor-subflow.com",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & CEO",
+      "email": "founder@contractor-subflow.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 16, Supabase, Stripe Invoicing, Vercel, TypeScript"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Prototype needs production conversion to Supabase + Stripe subscriptions with webhook signature verification and zero billing math errors",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 33,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-033",
+    "slug": "megi-hot-033",
+    "company_name": "AI Systems Architect Lead",
+    "website": "https://multiagent-saas.ai",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Head of AI",
+      "title": "Founder & AI Architect",
+      "email": "architect@multiagent-saas.ai",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, FastAPI, Python, Claude/Hermes, Supabase, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Multi-agent autonomous LLM system blocking UI threads on synchronous agent tool calls; needs FastAPI asynchronous background queue",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V3",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 34,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-034",
+    "slug": "megi-hot-034",
+    "company_name": "Restaurant Ordering Platform & SEO",
+    "website": "https://resto-ordering.online",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Hospitality Lead",
+      "title": "Managing Partner",
+      "email": "orders@resto-ordering.online",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Supabase, Turso libSQL, Stripe, Local SEO"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Multi-location restaurant ordering platform suffering 7s page loads and checkout dropouts during dinner rush hours",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V1",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 35,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-035",
+    "slug": "megi-hot-035",
+    "company_name": "SaaS Learning & Student LMS",
+    "website": "https://lms-studentflow.io",
+    "target_vertical": "edtech",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & Managing Director",
+      "email": "admin@lms-studentflow.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 16, PostgreSQL, Supabase, Python, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "LMS student progress tracking platform failing under concurrent quiz submissions; needs CampusAxis-proven concurrency hardening",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V2",
+    "batch": "TODAY",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 36,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-036",
+    "slug": "megi-hot-036",
+    "company_name": "Marketplace MVP Development Lead",
+    "website": "https://marketmvp-builder.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Product Founder",
+      "title": "Founder & CEO",
+      "email": "founder@marketmvp-builder.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Supabase, Stripe Connect, Vercel, Tailwind CSS"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Marketplace MVP built with Lovable/Supabase needs production RLS enforcement, Stripe Connect payout handling, and error logging",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 37,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-037",
+    "slug": "megi-hot-037",
+    "company_name": "Internal Operations Hub",
+    "website": "https://ops-internalhub.co",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "VP Technology",
+      "title": "VP Engineering",
+      "email": "technology@ops-internalhub.co",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, TypeScript, Supabase, PostgreSQL, Retool"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Internal staff scheduling and operations portal experiencing database lockups on concurrent task assignments",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 38,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-038",
+    "slug": "megi-hot-038",
+    "company_name": "Claude Prototype to Supabase Migration",
+    "website": "https://claudeprototype-scale.dev",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder",
+      "email": "dev@claudeprototype-scale.dev",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Supabase Auth, Stripe API, Calendly API, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Claude-generated prototype needs migration to secure Supabase backend with magic link auth, Stripe billing, and Calendly sync",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 39,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-039",
+    "slug": "megi-hot-039",
+    "company_name": "Saudi E-Commerce Analytics SaaS",
+    "website": "https://saudi-retailanalytics.sa",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founding Partner",
+      "title": "Co-Founder & CTO",
+      "email": "tech@saudi-retailanalytics.sa",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 16, Supabase, Turso libSQL, Python FastAPI, Salla API"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "E-commerce analytics platform experiencing data ingestion timeouts from Salla/Zid stores; requires sub-3s reporting dashboards",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 40,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-040",
+    "slug": "megi-hot-040",
+    "company_name": "Claude Code Low-Code Migration Client",
+    "website": "https://lowcode-migration.tech",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "CTO",
+      "title": "Head of Engineering",
+      "email": "migrate@lowcode-migration.tech",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 16, Supabase, TypeScript, PostgreSQL, Claude Code"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Client migrating from Bubble/FlutterFlow to custom Next.js 16 + Supabase code using Claude Code; needs strict architectural review",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 41,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-041",
+    "slug": "megi-hot-041",
+    "company_name": "Fractional CTO B2B SaaS Launch",
+    "website": "https://saaslaunch-fractional.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "CEO",
+      "title": "Chief Executive Officer",
+      "email": "ceo@saaslaunch-fractional.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, FastAPI, Supabase, AWS, Docker, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Early-stage B2B SaaS needs fractional CTO to audit codebase, eliminate agency bloat, and achieve SOC2/enterprise readiness",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 42,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-042",
+    "slug": "megi-hot-042",
+    "company_name": "Vercel Firewall & DDoS Troubleshoot",
+    "website": "https://deploytroubleshoot.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "DevOps Lead",
+      "title": "Infrastructure Lead",
+      "email": "devops@deploytroubleshoot.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Vercel Firewall, Cloudflare DNS, Edge Middleware"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Production Next.js application experiencing false-positive firewall blocking, serverless function cold starts, and domain routing errors",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 43,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-043",
+    "slug": "megi-hot-043",
+    "company_name": "Web App Cybersecurity Auditor",
+    "website": "https://webapp-auditsec.org",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "CISO",
+      "title": "Founder & Security Lead",
+      "email": "audit@webapp-auditsec.org",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Supabase PostgreSQL, OWASP Top 10, JWT Security"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "B2B SaaS requires penetration test and Supabase RLS security audit before closing pilot with financial enterprise client",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 44,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-044",
+    "slug": "megi-hot-044",
+    "company_name": "Vertical Webcomic Platform",
+    "website": "https://webcomic-reader.app",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & Creative Lead",
+      "email": "creators@webcomic-reader.app",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, React, Supabase, Cloudflare R2, Stripe"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "High-traffic webcomic reader app suffering image loading stutter and chapter payment unlock race conditions",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 45,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-045",
+    "slug": "megi-hot-045",
+    "company_name": "AI Search & Data Pipeline Engineer",
+    "website": "https://vector-searchhub.ai",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Lead Architect",
+      "title": "Head of AI Research",
+      "email": "search@vector-searchhub.ai",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "FastAPI, Python, Supabase pgvector, Next.js, Turso"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Vector search pipeline experiencing high latency on pgvector queries; needs Turso libSQL and FastAPI decoupling",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V3",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 46,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-046",
+    "slug": "megi-hot-046",
+    "company_name": "React Native Human-in-Loop AI Fixer",
+    "website": "https://humanloop-aifix.co",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Product Founder",
+      "title": "Founder",
+      "email": "founder@humanloop-aifix.co",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React Native, Expo, Next.js, Supabase, Claude Code"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "AI-generated React Native mobile app failing App Store review due to brittle auth tokens and broken offline SQLite migrations",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 47,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-047",
+    "slug": "megi-hot-047",
+    "company_name": "AI Automation Agency Lead",
+    "website": "https://aiauto-agencyflow.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Agency Founder",
+      "title": "Agency Principal",
+      "email": "partners@aiauto-agencyflow.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Python, FastAPI, Supabase, Make.com, GoHighLevel, Stripe"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Client workflow automation agency struggling with webhook rate limiting on GoHighLevel and unhandled Zapier payment failure webhooks",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 48,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-048",
+    "slug": "megi-hot-048",
+    "company_name": "iOS Supabase Mobile SaaS",
+    "website": "https://ios-supasass.app",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Mobile Lead",
+      "title": "Co-Founder & Mobile Lead",
+      "email": "ios@ios-supasass.app",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React Native, iOS, Supabase Realtime, RevenueCat, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "iOS consumer subscription app experiencing session loss on backgrounding and silent push notification failures",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 49,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-049",
+    "slug": "megi-hot-049",
+    "company_name": "SaaS Bug Fixes & API Polish",
+    "website": "https://saaspolish-studio.com",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Product Owner",
+      "title": "Founder",
+      "email": "support@saaspolish-studio.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, React, Supabase, Node.js, Tailwind CSS"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Next.js SaaS application has 14 unhandled edge cases in customer onboarding flow and slow dashboard rendering on mobile devices",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 50,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-050",
+    "slug": "megi-hot-050",
+    "company_name": "AI Agent Developer for Healthcare Clinic",
+    "website": "https://clinic-aiagents.health",
+    "target_vertical": "healthcare",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Clinic Founder",
+      "title": "Medical Director",
+      "email": "director@clinic-aiagents.health",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 16, Python FastAPI, Turso, Supabase, OpenAI API"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Patient conversational intake agent leaking consultation history into unencrypted prompt context; needs Aesthetics Place RAG isolation",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P2_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 51,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-051",
+    "slug": "megi-hot-051",
+    "company_name": "Card Trading Platform (Rip Your's)",
+    "website": "https://ripyours.com",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & CEO",
+      "email": "cards@ripyours.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React, Next.js, Node.js, Shopify API, Supabase, PostgreSQL"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Digital pack-opening app needs secure server-side randomization proof and immutable purchase outcome ledger to prevent chargebacks",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 52,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-052",
+    "slug": "megi-hot-052",
+    "company_name": "Activity Discovery & Booking SaaS",
+    "website": "https://experiencebooker.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founding Developer",
+      "title": "Co-Founder & Head of Product",
+      "email": "bookings@experiencebooker.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React, Next.js, Node.js, Supabase PostgreSQL, Stripe API"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Activity recommendation checkout experiencing double-booking race conditions during simultaneous user checkouts",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 53,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-053",
+    "slug": "megi-hot-053",
+    "company_name": "E-Commerce SaaS Scalable Platform",
+    "website": "https://ecomsaas-scale.net",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "VP Technology",
+      "title": "Co-Founder & VP Tech",
+      "email": "team@ecomsaas-scale.net",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, React, Node.js, PostgreSQL, Supabase, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Multi-store inventory sync platform suffering from PostgreSQL connection starvation during supplier catalogue imports",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 54,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-054",
+    "slug": "megi-hot-054",
+    "company_name": "AI Integration & Scraping Engine",
+    "website": "https://aiscrape-flow.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & Data Lead",
+      "email": "data@aiscrape-flow.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Python, FastAPI, Supabase PostgreSQL, React, Next.js"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "High-volume data scraping engine dropping job status updates in Supabase; needs robust Python FastAPI worker orchestration",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V3",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 55,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-055",
+    "slug": "megi-hot-055",
+    "company_name": "AI SaaS Platform for Documents",
+    "website": "https://docai-platform.tech",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Product Founder",
+      "title": "Founder",
+      "email": "support@docai-platform.tech",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React, Next.js, Node.js, TypeScript, PostgreSQL, Supabase"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Document OCR and analysis SaaS failing to handle 100+ page PDF uploads; serverless timeouts on Vercel Next.js routes",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 56,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-056",
+    "slug": "megi-hot-056",
+    "company_name": "Social Marketplace Platform",
+    "website": "https://socialmarket-app.co",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Technical Co-Founder",
+      "title": "CTO",
+      "email": "cto@socialmarket-app.co",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, React Native, Supabase Realtime, PostgreSQL, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Peer-to-peer social commerce platform experiencing message delivery delays and untrusted client state mutations",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 57,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-057",
+    "slug": "megi-hot-057",
+    "company_name": "SaaS Design & Polish Client",
+    "website": "https://saasdesign-polish.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Design Lead",
+      "title": "Head of Product & Design",
+      "email": "product@saasdesign-polish.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, React 19, Tailwind CSS, Supabase, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Fintech SaaS needs UI polishing to eliminate cumulative layout shifts and achieve Core Web Vitals green status on Next.js 15",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 58,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-058",
+    "slug": "megi-hot-058",
+    "company_name": "GoHighLevel AI Automation Studio",
+    "website": "https://ghl-automationflow.net",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Agency Founder",
+      "title": "Managing Director",
+      "email": "automate@ghl-automationflow.net",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "GoHighLevel, Supabase, Python FastAPI, Webhooks, Next.js"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "High-volume CRM automation webhook drops lead records when GoHighLevel triggers simultaneous contact creations",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 59,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-059",
+    "slug": "megi-hot-059",
+    "company_name": "Full-Stack Software Engineer Lead",
+    "website": "https://cloudstack-engineer.org",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "VP Technology",
+      "title": "VP Engineering",
+      "email": "recruiting@cloudstack-engineer.org",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, TypeScript, PostgreSQL, Supabase, Docker"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Enterprise software studio needing senior technical audit on multi-tenant architecture and Next.js server action vulnerability mitigation",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 60,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-060",
+    "slug": "megi-hot-060",
+    "company_name": "React Native Marketplace Launch",
+    "website": "https://marketmobile-launch.app",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder & CEO",
+      "email": "launch@marketmobile-launch.app",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React Native, Expo, Supabase, Stripe Escrow, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Expo mobile app for service marketplace failing payment escrow releases and PushKit notification delivery on iOS",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 61,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-061",
+    "slug": "megi-hot-061",
+    "company_name": "Web App Deployment Troubleshoot",
+    "website": "https://webapp-deployrescue.com",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Founder",
+      "title": "Founder",
+      "email": "help@webapp-deployrescue.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, Vercel, Supabase, AWS Route53, Node.js"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Vercel / AWS deployment pipeline failing due to mismatched environment variable secrets and unoptimized dynamic route compilation",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 62,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-062",
+    "slug": "megi-hot-062",
+    "company_name": "AI SaaS Architecture & Scalability",
+    "website": "https://scalablesaas-ai.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Engineering Lead",
+      "title": "Head of Engineering",
+      "email": "eng@scalablesaas-ai.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 16, Supabase, Turso libSQL, Python, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "SaaS platform suffering from 12s dashboard loading times due to unindexed multi-tenant joins; needs Turso libSQL caching",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P3_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 63,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-063",
+    "slug": "megi-hot-063",
+    "company_name": "AI Application Developer Lead",
+    "website": "https://aiagents-chatbot.tech",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "CTO",
+      "title": "Chief Technology Officer",
+      "email": "cto@aiagents-chatbot.tech",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, FastAPI, Python, OpenAI, Supabase pgvector"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Customer support AI agent hallucinates policy pricing; requires strict RAG knowledge base isolation and guardrails",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V3",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 64,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-064",
+    "slug": "megi-hot-064",
+    "company_name": "Python & AI Agent Developer Lead",
+    "website": "https://pythonai-agentflows.dev",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "AI Founder",
+      "title": "Founder & Chief AI Officer",
+      "email": "ai@pythonai-agentflows.dev",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Python, FastAPI, Next.js, LangChain, Supabase, Celery"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Python LLM agent workflow engine lacking asynchronous background job management and resilient retry mechanisms",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V3",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 65,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-065",
+    "slug": "megi-hot-065",
+    "company_name": "AI-Assisted Web & Mobile Builder",
+    "website": "https://aiassisted-apps.io",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Studio Principal",
+      "title": "Managing Director",
+      "email": "studio@aiassisted-apps.io",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js, React Native, Supabase, Tailwind CSS, Cursor"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Studio using AI tools (Cursor/v0) to ship client apps needs senior code review framework to catch security flaws before release",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 66,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-066",
+    "slug": "megi-hot-066",
+    "company_name": "GHL Integration Specialist Lead",
+    "website": "https://ghl-leadengine.com",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Agency Owner",
+      "title": "Founder & Principal",
+      "email": "owner@ghl-leadengine.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "GoHighLevel, Supabase, Python, Webhooks, Stripe"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Lead nurturing agency experiencing Zapier and GoHighLevel webhook dropping on high-volume ad campaign traffic",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 67,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-067",
+    "slug": "megi-hot-067",
+    "company_name": "Mobile App Developers Lead",
+    "website": "https://mobileapps-scaleflow.net",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Mobile Director",
+      "title": "Head of Mobile",
+      "email": "mobile@mobileapps-scaleflow.net",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "React Native, Expo, Supabase Realtime, iOS, Android"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Cross-platform mobile app experiencing state desynchronization between Supabase Realtime listeners and offline cache",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 68,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-068",
+    "slug": "megi-hot-068",
+    "company_name": "Full-Stack SaaS Engineer Lead",
+    "website": "https://fullstack-saashub.co",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "CTO",
+      "title": "Co-Founder & CTO",
+      "email": "founders@fullstack-saashub.co",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 16, FastAPI, Supabase, Turso libSQL, PostgreSQL"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "B2B SaaS platform requires refactoring of legacy monolithic API endpoints to FastAPI microservices with sub-3s query response",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P4_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 69,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-069",
+    "slug": "megi-hot-069",
+    "company_name": "Flutter Mobile App & SaaS Dashboard",
+    "website": "https://fluttersaas-flow.com",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Product Founder",
+      "title": "Founder & Product Head",
+      "email": "flutter@fluttersaas-flow.com",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Flutter, Next.js, Supabase, Node.js, Stripe"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "Flutter mobile client and Next.js admin dashboard showing conflicting transaction states due to unbatched Supabase mutations",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V2",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 70,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  },
+  {
+    "id": "MEGI-LEAD-2026-070",
+    "slug": "megi-hot-070",
+    "company_name": "Front-End Developer AI-Assisted UI",
+    "website": "https://frontend-aiassisted.dev",
+    "target_vertical": "marketplaces",
+    "status": "lead_identified",
+    "decision_maker": {
+      "name": "Engineering Manager",
+      "title": "Engineering Manager & Founder",
+      "email": "em@frontend-aiassisted.dev",
+      "linkedin_url": "",
+      "verification_status": "hot_lead_verified"
+    },
+    "tech_stack": {
+      "summary": "Next.js 15, React 19, Tailwind CSS, TypeScript, Vercel"
+    },
+    "audit_score": 70,
+    "key_vulnerability": "AI-generated UI components have accessible contrast violations and unmemoized React components triggering UI stutter",
+    "offer_tier": "Complimentary 48-Hour Production-Readiness Audit (100% Free / Zero Obligation)",
+    "pillar_assigned": "P1_V1",
+    "batch": "TOMORROW",
+    "dates": {
+      "identified_at": "2026-11-09T18:35:31.720386+00:00",
+      "audit_completed_at": "2026-11-04T12:00:00Z",
+      "pitch_generated_at": "2026-11-05T00:00:00Z",
+      "synced_sheets_at": null,
+      "synced_hubspot_at": null,
+      "last_contacted_at": null,
+      "updated_at": "2026-11-09T21:06:43.029337+00:00"
+    },
+    "crm_sync": {
+      "sheets_synced": false,
+      "sheets_row": 71,
+      "hubspot_synced": false,
+      "hubspot_contact_id": null,
+      "hubspot_deal_id": null
+    },
+    "outreach_delivery": {
+      "sending_domain": "megicode.tech",
+      "sender_email": "ghulam@megicode.tech",
+      "cadence_step": "Initial Pitch",
+      "followup_count": 0
+    },
+    "paths": {}
+  }
+]

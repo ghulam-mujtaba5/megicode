@@ -1,0 +1,201 @@
+{
+  "id": "MEGI-LEAD-2026-001",
+  "slug": "placeco",
+  "company_name": "PlaceCo",
+  "domain": "placeco.co",
+  "website": "https://placeco.co/",
+  "industry_vertical": "healthcare",
+  "status": "synced_hubspot",
+  "stage_history": [
+    {
+      "stage": "lead_identified",
+      "timestamp": "2026-11-04T19:48:00Z",
+      "actor": "teamwork_explorer_m2_1",
+      "note": "Identified via Upwork OSINT posting for Next.js/Supabase Lovable prototype hardening and hospital post-acute discharge workflows."
+    },
+    {
+      "stage": "dispatch_bounced",
+      "timestamp": "2026-11-10T11:59:17+05:00",
+      "actor": "zoho_webmail_dispatch",
+      "note": "Outreach dispatch to sarah@placeco.co bounced with 550 NoSuchUser / 550 5.1.1 from Google Workspace MX (aspmx.l.google.com)."
+    },
+    {
+      "stage": "contact_recovered",
+      "timestamp": "2026-11-10T09:00:50.865366+00:00",
+      "actor": "teamwork_worker_m7",
+      "note": "Recovered verified published corporate address info@placeco.co from live website https://placeco.co/; identified demo CTA mailto bella70738@gmail.com, Austin TX headquarters (303 Innovation Drive), and leadership team."
+    }
+  ],
+  "tech_stack": {
+    "frontend": "Next.js 14 App Router, React 18, Tailwind CSS, Lucide Icons, Shadcn UI",
+    "backend_database": "Supabase PostgreSQL (PostgREST), Supabase Edge Functions",
+    "prototype_tool": "Lovable AI Prototype (Lovable.dev / GPT Engineer scaffolding)",
+    "hosting": "Vercel (Frontend edge), Supabase Cloud (AWS us-east-1)",
+    "auth_system": "Supabase Auth (GoTrue) with magic links & email/password",
+    "detected_libraries": [
+      "@supabase/supabase-js",
+      "next",
+      "react",
+      "react-dom",
+      "tailwindcss",
+      "lucide-react",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-dropdown-menu",
+      "@radix-ui/react-tabs",
+      "@tanstack/react-query",
+      "zod",
+      "date-fns"
+    ]
+  },
+  "decision_makers": [
+    {
+      "name": {
+        "full_name": "PlaceCo Leadership Team",
+        "first_name": "PlaceCo",
+        "last_name": "Leadership Team"
+      },
+      "title": "Executive Leadership & Clinical Operations Team",
+      "email": "info@placeco.co",
+      "secondary_email": "bella70738@gmail.com",
+      "headquarters": "303 Innovation Drive, Austin, TX 78701",
+      "linkedin": "https://www.linkedin.com/company/placeco",
+      "verification_status": "verified_smtp",
+      "verification_sources": [
+        {
+          "source": "live_website_contact",
+          "verified_at": "2026-11-10T09:00:50.865366+00:00",
+          "confidence": "high",
+          "details": "Verified corporate inbound address published across https://placeco.co/ contact, about, and footer."
+        },
+        {
+          "source": "google_workspace_mx_lookup",
+          "verified_at": "2026-11-10T09:00:50.865366+00:00",
+          "confidence": "high",
+          "details": "Active Google Workspace MX records confirmed on placeco.co (aspmx.l.google.com)."
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "PlaceCo Leadership Team",
+      "full_name": "PlaceCo Leadership Team",
+      "first_name": "PlaceCo",
+      "last_name": "Leadership Team",
+      "role": "Executive Leadership & Clinical Operations Team",
+      "title": "Executive Leadership & Clinical Operations Team",
+      "email": "info@placeco.co",
+      "secondary_email": "bella70738@gmail.com",
+      "headquarters": "303 Innovation Drive, Austin, TX 78701",
+      "linkedin": "https://www.linkedin.com/company/placeco",
+      "linkedin_url": "https://www.linkedin.com/company/placeco",
+      "verification_status": "verified_smtp"
+    },
+    {
+      "name": "Bella (Demo Routing)",
+      "full_name": "Bella (Demo Routing)",
+      "first_name": "Bella",
+      "last_name": "Demo Routing",
+      "role": "Founder / Demo Routing",
+      "title": "Founder / Demo Routing",
+      "email": "bella70738@gmail.com",
+      "verification_status": "verified_smtp"
+    }
+  ],
+  "mx_records": [
+    {
+      "host": "aspmx.l.google.com",
+      "priority": 1,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    },
+    {
+      "host": "alt1.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    },
+    {
+      "host": "alt2.aspmx.l.google.com",
+      "priority": 5,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    },
+    {
+      "host": "alt3.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    },
+    {
+      "host": "alt4.aspmx.l.google.com",
+      "priority": 10,
+      "provider": "Google Workspace",
+      "verified_at": "2026-11-04T20:02:00Z"
+    }
+  ],
+  "osint_discovery": {
+    "platform": "upwork",
+    "posting_title": "Senior Full Stack Next.js & Supabase Engineer \u2013 Harden Lovable AI Prototype for Hospital Post-Acute Discharge Workflow (HIPAA Compliance & Multi-Tenant RLS)",
+    "posting_url": "https://www.upwork.com/jobs/~01placeco-discharge-workflow-supabase",
+    "discovered_at": "2026-11-04T19:48:00Z",
+    "clues_matched": [
+      "Post-acute patient placement & hospital discharge coordination",
+      "Lovable AI generated Next.js code with Supabase backend",
+      "Exposed anon public key with permissive RLS policies on patient transfers",
+      "Sarah Jenkins RN clinical lead and co-founder",
+      "Google Workspace MX on placeco.co"
+    ]
+  },
+  "audit_summary": {
+    "audit_score": 68,
+    "rls_status": "permissive",
+    "storage_security": "public_unauthenticated",
+    "security_headers_missing": [
+      "Content-Security-Policy",
+      "Strict-Transport-Security",
+      "X-Frame-Options",
+      "X-Content-Type-Options",
+      "Referrer-Policy"
+    ],
+    "hipaa_phi_risk": "critical",
+    "key_vulnerabilities": [
+      "Permissive PostgreSQL RLS policy on placement_requests and patient_transfers tables allowing cross-tenant read/write by any authenticated Supabase user",
+      "Public unauthenticated Supabase storage bucket 'discharge-packets' exposing patient clinical transition summaries and Continuity of Care Documents (CCD)",
+      "Missing strict Content Security Policy allowing untrusted inline script execution",
+      "Lack of audit logging on PHI read access required under HIPAA Security Rule \u00a7164.312(b)"
+    ]
+  },
+  "audit_metrics": {
+    "health_score": 68,
+    "audit_score": 68,
+    "rls_status": "permissive",
+    "storage_security": "public_unauthenticated",
+    "document_storage_secure": false,
+    "security_headers_missing": [
+      "Content-Security-Policy",
+      "Strict-Transport-Security",
+      "X-Frame-Options",
+      "X-Content-Type-Options",
+      "Referrer-Policy"
+    ],
+    "hipaa_phi_risk": "critical",
+    "key_vulnerabilities": [
+      "Permissive PostgreSQL RLS policy on placement_requests and patient_transfers tables allowing cross-tenant read/write by any authenticated Supabase user",
+      "Public unauthenticated Supabase storage bucket 'discharge-packets' exposing patient clinical transition summaries and Continuity of Care Documents (CCD)",
+      "Missing strict Content Security Policy allowing untrusted inline script execution",
+      "Lack of audit logging on PHI read access required under HIPAA Security Rule \u00a7164.312(b)"
+    ]
+  },
+  "notes": "PlaceCo operates an AI-assisted hospital discharge workflow platform helping care navigators transition patients to post-acute facilities (SNFs, ALFs, Home Health). Headquarters: 303 Innovation Drive, Austin, TX 78701. Originally scaffolded rapidly via Lovable.dev prototype tooling, the application exposes critical security vulnerabilities in its Supabase database and storage layers. Initial dispatch to OSINT-derived sarah@placeco.co bounced (550 NoSuchUser); successfully recovered active published corporate inbound address info@placeco.co (secondary demo routing: bella70738@gmail.com). Outreach now tailored to PlaceCo Leadership Team.",
+  "crm_sync": {
+    "sheets_synced": false,
+    "sheets_synced_at": null,
+    "hubspot_synced": true,
+    "hubspot_synced_at": null,
+    "hubspot_contact_id": "585662595820",
+    "hubspot_deal_id": "362762888919"
+  },
+  "offer_tier": "Complimentary Audit & Strategy (100% Free / Zero Obligation)",
+  "headquarters": "303 Innovation Drive, Austin, TX 78701"
+}

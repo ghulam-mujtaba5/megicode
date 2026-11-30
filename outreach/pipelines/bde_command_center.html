@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegiCode · BDE Autonomous Command Center</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-green: #4ade80;
+      --accent-purple: #c084fc;
+      --accent-amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    h1 { font-size: 28px; font-weight: 700; color: #fff; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card-icon {
+      font-size: 24px;
+      padding: 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .card-title { font-size: 18px; font-weight: 600; }
+    .link-list { list-style: none; }
+    .link-item { margin-bottom: 12px; }
+    .link-item:last-child { margin-bottom: 0; }
+    .link-item a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .link-item a:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: var(--primary);
+      color: var(--primary);
+      padding-left: 18px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+    }
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding-top: 20px;
+      border-top: 1px solid var(--card-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🚀 MegiCode · BDE Autonomous Command Center</h1>
+        <p style="color: var(--text-muted); margin-top: 6px;">Direct browser shortcuts & operational intelligence for Ghulam Mujtaba</p>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <span class="badge">Zoho CRM: Primary</span>
+        <span class="badge" style="color: var(--accent-green); border-color: rgba(74, 222, 128, 0.3); background: rgba(74, 222, 128, 0.15);">Credibility: 71 (Good)</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Group 1 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">CRM & Lead Pipeline</div>
+        </div>
+        <ul class="link-list">
+          <li class="link-item">
+            <a href="https://crm.zoho.com/crm/org946316574/tab/Leads" target="_blank">
+              <span>⚡ Zoho CRM Leads</span>
+              <span class="tag">144 Clean Leads</span>
+            </a>
+          </li>
+          <li class="link-item">
+            <a href="https://crm.zoho.com/crm/org946316574/tab/Contacts" target="_blank">
+              <span>👥 Zoho CRM Contacts</span>
+              <span class="tag">Accounts</span>
+            </a>
+          </li>
+          <li class="link-item">
+            <a href="https://crm.zoho.com/crm/org946316574/tab/Potentials" target="_blank">
+              <span>💰 Deals & Closing Pipeline</span>
+              <span class="tag">Kanban</span>
+            </a>
+          </li>
+          <li class="link-item">
+            <a href="https://crm.zoho.com/crm/org946316574/tab/Dashboards" target="_blank">
+              <span>📊 Analytics & Dashboards</span>
+              <span class="tag">Executive</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Group 2 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📬</div>
+          <div class="card-title">Outbox & Email Tracking</div>
+        </div>
+        <ul class="link-list">
+          <li class="link-item">
+            <a href="https://mail.zoho.com/zm/#mail/folder/outbox" target="_blank">
+              <span>📤 Zoho Mail Outbox</span>
+              <span class="tag">Batch 3 Queue</span>
+            </a>
+          </li>
+          <li class="link-item">
+            <a href="https://mail.zoho.com/zm/#mail/folder/sent" target="_blank">
+              <span>✉️ Sent Outreach & Opens</span>
+              <span class="tag">Read Receipts</span>
+            </a>
+          </li>
+          <li class="link-item">
+            <a href="https://crm.zoho.com/crm/org946316574/settings/email-deliverability/email-credibility" target="_blank">
+              <span>🛡️ Email Credibility Score</span>
+              <span class="tag">71 (Good)</span>
+            </a>
+          </li>
+          <li class="link-item">
+            <a href="https://crm.zoho.com/crm/org946316574/settings/email-deliverability/email-auth" target="_blank">
+              <span>🔑 Domain Auth (SPF/DKIM/DMARC)</span>
+              <span class="tag">100% Pass</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Group 3 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔌</div>
+          <div class="card-title">Infrastructure & MCP</div>
+        </div>
+        <ul class="link-list">
+          <li class="link-item">
+            <a href="https://mcp.zoho.com/mcp-client/946323577#/server/150015000000014020/connect" target="_blank">
+              <span>🚀 Zoho MCP Server Console</span>
+              <span class="tag">255 Tools Active</span>
+            </a>
+          </li>
+          <li class="link-item">
+            <a href="https://app.instantly.ai/app/unibox" target="_blank">
+              <span>📥 Instantly Unibox</span>
+              <span class="tag">Warmup Sync</span>
+            </a>
+          </li>
+          <li class="link-item">
+            <a href="https://accounts.zoho.com/developerconsole" target="_blank">
+              <span>🛠️ Zoho Developer Console</span>
+              <span class="tag">Auth & Tokens</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Group 4 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🏆</div>
+          <div class="card-title">Proof Anchors & Social Proof</div>
+        </div>
+        <ul class="link-list">
+          <li class="link-item">
+            <a href="https://aestheticsplace.pk" target="_blank">
+              <span>💎 The Aesthetics Place</span>
+              <span class="tag">Live Clinic Portal</span>
+            </a>
+          </li>
+          <li class="link-item">
+            <a href="https://campusaxis.pk" target="_blank">
+              <span>🎓 CampusAxis</span>
+              <span class="tag">Live EdTech Platform</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      MegiCode Autonomous BDE Engine · Strictly Enforcing Zero-Dollar Complimentary Audit Rule & 24/7 MCP Routing
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "campaign": "MegiCode Off-Page SEO, Brand Entity & Syndication",
+  "apex_domain": "https://www.megicode.com",
+  "updated_at": "2026-11-30T08:11:00Z",
+  "active_chrome_profile": "Profile 26 (megicode@gmail.com)",
+  "chatgpt_business_hub": {
+    "status": "DNS_VERIFIED_AND_CREATED",
+    "dashboard_url": "https://chatgpt.com/business-hub/bizprof_c378efd7772481908a979dbd34d5bd48/insights",
+    "agent_builder_url": "https://chatgpt.com/business-hub/bizprof_c378efd7772481908a979dbd34d5bd48/agent",
+    "verified_domain": "megicode.com",
+    "category": "AI company",
+    "description": "MegiCode (https://www.megicode.com) is an AI software engineering, automation, and SaaS MVP development partner for startups, founders, and digital agencies.",
+    "delivery_policy": "none",
+    "returns_policy": "none",
+    "next_optional_step": "Government ID verification for agent builder publishing"
+  },
+  "chatgpt_plugin": {
+    "status": "ACTIVE",
+    "url": "https://chatgpt.com/plugins/plugins_6b0d2a440610819180ccb140a4186ea4?utm_source=chatgpt.com"
+  },
+  "github_organization": {
+    "status": "DNS_VERIFIED_AND_CREATED",
+    "url": "https://github.com/megicodes",
+    "verified_domain": "megicode.com",
+    "dotgithub_repo": "https://github.com/megicodes/.github",
+    "profile_readme": "profile/README.md (deep links to 5 flagship blogs, portfolio case studies, Linktree, and contact booking)"
+  },
+  "linktree": {
+    "status": "ACTIVE",
+    "url": "https://linktr.ee/megicode"
+  },
+  "dev_to": {
+    "status": "ARTICLE_1_LIVE",
+    "url": "https://dev.to/ghulammujtaba5/build-an-ai-powered-saas-mvp-without-wasting-budget-a-practical-guide-for-founders-5630",
+    "canonical_url": "https://www.megicode.com/insights/build-ai-saas-mvp-without-wasting-budget"
+  },
+  "master_profiles_csv": "e:\\megicode\\seo\\profiles_master.csv",
+  "syndication_tracker_csv": "e:\\megicode\\seo\\syndication_tracker.csv"
+}

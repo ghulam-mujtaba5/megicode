@@ -1,0 +1,591 @@
+{
+  "generated_at": "2026-11-10T10:05:57.730344+00:00",
+  "execution_time_seconds": 23.657,
+  "input_file": "e:\\megicode\\outreach\\pipelines\\campaign_batch3_tomorrow_35.csv",
+  "total_recipients": 35,
+  "deliverable_count": 35,
+  "invalid_count": 0,
+  "risky_count": 0,
+  "timeout_count": 0,
+  "results": [
+    {
+      "email": "chris@loops.so",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:36.393827+00:00",
+      "lead_id": "MEGI-LEAD-2026-071",
+      "company_name": "Loops"
+    },
+    {
+      "email": "dima@novu.co",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:38.969605+00:00",
+      "lead_id": "MEGI-LEAD-2026-072",
+      "company_name": "Novu"
+    },
+    {
+      "email": "steven@dub.co",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:39.853380+00:00",
+      "lead_id": "MEGI-LEAD-2026-073",
+      "company_name": "Dub.co"
+    },
+    {
+      "email": "rohit@portkey.ai",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Proofpoint",
+      "mx_records": ["0 mxa-00169c01.gslb.pphosted.com", "1 mxb-00169c01.gslb.pphosted.com"],
+      "details": "Active enterprise mail server verified (Proofpoint). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:43.876337+00:00",
+      "lead_id": "MEGI-LEAD-2026-074",
+      "company_name": "Portkey"
+    },
+    {
+      "email": "matt@trigger.dev",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:44.559308+00:00",
+      "lead_id": "MEGI-LEAD-2026-075",
+      "company_name": "Trigger.dev"
+    },
+    {
+      "email": "tony@inngest.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:45.426174+00:00",
+      "lead_id": "MEGI-LEAD-2026-076",
+      "company_name": "Inngest"
+    },
+    {
+      "email": "corry@openpipe.ai",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Proofpoint",
+      "mx_records": ["1 mxa-0072dd01.gslb.pphosted.com", "1 mxb-0072dd01.gslb.pphosted.com"],
+      "details": "Active enterprise mail server verified (Proofpoint). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:46.219186+00:00",
+      "lead_id": "MEGI-LEAD-2026-077",
+      "company_name": "OpenPipe"
+    },
+    {
+      "email": "cole@helicone.ai",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:47.093609+00:00",
+      "lead_id": "MEGI-LEAD-2026-078",
+      "company_name": "Helicone"
+    },
+    {
+      "email": "cesar@latitude.so",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:47.875020+00:00",
+      "lead_id": "MEGI-LEAD-2026-079",
+      "company_name": "Latitude"
+    },
+    {
+      "email": "sagar@speakeasyapi.dev",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:49.043044+00:00",
+      "lead_id": "MEGI-LEAD-2026-080",
+      "company_name": "Speakeasy"
+    },
+    {
+      "email": "magnus@promptlayer.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:52.375951+00:00",
+      "lead_id": "MEGI-LEAD-2026-081",
+      "company_name": "PromptLayer"
+    },
+    {
+      "email": "james@posthog.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:52.627607+00:00",
+      "lead_id": "MEGI-LEAD-2026-082",
+      "company_name": "PostHog"
+    },
+    {
+      "email": "nicolas@attio.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:52.779653+00:00",
+      "lead_id": "MEGI-LEAD-2026-083",
+      "company_name": "Attio"
+    },
+    {
+      "email": "enes@upstash.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:53.077586+00:00",
+      "lead_id": "MEGI-LEAD-2026-084",
+      "company_name": "Upstash"
+    },
+    {
+      "email": "enzo@june.so",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:53.292237+00:00",
+      "lead_id": "MEGI-LEAD-2026-085",
+      "company_name": "June.so"
+    },
+    {
+      "email": "javi@tinybird.co",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:53.484688+00:00",
+      "lead_id": "MEGI-LEAD-2026-086",
+      "company_name": "Tinybird"
+    },
+    {
+      "email": "birk@polar.sh",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:53.666167+00:00",
+      "lead_id": "MEGI-LEAD-2026-087",
+      "company_name": "Polar.sh"
+    },
+    {
+      "email": "sujay@convex.dev",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:53.890351+00:00",
+      "lead_id": "MEGI-LEAD-2026-088",
+      "company_name": "Convex"
+    },
+    {
+      "email": "stephen@incident.io",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:54.096358+00:00",
+      "lead_id": "MEGI-LEAD-2026-089",
+      "company_name": "incident.io"
+    },
+    {
+      "email": "anh-tho@getlago.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:54.358252+00:00",
+      "lead_id": "MEGI-LEAD-2026-090",
+      "company_name": "Lago"
+    },
+    {
+      "email": "don@deciphex.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:54.722402+00:00",
+      "lead_id": "MEGI-LEAD-2026-091",
+      "company_name": "Deciphex"
+    },
+    {
+      "email": "jonathan@zushealth.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:54.959663+00:00",
+      "lead_id": "MEGI-LEAD-2026-092",
+      "company_name": "Zus Health"
+    },
+    {
+      "email": "lucia@osmind.org",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:55.043663+00:00",
+      "lead_id": "MEGI-LEAD-2026-093",
+      "company_name": "Osmind"
+    },
+    {
+      "email": "erica@gethealthie.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:55.303317+00:00",
+      "lead_id": "MEGI-LEAD-2026-094",
+      "company_name": "Healthie"
+    },
+    {
+      "email": "abhy@fold.health",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Microsoft 365",
+      "mx_records": ["0 fold-health.mail.protection.outlook.com"],
+      "details": "Active enterprise mail server verified (Microsoft 365). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:55.546380+00:00",
+      "lead_id": "MEGI-LEAD-2026-095",
+      "company_name": "Fold Health"
+    },
+    {
+      "email": "nate@ribbonhealth.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:55.745167+00:00",
+      "lead_id": "MEGI-LEAD-2026-096",
+      "company_name": "Ribbon Health"
+    },
+    {
+      "email": "dimitri@moderntreasury.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "10 aspmx.l.google.com",
+        "20 alt1.aspmx.l.google.com",
+        "30 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:56.098551+00:00",
+      "lead_id": "MEGI-LEAD-2026-097",
+      "company_name": "Modern Treasury"
+    },
+    {
+      "email": "kyle@middesk.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:56.471245+00:00",
+      "lead_id": "MEGI-LEAD-2026-098",
+      "company_name": "Middesk"
+    },
+    {
+      "email": "rick@withpersona.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:56.626613+00:00",
+      "lead_id": "MEGI-LEAD-2026-099",
+      "company_name": "Persona"
+    },
+    {
+      "email": "bo@lithic.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:56.825960+00:00",
+      "lead_id": "MEGI-LEAD-2026-100",
+      "company_name": "Lithic"
+    },
+    {
+      "email": "soups@sardine.ai",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:56.991285+00:00",
+      "lead_id": "MEGI-LEAD-2026-101",
+      "company_name": "Sardine"
+    },
+    {
+      "email": "thomas@raycast.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:57.186294+00:00",
+      "lead_id": "MEGI-LEAD-2026-102",
+      "company_name": "Raycast"
+    },
+    {
+      "email": "zeno@resend.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:57.276958+00:00",
+      "lead_id": "MEGI-LEAD-2026-103",
+      "company_name": "Resend"
+    },
+    {
+      "email": "peer@cal.com",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": [
+        "1 aspmx.l.google.com",
+        "5 alt2.aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:57.441063+00:00",
+      "lead_id": "MEGI-LEAD-2026-104",
+      "company_name": "Cal.com"
+    },
+    {
+      "email": "akash@vellum.ai",
+      "category": "DELIVERABLE",
+      "status": "DELIVERABLE_MX_ACTIVE",
+      "confidence": "HIGH",
+      "provider": "Google Workspace",
+      "mx_records": ["1 smtp.google.com"],
+      "details": "Active enterprise mail server verified (Google Workspace). SMTP handshake skipped (outbound port 25 filtered by local network).",
+      "is_catch_all": false,
+      "verified_at": "2026-11-10T10:05:57.704014+00:00",
+      "lead_id": "MEGI-LEAD-2026-105",
+      "company_name": "Vellum"
+    }
+  ]
+}
