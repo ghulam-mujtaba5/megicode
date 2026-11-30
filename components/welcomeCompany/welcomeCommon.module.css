@@ -65,14 +65,23 @@
 .heroTitle {
   display: block;
   font-family: var(--font-display), var(--font-body), sans-serif;
-  font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+  font-size: clamp(2rem, 3.35vw, 3.25rem);
   font-weight: 800;
   letter-spacing: -0.028em;
-  line-height: 1.14;
+  line-height: 1.15;
   margin-top: 0;
   max-width: 680px;
-  text-wrap: balance;
   overflow: visible;
+}
+
+.headlineLine {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .headlineLine {
+    white-space: nowrap;
+  }
 }
 
 .noBreak {
@@ -85,6 +94,7 @@
 }
 
 .heroTitleAccent {
+  display: block;
   color: #4573df;
 }
 

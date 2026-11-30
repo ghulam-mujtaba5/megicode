@@ -32,7 +32,9 @@ const Frame = ({ children }: FrameProps) => {
         {/* Static main headline — zero animation delay for instant reading & LCP */}
         <h1 id="welcome-heading" className={commonStyles.heroHeading}>
           <span className={`${commonStyles.heroTitle} ${themeStyles.heroHeadline}`}>
-            Build, automate and fix <span className={commonStyles.heroTitleMuted}>—</span>{' '}
+            <span className={commonStyles.headlineLine}>
+              Build, automate and fix <span className={commonStyles.heroTitleMuted}>—</span>
+            </span>
             <span className={`${commonStyles.heroTitleAccent} ${themeStyles.heroTitleAccent}`}>
               without the cost of an <span className={commonStyles.noBreak}>in-house</span>{' '}
               engineering team.
