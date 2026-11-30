@@ -72,13 +72,13 @@ const Frame = ({ children }: FrameProps) => {
             onClick={openCalendly}
             className={`${commonStyles.heroPrimary} ${themeStyles.heroPrimary}`}
           >
-            Book a Free Fit Call →
+            Book a Free Consultation →
           </button>
           <Link
             href="/projects"
             className={`${commonStyles.heroSecondary} ${themeStyles.heroSecondary}`}
           >
-            View Case Studies →
+            See Our Work →
           </Link>
         </div>
 
