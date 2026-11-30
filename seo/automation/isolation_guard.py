@@ -117,25 +117,40 @@ class IsolationGuard:
     def is_quarantined_domain(self, domain_or_url: str) -> bool:
         """Determines if a domain or URL belongs to the quarantined domains.
 
-        Handles full URLs, hostnames, subdomains, case insensitivity, and port numbers.
-        Returns True if quarantined, False otherwise.
+        Handles full URLs, hostnames, subdomains, case insensitivity, percent-encoded
+        characters, and port numbers. Returns True if quarantined, False otherwise.
         """
         if not domain_or_url or not isinstance(domain_or_url, str):
             return False
 
         raw = domain_or_url.strip()
+        if not raw:
+            return False
+
+        # If raw itself has percent-encoded scheme or separators, unquote for scheme detection
+        raw_unquoted = urllib.parse.unquote(raw)
+        if "://" in raw_unquoted or raw_unquoted.startswith("//"):
+            raw = raw_unquoted
+
         if "://" not in raw and not raw.startswith("//"):
             raw = "https://" + raw
 
         try:
             parsed = urllib.parse.urlsplit(raw)
-            host = (parsed.hostname or "").lower().rstrip(".")
+            host = urllib.parse.unquote((parsed.hostname or "").lower()).rstrip(".")
         except Exception:
-            match = re.search(r"^[a-zA-Z0-9.-]+", domain_or_url.strip().split("/")[0])
-            host = match.group(0).lower().rstrip(".") if match else ""
+            match = re.search(r"^[a-zA-Z0-9.%-]+", domain_or_url.strip().split("/")[0])
+            host = urllib.parse.unquote(match.group(0).lower().rstrip(".")) if match else ""
 
         if not host:
             return False
+
+        # Recursively unquote host in case of nested percent-encoding
+        while "%" in host:
+            new_host = urllib.parse.unquote(host).lower().rstrip(".")
+            if new_host == host:
+                break
+            host = new_host
 
         for q in self.QUARANTINED_DOMAINS:
             if host == q or host.endswith("." + q):
@@ -147,10 +162,12 @@ class IsolationGuard:
 
         Returns True if safe. If unsafe, returns False or raises QuarantineViolationError.
         """
-        if not url or not isinstance(url, str):
+        if not url or not isinstance(url, str) or not url.strip():
             if raise_on_violation:
                 raise QuarantineViolationError(
-                    "Empty or invalid URL provided", violation_type="URL", target=str(url)
+                    "Target URL cannot be empty or whitespace",
+                    violation_type="URL",
+                    target=str(url),
                 )
             return False
 
@@ -164,25 +181,40 @@ class IsolationGuard:
                 raise QuarantineViolationError(msg, violation_type="DOMAIN", target=url)
             return False
 
-        # 2. Check identity string leaks in URL
+        # 2. Check identity string leaks in URL (both raw lower and unquoted lower)
         url_lower = url.lower()
+        url_unquoted = urllib.parse.unquote(url).lower()
+
+        urls_to_check = {url_lower, url_unquoted}
+        curr = url_unquoted
+        while "%" in curr:
+            nxt = urllib.parse.unquote(curr).lower()
+            if nxt == curr:
+                break
+            urls_to_check.add(nxt)
+            curr = nxt
+
         for ident in self.QUARANTINED_IDENTIFIERS:
-            if ident.lower() in url_lower:
-                msg = (
-                    f"Quarantine violation: Target URL '{url}' contains quarantined personal identifier '{ident}'."
-                )
-                if raise_on_violation:
-                    raise QuarantineViolationError(msg, violation_type="IDENTITY", target=url)
-                return False
+            ident_lower = ident.lower()
+            for u in urls_to_check:
+                if ident_lower in u:
+                    msg = (
+                        f"Quarantine violation: Target URL '{url}' contains quarantined personal identifier '{ident}'."
+                    )
+                    if raise_on_violation:
+                        raise QuarantineViolationError(msg, violation_type="IDENTITY", target=url)
+                    return False
 
         for email in self.QUARANTINED_EMAILS:
-            if email.lower() in url_lower:
-                msg = (
-                    f"Quarantine violation: Target URL '{url}' contains quarantined personal email '{email}'."
-                )
-                if raise_on_violation:
-                    raise QuarantineViolationError(msg, violation_type="IDENTITY", target=url)
-                return False
+            email_lower = email.lower()
+            for u in urls_to_check:
+                if email_lower in u:
+                    msg = (
+                        f"Quarantine violation: Target URL '{url}' contains quarantined personal email '{email}'."
+                    )
+                    if raise_on_violation:
+                        raise QuarantineViolationError(msg, violation_type="IDENTITY", target=url)
+                    return False
 
         return True
 
@@ -244,44 +276,95 @@ class IsolationGuard:
         if profile_key:
             self.check_browser_profile(str(profile_key), raise_on_violation=True)
 
-        # Check URL / domain
-        url_key = context.get("url") or context.get("target_url") or context.get("href")
-        if url_key:
-            self.validate_target_url(str(url_key), raise_on_violation=True)
+        # Check URL
+        for key in ("url", "target_url", "href"):
+            if key in context:
+                self.validate_target_url(str(context[key]), raise_on_violation=True)
+                break
 
         domain_key = context.get("domain")
-        if domain_key and self.is_quarantined_domain(str(domain_key)):
-            raise QuarantineViolationError(
-                f"Quarantine violation: domain '{domain_key}' is quarantined.",
-                violation_type="DOMAIN",
-                target=str(domain_key),
-            )
+        if domain_key:
+            if not isinstance(domain_key, str) or not domain_key.strip():
+                raise QuarantineViolationError(
+                    "Target domain cannot be empty or whitespace",
+                    violation_type="DOMAIN",
+                    target=str(domain_key),
+                )
+            if self.is_quarantined_domain(str(domain_key)):
+                raise QuarantineViolationError(
+                    f"Quarantine violation: domain '{domain_key}' is quarantined.",
+                    violation_type="DOMAIN",
+                    target=str(domain_key),
+                )
 
-        # Deep scan values for quarantined identity strings
+        # Deep scan values for quarantined identity strings, quarantined domains, and circular refs
+        visited: Set[int] = set()
+
         def _scan_obj(val: Any) -> None:
+            if isinstance(val, (dict, list, tuple, set)):
+                val_id = id(val)
+                if val_id in visited:
+                    return
+                visited.add(val_id)
+
+                if isinstance(val, dict):
+                    for k, v in val.items():
+                        _scan_obj(k)
+                        _scan_obj(v)
+                else:
+                    for item in val:
+                        _scan_obj(item)
+                return
+
             if isinstance(val, str):
                 v_lower = val.lower()
+                v_unquoted = urllib.parse.unquote(val).lower()
+                vals_to_check = {v_lower, v_unquoted}
+                curr = v_unquoted
+                while "%" in curr:
+                    nxt = urllib.parse.unquote(curr).lower()
+                    if nxt == curr:
+                        break
+                    vals_to_check.add(nxt)
+                    curr = nxt
+
                 for ident in self.QUARANTINED_IDENTIFIERS:
-                    if ident.lower() in v_lower:
-                        raise QuarantineViolationError(
-                            f"Quarantine violation: context contains personal identifier '{ident}' in value '{val}'.",
-                            violation_type="IDENTITY",
-                            target=val,
-                        )
+                    i_lower = ident.lower()
+                    for v in vals_to_check:
+                        if i_lower in v:
+                            raise QuarantineViolationError(
+                                f"Quarantine violation: context contains personal identifier '{ident}' in value '{val}'.",
+                                violation_type="IDENTITY",
+                                target=val,
+                            )
                 for email in self.QUARANTINED_EMAILS:
-                    if email.lower() in v_lower:
+                    e_lower = email.lower()
+                    for v in vals_to_check:
+                        if e_lower in v:
+                            raise QuarantineViolationError(
+                                f"Quarantine violation: context contains personal email '{email}'.",
+                                violation_type="IDENTITY",
+                                target=val,
+                            )
+
+                # For string values that resemble URLs or hostnames, execute is_quarantined_domain(val)
+                val_stripped = val.strip()
+                if val_stripped:
+                    if self.is_quarantined_domain(val_stripped):
                         raise QuarantineViolationError(
-                            f"Quarantine violation: context contains personal email '{email}'.",
-                            violation_type="IDENTITY",
+                            message=f"Quarantined domain detected in context payload: {val}",
+                            violation_type="DOMAIN",
                             target=val,
                         )
-            elif isinstance(val, dict):
-                for k, v in val.items():
-                    _scan_obj(k)
-                    _scan_obj(v)
-            elif isinstance(val, (list, tuple, set)):
-                for item in val:
-                    _scan_obj(item)
+                    if " " in val_stripped or "\n" in val_stripped or "\t" in val_stripped:
+                        for token in val_stripped.split():
+                            clean_token = token.strip("(),;\"'<>[]{}")
+                            if clean_token and self.is_quarantined_domain(clean_token):
+                                raise QuarantineViolationError(
+                                    message=f"Quarantined domain detected in context payload: {val}",
+                                    violation_type="DOMAIN",
+                                    target=val,
+                                )
 
         _scan_obj(context)
 

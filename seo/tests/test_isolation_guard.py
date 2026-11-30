@@ -109,8 +109,14 @@ def test_url_validation_and_identity_leak_checks():
 
     # Edge inputs
     assert guard.validate_target_url("") is False
+    assert guard.validate_target_url("   ") is False
+    assert guard.validate_target_url("\t \n ") is False
     with pytest.raises(QuarantineViolationError) as exc_info:
         guard.validate_target_url("", raise_on_violation=True)
+    assert exc_info.value.violation_type == "URL"
+
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.validate_target_url("   ", raise_on_violation=True)
     assert exc_info.value.violation_type == "URL"
 
 
@@ -289,10 +295,195 @@ def test_verify_environment_synthetic_mock(tmp_path):
     assert report_valid["status"] == "SAFE"
 
 
+def test_whitespace_url_bypass():
+    """Vulnerability 1: Test whitespace-only URLs cannot bypass validation."""
+    guard = IsolationGuard()
+
+    # Whitespace strings must return False
+    assert guard.validate_target_url("   ") is False
+    assert guard.validate_target_url("\t\n\r ") is False
+    assert guard.validate_target_url("   \t   ") is False
+
+    # Whitespace strings with raise_on_violation=True must raise QuarantineViolationError with violation_type 'URL'
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.validate_target_url("   ", raise_on_violation=True)
+    assert exc_info.value.violation_type == "URL"
+    assert "empty or whitespace" in str(exc_info.value).lower()
+
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.validate_target_url("\t\n ", raise_on_violation=True)
+    assert exc_info.value.violation_type == "URL"
+
+    # In assert_safe_operation, whitespace or empty URL must raise
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.assert_safe_operation({"profile_dir": "Profile 26", "url": "   "})
+    assert exc_info.value.violation_type == "URL"
+
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.assert_safe_operation({"profile_dir": "Profile 26", "url": ""})
+    assert exc_info.value.violation_type == "URL"
+
+
+def test_percent_encoded_domain_evasion():
+    """Vulnerability 2: Test percent-encoded domain evasion attempts are detected."""
+    guard = IsolationGuard()
+
+    # Percent-encoded quarantined domains: linkedin.com (%6c%69%6e%6b%65%64%69%6e%2e%63%6f%6d)
+    assert guard.is_quarantined_domain("https://%6c%69%6e%6b%65%64%69%6e%2e%63%6f%6d") is True
+    assert guard.is_quarantined_domain("http://%6c%69%6e%6b%65%64%69%6e%2e%63%6f%6d/in/ghulam") is True
+    assert guard.is_quarantined_domain("%6c%69%6e%6b%65%64%69%6e%2e%63%6f%6d") is True
+
+    # Percent-encoded facebook.com (%66%61%63%65%62%6f%6f%6b%2e%63%6f%6d)
+    assert guard.is_quarantined_domain("https://%66%61%63%65%62%6f%6f%6b%2e%63%6f%6d") is True
+    assert guard.is_quarantined_domain("https://www.%66%61%63%65%62%6f%6f%6b.com") is True
+    assert guard.is_quarantined_domain("https://sub.%66%62%2e%63%6f%6d") is True
+
+    # Percent-encoded instagram.com (%69%6e%73%74%61%67%72%61%6d%2e%63%6f%6d) and instagr.am (%69%6e%73%74%61%67%72%2e%61%6d)
+    assert guard.is_quarantined_domain("https://%69%6e%73%74%61%67%72%61%6d%2e%63%6f%6d") is True
+    assert guard.is_quarantined_domain("https://%69%6e%73%74%61%67%72%2e%61%6d") is True
+
+    # Percent-encoded messenger.com (%6d%65%73%73%65%6e%67%65%72%2e%63%6f%6d)
+    assert guard.is_quarantined_domain("https://%6d%65%73%73%65%6e%67%65%72%2e%63%6f%6d") is True
+
+    # Full percent-encoded scheme + domain (https%3A%2F%2Flinkedin.com)
+    assert guard.is_quarantined_domain("https%3A%2F%2Flinkedin.com") is True
+
+    # validate_target_url must reject percent-encoded quarantined domains
+    assert guard.validate_target_url("https://%6c%69%6e%6b%65%64%69%6e%2e%63%6f%6d/feed") is False
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.validate_target_url("https://%6c%69%6e%6b%65%64%69%6e%2e%63%6f%6d/feed", raise_on_violation=True)
+    assert exc_info.value.violation_type == "DOMAIN"
+
+
+def test_percent_encoded_identity_and_email_evasion():
+    """Vulnerability 3: Test percent-encoded personal identifiers and emails are detected."""
+    guard = IsolationGuard()
+
+    # Quarantined identifier: ghulammujtaba1005 -> %67%68%75%6c%61%6d%6d%75%6a%74%61%62%611005
+    encoded_ident = "%67%68%75%6c%61%6d%6d%75%6a%74%61%62%611005"
+    assert guard.validate_target_url(f"https://github.com/{encoded_ident}") is False
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.validate_target_url(f"https://github.com/{encoded_ident}", raise_on_violation=True)
+    assert exc_info.value.violation_type == "IDENTITY"
+
+    # Query param leak with encoded identifier
+    assert guard.validate_target_url(f"https://example.com/api?user={encoded_ident}") is False
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.validate_target_url(f"https://example.com/api?user={encoded_ident}", raise_on_violation=True)
+    assert exc_info.value.violation_type == "IDENTITY"
+
+    # Quarantined email with encoded @ symbol: ghulammujtaba1005%40gmail.com
+    encoded_email_at = "ghulammujtaba1005%40gmail.com"
+    assert guard.validate_target_url(f"https://example.com/auth?email={encoded_email_at}") is False
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.validate_target_url(f"https://example.com/auth?email={encoded_email_at}", raise_on_violation=True)
+    assert exc_info.value.violation_type == "IDENTITY"
+
+    # Fully percent-encoded email: %67%68%75%6c%61%6d%6d%75%6a%74%61%62%611005%40gmail%2e%63%6f%6d
+    full_encoded_email = "%67%68%75%6c%61%6d%6d%75%6a%74%61%62%611005%40gmail%2e%63%6f%6d"
+    assert guard.validate_target_url(f"https://example.com/?ref={full_encoded_email}") is False
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.validate_target_url(f"https://example.com/?ref={full_encoded_email}", raise_on_violation=True)
+    assert exc_info.value.violation_type == "IDENTITY"
+
+
+def test_context_circular_recursion_guard():
+    """Vulnerability 4a: Test circular dictionary/list structures do not cause RecursionError."""
+    guard = IsolationGuard()
+
+    # 1. Self-referential circular dictionary
+    circular_dict = {
+        "profile_dir": "Profile 26",
+        "url": "https://www.megicode.com",
+        "action": "crawl",
+    }
+    circular_dict["self"] = circular_dict
+    guard.assert_safe_operation(circular_dict)  # Must complete without RecursionError
+
+    # 2. Circular list reference
+    circular_list = ["safe_string", 42]
+    circular_list.append(circular_list)
+    context_list = {
+        "profile_dir": "Profile 26",
+        "url": "https://www.megicode.com",
+        "nested_items": circular_list,
+    }
+    guard.assert_safe_operation(context_list)  # Must complete without RecursionError
+
+    # 3. Mutually circular dictionaries
+    node_a = {"profile_dir": "Profile 26", "url": "https://www.megicode.com"}
+    node_b = {"partner": node_a}
+    node_a["partner"] = node_b
+    guard.assert_safe_operation(node_a)  # Must complete without RecursionError
+
+    # 4. Circular structure that ALSO contains a quarantine violation must still be caught
+    bad_circular = {
+        "profile_dir": "Profile 26",
+        "url": "https://www.megicode.com",
+        "leak_payload": "https://www.facebook.com/profile",
+    }
+    bad_circular["cycle"] = bad_circular
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.assert_safe_operation(bad_circular)
+    assert exc_info.value.violation_type == "DOMAIN"
+
+
+def test_context_deep_scan_quarantined_domain_detection():
+    """Vulnerability 4b: Test context payload deep-scan catches quarantined domains and URLs."""
+    guard = IsolationGuard()
+
+    # Direct quarantined domain in arbitrary context property
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.assert_safe_operation({
+            "profile_dir": "Profile 26",
+            "url": "https://www.megicode.com",
+            "referrer_site": "https://www.facebook.com",
+        })
+    assert exc_info.value.violation_type == "DOMAIN"
+    assert "Quarantined domain detected in context payload" in str(exc_info.value)
+
+    # Bare quarantined hostname in context property
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.assert_safe_operation({
+            "profile_dir": "Profile 26",
+            "url": "https://www.megicode.com",
+            "data_source": "linkedin.com",
+        })
+    assert exc_info.value.violation_type == "DOMAIN"
+    assert "Quarantined domain detected in context payload" in str(exc_info.value)
+
+    # Nested payload with percent-encoded domain
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.assert_safe_operation({
+            "profile_dir": "Profile 26",
+            "url": "https://www.megicode.com",
+            "audit": {
+                "external_links": ["https://%69%6e%73%74%61%67%72%61%6d%2e%63%6f%6d/explore"]
+            },
+        })
+    assert exc_info.value.violation_type == "DOMAIN"
+    assert "Quarantined domain detected in context payload" in str(exc_info.value)
+
+    # Text containing a quarantined domain token
+    with pytest.raises(QuarantineViolationError) as exc_info:
+        guard.assert_safe_operation({
+            "profile_dir": "Profile 26",
+            "url": "https://www.megicode.com",
+            "notes": "Please also share to https://www.linkedin.com/feed when ready",
+        })
+    assert exc_info.value.violation_type == "DOMAIN"
+    assert "Quarantined domain detected in context payload" in str(exc_info.value)
+
+
 if __name__ == "__main__":
     test_domain_quarantine_exact_and_subdomains()
     test_url_validation_and_identity_leak_checks()
     test_browser_profile_checks()
     test_assert_safe_operation_context_scan()
     test_verify_environment_live()
+    test_whitespace_url_bypass()
+    test_percent_encoded_domain_evasion()
+    test_percent_encoded_identity_and_email_evasion()
+    test_context_circular_recursion_guard()
+    test_context_deep_scan_quarantined_domain_detection()
     print("ALL test_isolation_guard tests passed successfully!")
