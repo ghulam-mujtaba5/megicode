@@ -65,7 +65,7 @@ const ServiceIcon: React.FC<ServiceIconProps> = ({ slug, index = 0 }) => {
     >
       <span className={styles.glow} style={{ background: accent }} aria-hidden="true" />
       <motion.span className={styles.iconInner} animate={idle}>
-        <Image src={src} alt="" width={64} height={64} unoptimized style={{ display: 'block' }} />
+        <Image src={src} alt="" width={72} height={72} unoptimized style={{ display: 'block' }} />
       </motion.span>
     </motion.span>
   );
