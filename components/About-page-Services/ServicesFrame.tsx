@@ -225,6 +225,7 @@ const BUYER_SITUATIONS = [
     problem: 'I am losing leads or wasting time manually',
     outcome: 'AI agents, instant replies, booking flows, follow-ups, and workflow automation.',
     result: 'Stop late replies and manual handoffs',
+    ctaLabel: 'Explore Automation',
     href: '/services/ai-automation-agents',
   },
   {
@@ -236,6 +237,7 @@ const BUYER_SITUATIONS = [
     problem: 'I have an AI product or SaaS idea',
     outcome: 'MVP roadmap, product architecture, LLM features, dashboard, and launch support.',
     result: 'Move from idea to a buildable product',
+    ctaLabel: 'Explore AI & MVP Builds',
     href: '/services/ai-saas-mvp-development',
   },
   {
@@ -247,6 +249,7 @@ const BUYER_SITUATIONS = [
     problem: 'My business needs a custom portal or dashboard',
     outcome: 'Web apps, CRMs, booking systems, internal tools, client portals, and reports.',
     result: 'Replace scattered tools with one system',
+    ctaLabel: 'Explore Development',
     href: '/services/custom-web-development',
   },
   {
@@ -259,6 +262,7 @@ const BUYER_SITUATIONS = [
     outcome:
       'Technical roadmap, stack decision, risk review, and build plan before spending heavily.',
     result: 'Choose the right first move before committing budget',
+    ctaLabel: 'Explore Consulting',
     href: '/services/technical-consulting',
   },
 ];
@@ -409,7 +413,7 @@ const ServicesFrame = () => {
                 {item.result}
               </span>
               <span className={`${commonStyles.situationCta} ${t.situationCta}`}>
-                Match this service <HiArrowRight size={14} aria-hidden="true" />
+                {item.ctaLabel} <HiArrowRight size={14} aria-hidden="true" />
               </span>
             </Link>
           </motion.article>
