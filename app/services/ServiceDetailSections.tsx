@@ -763,7 +763,7 @@ export function ServiceUsabilityBlocks({ copy, theme }: { copy: ServicePageCopy;
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
           gap: '1rem',
         }}
       >
@@ -1218,46 +1218,69 @@ export function MethodologyAndCommunication({ theme }: { theme?: string } = {}) 
 }
 
 export function ServiceFAQs({ faqs, theme }: { faqs: { q: string; a: string }[]; theme?: string }) {
-  const [open, setOpen] = React.useState<number | null>(null);
+  const [open, setOpen] = React.useState<number | null>(0);
   const isDark = theme === 'dark';
   return (
-    <section style={{ marginTop: 32, marginBottom: 32 }}>
-      <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#4573df', marginBottom: 10 }}>
-        FAQs
+    <section style={{ width: '100%' }}>
+      <h2
+        style={{
+          fontSize: 'clamp(1.45rem, 2.2vw, 1.9rem)',
+          fontWeight: 800,
+          color: isDark ? '#f1f5f9' : '#111827',
+          margin: '0 0 1.25rem',
+        }}
+      >
+        Frequently Asked Questions
       </h2>
-      <div style={{ maxWidth: 600, margin: '0 auto' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))',
+          gap: '0.85rem',
+          alignItems: 'start',
+        }}
+      >
         {faqs.map((faq, i) => (
           <div
             key={i}
             style={{
-              marginBottom: 12,
-              borderRadius: 8,
-              background: isDark ? '#1e2233' : '#e3e6ea',
-              boxShadow: '0 1px 4px #4573df11',
+              borderRadius: 14,
+              background: isDark ? '#1d2127' : '#f8fafc',
+              border: isDark
+                ? '1px solid rgba(123, 160, 255, 0.16)'
+                : '1px solid rgba(69, 115, 223, 0.14)',
             }}
           >
             <button
+              type="button"
               onClick={() => setOpen(open === i ? null : i)}
+              aria-expanded={open === i}
               style={{
                 width: '100%',
                 background: 'none',
                 border: 'none',
                 textAlign: 'left',
-                padding: '0.7rem 1rem',
+                padding: '1.1rem 1.25rem',
                 fontWeight: 700,
-                color: '#4573df',
-                fontSize: '1.01rem',
+                color: isDark ? '#f1f5f9' : '#111827',
+                fontSize: '0.98rem',
                 cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '0.75rem',
               }}
             >
-              {faq.q}
+              <span>{faq.q}</span>
+              <span style={{ color: '#4573df', flexShrink: 0 }}>{open === i ? '−' : '+'}</span>
             </button>
             {open === i && (
               <div
                 style={{
-                  padding: '0 1rem 0.7rem 1rem',
-                  color: isDark ? '#c8ccd4' : '#444',
-                  fontSize: '0.98rem',
+                  padding: '0 1.25rem 1.1rem',
+                  color: isDark ? '#cbd5e1' : '#475569',
+                  fontSize: '0.92rem',
+                  lineHeight: 1.6,
                 }}
               >
                 {faq.a}
