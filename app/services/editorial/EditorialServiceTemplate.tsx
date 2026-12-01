@@ -273,6 +273,8 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
                     alt={config.exampleTitle}
                     width={900}
                     height={560}
+                    unoptimized
+                    priority
                     className={edStyles.showcaseImg}
                   />
                 </div>

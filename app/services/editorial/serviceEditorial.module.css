@@ -114,6 +114,12 @@
   align-items: center;
 }
 
+.primaryBtn,
+.secondaryBtn {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
 .primaryBtn {
   display: inline-flex;
   align-items: center;

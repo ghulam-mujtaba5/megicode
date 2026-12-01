@@ -482,6 +482,8 @@ export default function CustomWebDevelopmentPage() {
                   alt={currentProject.title}
                   width={900}
                   height={560}
+                  unoptimized
+                  priority
                   className={edStyles.showcaseImg}
                 />
               </div>

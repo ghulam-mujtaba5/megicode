@@ -442,7 +442,7 @@ export default function AiDataServicesPage() {
                 </p>
                 <div style={{ marginTop: 28, maxWidth: 260 }} aria-hidden="true">
                   <LottiePlayer
-                    src="/lottie/07_data_analytics_growth.json"
+                    src="/lottie/analytics-data.json"
                     loop
                     style={{ width: '100%', height: 190 }}
                     ariaLabel="Structured AI data workflow animation"
