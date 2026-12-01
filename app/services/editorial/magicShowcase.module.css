@@ -1,0 +1,446 @@
+/* Magic UI / Aceternity / React Compare Slider inspired reusable primitives
+   styled cleanly with Megicode's --ed-* editorial tokens */
+
+.safariFrame {
+  border-radius: 14px;
+  border: 1px solid var(--ed-border-strong);
+  background: var(--ed-bg-card);
+  box-shadow: 0 22px 48px -20px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+}
+
+.safariToolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--ed-bg-alt);
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.safariDots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.safariDots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.safariDots span:nth-child(1) {
+  background: #ff5f57;
+}
+
+.safariDots span:nth-child(2) {
+  background: #febc2e;
+}
+
+.safariDots span:nth-child(3) {
+  background: #28c840;
+}
+
+.safariAddress {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--ed-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.safariViewport {
+  position: relative;
+  background: var(--ed-bg);
+  overflow: hidden;
+}
+
+.safariImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.safariCaption {
+  padding: 9px 14px;
+  border-top: 1px solid var(--ed-border);
+  background: var(--ed-bg-alt);
+  font-size: 0.75rem;
+  color: var(--ed-text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── iPhone 15 Pro Frame ── */
+.iphoneOuter {
+  width: 248px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 38px;
+  background: linear-gradient(145deg, #273043, #111827);
+  border: 2px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.45);
+}
+
+.iphoneScreen {
+  position: relative;
+  border-radius: 28px;
+  background: var(--ed-bg);
+  overflow: hidden;
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+}
+
+.iphoneIsland {
+  width: 82px;
+  height: 20px;
+  margin: 10px auto 6px;
+  border-radius: 999px;
+  background: #0b0f17;
+  flex-shrink: 0;
+}
+
+/* ── Animated Beam Workflow ── */
+.beamStage {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--ed-border-strong);
+  background: var(--ed-bg-card);
+  padding: 20px;
+  box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+
+.beamHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.beamTitle {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ed-text-muted);
+}
+
+.beamGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1.05fr) 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.beamCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+
+.beamNode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--ed-border);
+  background: var(--ed-bg-alt);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ed-text);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.beamNodeActive {
+  border-color: var(--ed-primary);
+  background: rgba(69, 115, 223, 0.1);
+}
+
+.beamIconWrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  color: var(--ed-accent);
+  flex-shrink: 0;
+}
+
+.beamHub {
+  z-index: 2;
+  padding: 16px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--ed-primary);
+  background: var(--ed-bg);
+  text-align: center;
+  box-shadow: 0 0 28px -8px rgba(69, 115, 223, 0.35);
+}
+
+.beamHubTitle {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ed-text);
+  margin-bottom: 4px;
+}
+
+.beamHubSub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ed-text-muted);
+}
+
+.beamConnector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.beamSvg {
+  width: 100%;
+  height: 140px;
+  overflow: visible;
+}
+
+.beamPulsePath {
+  stroke-dasharray: 10 18;
+  animation: beamFlow 1.8s linear infinite;
+}
+
+@keyframes beamFlow {
+  from {
+    stroke-dashoffset: 56;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Compare Slider (Before / After UI) ── */
+.compareWrap {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--ed-border-strong);
+  background: var(--ed-bg-card);
+  overflow: hidden;
+  box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.24);
+  user-select: none;
+}
+
+.compareTopBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--ed-bg-alt);
+  border-bottom: 1px solid var(--ed-border);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ed-text-muted);
+}
+
+.compareCanvas {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  overflow: hidden;
+  cursor: ew-resize;
+}
+
+.compareLayer {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.compareBeforeLayer {
+  background: #1b1620;
+  color: #e2d4d9;
+}
+
+.compareAfterLayer {
+  background: var(--ed-bg);
+  color: var(--ed-text);
+}
+
+.compareDivider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ed-primary);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.compareHandle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ed-primary);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
+  z-index: 6;
+  cursor: ew-resize;
+}
+
+.compareTag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── Code Comparison (Before vs Refactored) ── */
+.codeCompareGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.codePane {
+  border-radius: 12px;
+  border: 1px solid var(--ed-border);
+  background: #0f141e;
+  color: #cbd5e1;
+  overflow: hidden;
+}
+
+.codePaneHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.codePre {
+  margin: 0;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ── Pexels Environment Media Grid (AI Data Services) ── */
+.envMediaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.envMediaCard {
+  border-radius: 14px;
+  border: 1px solid var(--ed-border);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.envMediaImgWrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b0f17;
+}
+
+.envMediaImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.envMediaBody {
+  padding: 14px 16px;
+}
+
+.envMediaTitle {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ed-text);
+}
+
+.envMediaDesc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--ed-text-soft);
+}
+
+@media (max-width: 1024px) {
+  .envMediaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .beamGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .beamConnector {
+    height: 28px;
+    transform: rotate(90deg);
+  }
+
+  .codeCompareGrid,
+  .envMediaGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beamPulsePath {
+    animation: none;
+  }
+}

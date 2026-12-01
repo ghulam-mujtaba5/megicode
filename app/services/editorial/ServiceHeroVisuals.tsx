@@ -1,9 +1,30 @@
 'use client';
 
 import React, { useState } from 'react';
+import { FaAws } from 'react-icons/fa';
+import {
+  SiDocker,
+  SiGithub,
+  SiGmail,
+  SiGooglecalendar,
+  SiGrafana,
+  SiHubspot,
+  SiKubernetes,
+  SiOpenai,
+  SiStripe,
+  SiTerraform,
+  SiWhatsapp,
+} from 'react-icons/si';
 
 import Image from 'next/image';
 
+import {
+  AnimatedBeamWorkflow,
+  CodeComparison,
+  CompareSlider,
+  IPhoneMockup,
+  SafariMockup,
+} from './MagicShowcasePrimitives';
 import styles from './serviceHeroVisuals.module.css';
 
 export type HeroVisualVariant =
@@ -44,459 +65,289 @@ export function ServiceHeroVisual({ variant }: { variant: HeroVisualVariant }) {
 }
 
 function CustomSoftwareMockup() {
-  const [mode, setMode] = useState<'before' | 'after'>('after');
   return (
-    <div className={styles.stage} aria-label="Custom business software interface demonstration">
-      <div className={styles.topBar}>
-        <div className={styles.dots} aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span className={styles.barLabel}>
-          {mode === 'after' ? 'Unified Operations Portal · Illustrative UI' : 'Disconnected Tools'}
-        </span>
-        <div className={styles.toggleGroup} role="tablist" aria-label="System state">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'before'}
-            className={`${styles.toggleBtn} ${mode === 'before' ? styles.toggleActive : ''}`}
-            onClick={() => setMode('before')}
-          >
-            Before
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'after'}
-            className={`${styles.toggleBtn} ${mode === 'after' ? styles.toggleActive : ''}`}
-            onClick={() => setMode('after')}
-          >
-            Connected
-          </button>
-        </div>
-      </div>
-
-      {mode === 'before' ? (
-        <div className={styles.chaosGrid}>
-          <div className={styles.chaosItem}>
-            <strong>WhatsApp Threads</strong>
-            <span>Unlogged client requests &amp; screenshots</span>
-          </div>
-          <div className={styles.chaosItem}>
-            <strong>3 Separate Spreadsheets</strong>
-            <span>Manual copy-paste &amp; version conflicts</span>
-          </div>
-          <div className={styles.chaosItem}>
-            <strong>Manual Invoicing</strong>
-            <span>Delayed billing &amp; missing status updates</span>
-          </div>
-        </div>
-      ) : (
-        <div className={styles.appBody}>
-          <div className={styles.appSidebar} aria-hidden="true">
-            <span className={styles.navItemActive}>Queue (14)</span>
-            <span className={styles.navItem}>Clients</span>
-            <span className={styles.navItem}>Approvals</span>
-            <span className={styles.navItem}>Billing</span>
-          </div>
-          <div className={styles.appMain}>
-            <div className={styles.metricRow}>
-              <div className={styles.metricBox}>
-                <span>Active Orders</span>
-                <strong>42</strong>
-              </div>
-              <div className={styles.metricBox}>
-                <span>Pending Approval</span>
-                <strong>6</strong>
-              </div>
-              <div className={styles.metricBox}>
-                <span>Synced Invoices</span>
-                <strong>100%</strong>
-              </div>
-            </div>
-            <div className={styles.tableMock}>
-              <div className={styles.tableRow}>
-                <span>#1048 · Clinic Intake</span>
-                <span className={styles.statusPill}>Approved</span>
-              </div>
-              <div className={styles.tableRow}>
-                <span>#1049 · Portal Access</span>
-                <span className={styles.statusPill}>In Progress</span>
-              </div>
-              <div className={styles.tableRow}>
-                <span>#1050 · Billing Sync</span>
-                <span className={styles.statusPill}>Completed</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+    <SafariMockup
+      url="app.aestheticsplace.pk · Clinic Operations Portal"
+      imageSrc="/images/aesthetics-clinic.png"
+      imageAlt="The Aesthetics Place full-stack clinic operations and booking platform built by Megicode"
+      badge="Shipped Platform"
+      caption="Real Megicode client delivery: role-based scheduling, patient intake & billing portal."
+    />
   );
 }
 
 function AutomationNodeFlow() {
-  const [mode, setMode] = useState<'manual' | 'automated'>('automated');
-  const nodes = [
-    { label: '1. Web / WhatsApp Inquiry', manual: 'Checked hours later', auto: 'Parsed in <2s' },
-    {
-      label: '2. Lead Qualification',
-      manual: 'Manual back-and-forth',
-      auto: 'Structured rules + AI',
-    },
-    { label: '3. CRM & Calendar Sync', manual: 'Copy-paste into sheet', auto: 'Booked & logged' },
-    { label: '4. Follow-Up Alert', manual: 'Often forgotten', auto: 'Slack & email sent' },
-  ];
   return (
-    <div className={styles.stage} aria-label="Workflow automation diagram">
-      <div className={styles.topBar}>
-        <span className={styles.barLabel}>Workflow Node Flow · Illustrative</span>
-        <div className={styles.toggleGroup} role="tablist" aria-label="Process mode">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'manual'}
-            className={`${styles.toggleBtn} ${mode === 'manual' ? styles.toggleActive : ''}`}
-            onClick={() => setMode('manual')}
-          >
-            Manual
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'automated'}
-            className={`${styles.toggleBtn} ${mode === 'automated' ? styles.toggleActive : ''}`}
-            onClick={() => setMode('automated')}
-          >
-            Automated
-          </button>
-        </div>
-      </div>
-
-      <div className={styles.nodeFlow}>
-        {nodes.map((node, i) => (
-          <React.Fragment key={node.label}>
-            <div
-              className={`${styles.flowNode} ${mode === 'automated' ? styles.flowNodeActive : ''}`}
-            >
-              <strong>{node.label}</strong>
-              <span>{mode === 'automated' ? node.auto : node.manual}</span>
-            </div>
-            {i < nodes.length - 1 && (
-              <div className={styles.flowArrow} aria-hidden="true">
-                ↓
-              </div>
-            )}
-          </React.Fragment>
-        ))}
-      </div>
-    </div>
+    <AnimatedBeamWorkflow
+      headerLabel="AI Workflow Orchestration · Illustrative"
+      statusText="Connected Integrations"
+      inputs={[
+        { id: 'whatsapp', label: 'WhatsApp Intake', icon: <SiWhatsapp size={14} /> },
+        { id: 'gmail', label: 'Gmail Inquiries', icon: <SiGmail size={14} /> },
+        { id: 'stripe', label: 'Stripe Webhooks', icon: <SiStripe size={14} /> },
+      ]}
+      hubTitle="Megicode AI Agent"
+      hubSubtitle="Triage · RAG · Approval Guardrails"
+      outputs={[
+        { id: 'hubspot', label: 'CRM Lead Sync', icon: <SiHubspot size={14} /> },
+        { id: 'calendar', label: 'Calendar Booking', icon: <SiGooglecalendar size={14} /> },
+        { id: 'openai', label: 'Structured Summary', icon: <SiOpenai size={14} /> },
+      ]}
+    />
   );
 }
 
 function SaasBuilderMockup() {
-  const [stage, setStage] = useState<'wireframe' | 'mvp' | 'prod'>('prod');
   return (
-    <div className={styles.stage} aria-label="SaaS application progression mockup">
-      <div className={styles.topBar}>
-        <span className={styles.barLabel}>SaaS Product Progression · Illustrative</span>
-        <div className={styles.toggleGroup} role="tablist" aria-label="Build stage">
-          {(
-            [
-              ['wireframe', 'Wireframe'],
-              ['mvp', 'Working MVP'],
-              ['prod', 'Production'],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={stage === key}
-              className={`${styles.toggleBtn} ${stage === key ? styles.toggleActive : ''}`}
-              onClick={() => setStage(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className={styles.saasPreview}>
-        {stage === 'wireframe' && (
-          <div className={styles.wireframeBox}>
-            <div className={styles.wireBlock} style={{ width: '45%', height: 18 }} />
-            <div className={styles.wireRow}>
-              <div className={styles.wireBlock} style={{ height: 72 }} />
-              <div className={styles.wireBlock} style={{ height: 72 }} />
-            </div>
-            <div className={styles.wireBlock} style={{ height: 110 }} />
-          </div>
-        )}
-        {stage === 'mvp' && (
-          <div className={styles.appMain}>
-            <div className={styles.tableRow}>
-              <span>Auth &amp; Workspace Setup</span>
-              <span className={styles.statusPill}>Live</span>
-            </div>
-            <div className={styles.tableRow}>
-              <span>Core Database &amp; API</span>
-              <span className={styles.statusPill}>Live</span>
-            </div>
-            <div className={styles.tableRow}>
-              <span>User Dashboard UI</span>
-              <span className={styles.statusPill}>Staging</span>
-            </div>
-          </div>
-        )}
-        {stage === 'prod' && (
-          <div className={styles.appMain}>
-            <div className={styles.metricRow}>
-              <div className={styles.metricBox}>
-                <span>Auth &amp; RBAC</span>
-                <strong>Active</strong>
-              </div>
-              <div className={styles.metricBox}>
-                <span>Stripe Billing</span>
-                <strong>Connected</strong>
-              </div>
-              <div className={styles.metricBox}>
-                <span>Optional AI</span>
-                <strong>Ready</strong>
-              </div>
-            </div>
-            <div className={styles.tableMock}>
-              <div className={styles.tableRow}>
-                <span>Tenant Onboarding Flow</span>
-                <span className={styles.statusPill}>Deployed</span>
-              </div>
-              <div className={styles.tableRow}>
-                <span>Admin &amp; Audit Console</span>
-                <span className={styles.statusPill}>Deployed</span>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+    <SafariMockup
+      url="campusaxis.pk · Multi-Tenant Academic SaaS"
+      imageSrc="/images/campusaxis.png"
+      imageAlt="CampusAxis SaaS portal built by Megicode"
+      badge="Shipped SaaS"
+      caption="Real Megicode platform: multi-role accounts, structured workflows & production deployment."
+    />
   );
 }
 
 function UiUxBeforeAfter() {
-  const [view, setView] = useState<'before' | 'after'>('after');
   return (
-    <div className={styles.stage} aria-label="UI/UX before and after interface comparison">
-      <div className={styles.topBar}>
-        <span className={styles.barLabel}>Same Task. Different Experience.</span>
-        <div className={styles.toggleGroup} role="tablist" aria-label="Interface comparison">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'before'}
-            className={`${styles.toggleBtn} ${view === 'before' ? styles.toggleActive : ''}`}
-            onClick={() => setView('before')}
+    <CompareSlider
+      title="UI/UX Interface Clarity · Before vs After"
+      beforeContent={
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: '100%' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span
+              style={{
+                padding: '3px 9px',
+                borderRadius: 999,
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                background: 'rgba(248, 113, 113, 0.16)',
+                color: '#fca5a5',
+              }}
+            >
+              BEFORE · HIGH FRICTION
+            </span>
+            <span style={{ fontSize: '0.72rem', opacity: 0.7 }}>Unstructured Flow</span>
+          </div>
+          <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>
+            Legacy Onboarding (14 Mixed Fields)
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, opacity: 0.72 }}>
+            <div
+              style={{ padding: 8, border: '1px dashed rgba(255,255,255,0.2)', fontSize: '0.7rem' }}
+            >
+              Account / Billing / Team ID*
+            </div>
+            <div
+              style={{ padding: 8, border: '1px dashed rgba(255,255,255,0.2)', fontSize: '0.7rem' }}
+            >
+              Tax / Region Code*
+            </div>
+            <div
+              style={{ padding: 8, border: '1px dashed rgba(255,255,255,0.2)', fontSize: '0.7rem' }}
+            >
+              Manual CSV Template
+            </div>
+            <div
+              style={{ padding: 8, border: '1px dashed rgba(255,255,255,0.2)', fontSize: '0.7rem' }}
+            >
+              Unclear Permissions
+            </div>
+          </div>
+          <div style={{ marginTop: 'auto', display: 'flex', gap: 8 }}>
+            <span
+              style={{
+                padding: '6px 10px',
+                background: '#475569',
+                borderRadius: 4,
+                fontSize: '0.72rem',
+              }}
+            >
+              Submit
+            </span>
+            <span
+              style={{
+                padding: '6px 10px',
+                background: '#475569',
+                borderRadius: 4,
+                fontSize: '0.72rem',
+              }}
+            >
+              Reset Form
+            </span>
+          </div>
+        </div>
+      }
+      afterContent={
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: '100%' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span
+              style={{
+                padding: '3px 9px',
+                borderRadius: 999,
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                background: 'rgba(69, 115, 223, 0.16)',
+                color: 'var(--ed-accent)',
+              }}
+            >
+              AFTER · MEGICODE SYSTEM
+            </span>
+            <span style={{ fontSize: '0.72rem', color: 'var(--ed-text-muted)' }}>Step 1 of 2</span>
+          </div>
+          <div style={{ fontSize: '0.96rem', fontWeight: 800 }}>Guided Workspace Setup</div>
+          <div
+            style={{
+              padding: '12px 14px',
+              borderRadius: 10,
+              border: '1px solid var(--ed-border-strong)',
+              background: 'var(--ed-bg-alt)',
+            }}
           >
-            Before
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === 'after'}
-            className={`${styles.toggleBtn} ${view === 'after' ? styles.toggleActive : ''}`}
-            onClick={() => setView('after')}
-          >
-            After
-          </button>
-        </div>
-      </div>
-
-      {view === 'before' ? (
-        <div className={styles.clutterUi}>
-          <div className={styles.clutterWarn}>
-            ⚠ 12 required fields on one screen · No clear primary CTA
+            <div style={{ fontSize: '0.72rem', color: 'var(--ed-text-muted)', marginBottom: 4 }}>
+              Primary Workspace Goal
+            </div>
+            <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>
+              Launch Client Operations Portal
+            </div>
           </div>
-          <div className={styles.clutterBtns}>
-            <span>Save Draft</span>
-            <span>Cancel</span>
-            <span>Export XML</span>
-            <span>Reset Form</span>
-            <span>Submit</span>
+          <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: 12 }}>
+            <span
+              style={{
+                padding: '8px 14px',
+                borderRadius: 8,
+                background: 'var(--ed-primary)',
+                color: '#ffffff',
+                fontSize: '0.76rem',
+                fontWeight: 700,
+              }}
+            >
+              Continue →
+            </span>
+            <span style={{ fontSize: '0.74rem', color: 'var(--ed-text-muted)' }}>
+              Save &amp; resume anytime
+            </span>
           </div>
         </div>
-      ) : (
-        <div className={styles.cleanUi}>
-          <div className={styles.cleanStep}>Step 1 of 2 · Project Details</div>
-          <div className={styles.cleanField}>
-            <span>Goal</span>
-            <strong>Launch customer portal</strong>
-          </div>
-          <div className={styles.cleanActions}>
-            <span className={styles.cleanPrimary}>Continue →</span>
-            <span className={styles.cleanGhost}>Save for later</span>
-          </div>
-        </div>
-      )}
-      <div className={styles.captionNote}>
-        Illustrative interface comparison, not a measured client result.
-      </div>
-    </div>
+      }
+    />
   );
 }
 
 function DevOpsPipelineSim() {
-  const [step, setStep] = useState(0);
-  const stages = ['Code Commit', 'Automated Tests', 'Container Build', 'Staging', 'Production'];
   return (
-    <div className={styles.stage} aria-label="Simulated deployment pipeline">
-      <div className={styles.topBar}>
-        <span className={styles.barLabel}>Deployment Pipeline Simulation</span>
-        <button
-          type="button"
-          className={styles.simBtn}
-          onClick={() => setStep((s) => (s + 1) % stages.length)}
-        >
-          {step === stages.length - 1 ? 'Reset Pipeline' : `Execute: ${stages[step + 1]}`}
-        </button>
-      </div>
-
-      <div className={styles.pipelineList}>
-        {stages.map((name, idx) => {
-          const state = idx < step ? 'Passed' : idx === step ? 'Active' : 'Pending';
-          return (
-            <div key={name} className={styles.pipelineRow}>
-              <span>{name}</span>
-              <span
-                className={`${styles.pipeBadge} ${
-                  state === 'Passed'
-                    ? styles.pipePassed
-                    : state === 'Active'
-                      ? styles.pipeActive
-                      : ''
-                }`}
-              >
-                {state}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      <div className={styles.captionNote}>
-        Illustrative pipeline. No real infrastructure is connected.
-      </div>
-    </div>
+    <AnimatedBeamWorkflow
+      headerLabel="CI/CD & Cloud Delivery · Illustrative"
+      statusText="Zero-Downtime Flow"
+      inputs={[
+        { id: 'github', label: 'GitHub PR Merge', icon: <SiGithub size={14} /> },
+        { id: 'docker', label: 'Docker Image Build', icon: <SiDocker size={14} /> },
+        { id: 'terraform', label: 'Terraform IaC Plan', icon: <SiTerraform size={14} /> },
+      ]}
+      hubTitle="Release Gate"
+      hubSubtitle="Tests · Security · Health Probes"
+      outputs={[
+        { id: 'aws', label: 'AWS Production', icon: <FaAws size={14} /> },
+        { id: 'k8s', label: 'Kubernetes Rollout', icon: <SiKubernetes size={14} /> },
+        { id: 'grafana', label: 'Grafana Telemetry', icon: <SiGrafana size={14} /> },
+      ]}
+    />
   );
 }
 
 function MobileScreensMockup() {
-  const [screen, setScreen] = useState<'home' | 'booking' | 'profile'>('home');
   return (
-    <div className={styles.stage} aria-label="Interactive mobile app screen preview">
-      <div className={styles.topBar}>
-        <span className={styles.barLabel}>iOS &amp; Android Preview · Illustrative</span>
-        <div className={styles.toggleGroup} role="tablist" aria-label="Mobile screens">
-          {(
-            [
-              ['home', 'Home'],
-              ['booking', 'Booking'],
-              ['profile', 'Offline & Profile'],
-            ] as const
-          ).map(([k, l]) => (
-            <button
-              key={k}
-              type="button"
-              role="tab"
-              aria-selected={screen === k}
-              className={`${styles.toggleBtn} ${screen === k ? styles.toggleActive : ''}`}
-              onClick={() => setScreen(k)}
-            >
-              {l}
-            </button>
-          ))}
+    <IPhoneMockup ariaLabel="Mobile application interface inside iPhone frame">
+      <div
+        style={{
+          padding: '8px 14px 14px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 10,
+          flex: 1,
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--ed-accent)' }}>
+            MOBILE PORTAL · iOS &amp; ANDROID
+          </span>
+          <span style={{ fontSize: '0.68rem', color: 'var(--ed-text-muted)' }}>Offline Sync</span>
         </div>
-      </div>
 
-      <div className={styles.phonePair}>
-        <div className={styles.phoneFrame}>
-          <div className={styles.phoneNotch} aria-hidden="true" />
-          <div className={styles.phoneTitle}>
-            {screen === 'home'
-              ? 'Today’s Schedule'
-              : screen === 'booking'
-                ? 'Select Slot'
-                : 'Offline Sync'}
+        <div
+          style={{
+            padding: '12px',
+            borderRadius: 12,
+            background: 'var(--ed-bg-alt)',
+            border: '1px solid var(--ed-border)',
+          }}
+        >
+          <div style={{ fontSize: '0.68rem', color: 'var(--ed-text-muted)' }}>Next Scheduled</div>
+          <div style={{ fontSize: '0.88rem', fontWeight: 800, marginTop: 2 }}>
+            Client Onboarding Review
           </div>
-          <div className={styles.phoneCard}>
-            <strong>
-              {screen === 'home'
-                ? '2 Upcoming Sessions'
-                : screen === 'booking'
-                  ? 'Thu · 11:00 AM'
-                  : 'Queued Offline Changes'}
-            </strong>
-            <span>
-              {screen === 'home'
-                ? 'Push reminders enabled'
-                : screen === 'booking'
-                  ? 'Instant confirmation'
-                  : 'Syncs automatically on reconnect'}
-            </span>
+          <div style={{ fontSize: '0.72rem', color: 'var(--ed-accent)', marginTop: 4 }}>
+            Today · 2:30 PM · Push Ready
           </div>
         </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <div
+            style={{
+              padding: 10,
+              borderRadius: 10,
+              border: '1px solid var(--ed-border)',
+              background: 'var(--ed-bg-card)',
+            }}
+          >
+            <div style={{ fontSize: '0.68rem', color: 'var(--ed-text-muted)' }}>Check-ins</div>
+            <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>18 Active</div>
+          </div>
+          <div
+            style={{
+              padding: 10,
+              borderRadius: 10,
+              border: '1px solid var(--ed-border)',
+              background: 'var(--ed-bg-card)',
+            }}
+          >
+            <div style={{ fontSize: '0.68rem', color: 'var(--ed-text-muted)' }}>Approvals</div>
+            <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>4 Pending</div>
+          </div>
+        </div>
+
+        <div
+          style={{
+            marginTop: 'auto',
+            paddingTop: 10,
+            borderTop: '1px solid var(--ed-border)',
+            display: 'flex',
+            justifyContent: 'space-around',
+            fontSize: '0.68rem',
+            fontWeight: 600,
+            color: 'var(--ed-text-muted)',
+          }}
+        >
+          <span style={{ color: 'var(--ed-accent)' }}>Home</span>
+          <span>Bookings</span>
+          <span>Alerts</span>
+          <span>Profile</span>
+        </div>
       </div>
-    </div>
+    </IPhoneMockup>
   );
 }
 
 function AnalyticsDashboardMockup() {
-  const [range, setRange] = useState<'7d' | '30d' | '90d'>('30d');
-  const data = {
-    '7d': { visits: '4,210', conv: '3.8%', bars: [40, 58, 49, 72, 64, 80, 76] },
-    '30d': { visits: '18,940', conv: '4.2%', bars: [52, 65, 61, 78, 84, 79, 92] },
-    '90d': { visits: '54,120', conv: '4.1%', bars: [45, 55, 68, 74, 82, 88, 95] },
-  }[range];
-
   return (
-    <div className={styles.stage} aria-label="Interactive sample analytics dashboard">
-      <div className={styles.topBar}>
-        <span className={styles.barLabel}>Sample Analytics Dashboard</span>
-        <div className={styles.toggleGroup} role="tablist" aria-label="Date range">
-          {(['7d', '30d', '90d'] as const).map((r) => (
-            <button
-              key={r}
-              type="button"
-              role="tab"
-              aria-selected={range === r}
-              className={`${styles.toggleBtn} ${range === r ? styles.toggleActive : ''}`}
-              onClick={() => setRange(r)}
-            >
-              {r.toUpperCase()}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className={styles.metricRow} style={{ marginBottom: 16 }}>
-        <div className={styles.metricBox}>
-          <span>Sample Sessions</span>
-          <strong>{data.visits}</strong>
-        </div>
-        <div className={styles.metricBox}>
-          <span>Sample Rate</span>
-          <strong>{data.conv}</strong>
-        </div>
-      </div>
-
-      <div className={styles.chartBars} aria-hidden="true">
-        {data.bars.map((h, i) => (
-          <div key={i} className={styles.chartBarWrap}>
-            <div className={styles.chartBar} style={{ height: `${h}%` }} />
-          </div>
-        ))}
-      </div>
-      <div className={styles.captionNote}>Sample demo data for interactive filtering only.</div>
-    </div>
+    <SafariMockup
+      url="analytics.campusaxis.pk · Cohort & Funnel Telemetry"
+      imageSrc="/projects/campusaxis-analytics-proof.webp"
+      imageAlt="CampusAxis production analytics dashboard built by Megicode"
+      badge="Live Telemetry"
+      caption="Real Megicode analytics implementation: verified event pipelines and cohort reporting."
+    />
   );
 }
 
@@ -560,28 +411,23 @@ function SeoAuditMockup() {
 
 function ArchitectureReviewMockup() {
   return (
-    <div className={styles.stage} aria-label="Sample technical review and architecture deliverable">
-      <div className={styles.topBar}>
-        <span className={styles.barLabel}>Sample Architecture Review · Illustrative</span>
-      </div>
-      <div className={styles.pipelineList}>
-        <div className={styles.pipelineRow}>
-          <span>P0 · Database Index &amp; Query Bottleneck</span>
-          <span className={`${styles.pipeBadge} ${styles.pipeActive}`}>High Impact</span>
-        </div>
-        <div className={styles.pipelineRow}>
-          <span>P1 · Auth Session &amp; Role Separation</span>
-          <span className={`${styles.pipeBadge} ${styles.pipePassed}`}>Scoped Fix</span>
-        </div>
-        <div className={styles.pipelineRow}>
-          <span>P2 · CI/CD Staging Parity &amp; Rollbacks</span>
-          <span className={styles.pipeBadge}>Roadmap</span>
-        </div>
-      </div>
-      <div className={styles.captionNote}>
-        Sample deliverable format: prioritized findings, system diagram, and implementation plan.
-      </div>
-    </div>
+    <CodeComparison
+      beforeLabel="Before · N+1 & Untyped Route"
+      afterLabel="After · Indexed & Validated"
+      beforeCode={`// Unindexed loop + raw body
+for (const id of ids) {
+  const row = await db.query(
+    'SELECT * FROM orders WHERE id=' + id
+  );
+  results.push(row);
+}`}
+      afterCode={`// Validated + single indexed batch
+const parsed = BatchSchema.parse(body);
+const rows = await db
+  .select()
+  .from(orders)
+  .where(inArray(orders.id, parsed.ids));`}
+    />
   );
 }
 

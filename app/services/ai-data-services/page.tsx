@@ -16,6 +16,7 @@ import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
 import { EditorialFaqAccordion } from '../editorial/EditorialPrimitives';
+import magicStyles from '../editorial/magicShowcase.module.css';
 import edStyles from '../editorial/serviceEditorial.module.css';
 
 const modalities = [
@@ -460,6 +461,76 @@ export default function AiDataServicesPage() {
                   Collection locations, recording equipment and activity categories are subject to
                   project approval and availability.
                 </p>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 48 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
+                  alignItems: 'baseline',
+                  gap: 12,
+                  marginBottom: 18,
+                }}
+              >
+                <span className={edStyles.kicker} style={{ marginBottom: 0 }}>
+                  ILLUSTRATIVE COLLECTION ENVIRONMENTS
+                </span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--ed-text-muted)' }}>
+                  Stock photographs (Pexels License) illustrating target environments — not Megicode
+                  proprietary datasets.
+                </span>
+              </div>
+
+              <div className={magicStyles.envMediaGrid}>
+                {[
+                  {
+                    src: '/images/services/food-prep-env.jpg',
+                    title: 'Food & Hospitality Workflows',
+                    desc: 'Kitchen prep, ingredient handling, and sequential manual tasks.',
+                  },
+                  {
+                    src: '/images/services/warehouse-logistics-env.jpg',
+                    title: 'Retail & Warehouse Logistics',
+                    desc: 'Aisle navigation, sorting, stocking, and fulfillment workflows.',
+                  },
+                  {
+                    src: '/images/services/manufacturing-env.jpg',
+                    title: 'Manufacturing & Assembly',
+                    desc: 'Textiles, equipment operation, and structured factory tasks.',
+                  },
+                  {
+                    src: '/images/services/repair-workshop-env.jpg',
+                    title: 'Repair & Tool Handling',
+                    desc: 'Close-range workshop, mechanical, and tool-interaction capture.',
+                  },
+                  {
+                    src: '/images/services/speech-recording-env.jpg',
+                    title: 'Speech & Audio Collection',
+                    desc: 'Studio and quiet-room multilingual voice & conversational audio.',
+                  },
+                ].map((media) => (
+                  <figure
+                    key={media.title}
+                    className={magicStyles.envMediaCard}
+                    style={{ margin: 0 }}
+                  >
+                    <div className={magicStyles.envMediaImgWrap}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={media.src}
+                        alt={`${media.title} — illustrative collection environment`}
+                        className={magicStyles.envMediaImg}
+                      />
+                    </div>
+                    <figcaption className={magicStyles.envMediaBody}>
+                      <h3 className={magicStyles.envMediaTitle}>{media.title}</h3>
+                      <p className={magicStyles.envMediaDesc}>{media.desc}</p>
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
             </div>
           </div>
