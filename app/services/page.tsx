@@ -48,6 +48,13 @@ const services = [
     path: '/services/custom-web-development',
     category: 'Custom Software Development',
   }),
+  serviceJsonLd({
+    name: 'AI Data Collection, Annotation & Evaluation',
+    description:
+      'Project-specific data collection, annotation, human evaluation and regional workforce partnerships from Pakistan.',
+    path: '/services/ai-data-services',
+    category: 'AI Data Services',
+  }),
 ];
 
 const coreServices = [
@@ -220,6 +227,44 @@ export default function ServicesPage() {
                 index={idx}
               />
             ))}
+          </div>
+        </section>
+
+        {/* ── AI Data & Workforce Services ────────────────────────────────── */}
+        <section className="services-section" aria-labelledby="ai-data-heading">
+          <header className="section-head">
+            <span className={`eyebrow ${isDark ? 'eyebrow-dark' : 'eyebrow-light'}`}>
+              AI DATA &amp; WORKFORCE SERVICES
+            </span>
+            <h2
+              id="ai-data-heading"
+              className={`section-title ${isDark ? 'title-dark' : 'title-light'}`}
+            >
+              Human data aligned with your model&apos;s requirements.
+            </h2>
+            <p className={`section-sub ${isDark ? 'sub-dark' : 'sub-light'}`}>
+              For AI labs, robotics companies and data partners — Scope, Validate, Deliver.
+            </p>
+          </header>
+
+          <div className="services-grid">
+            <ServiceCard
+              slug="ai-data-services"
+              title="AI Data Services"
+              description="Project-specific data collection, annotation, human evaluation and regional workforce partnerships from Pakistan."
+              features={[
+                'Egocentric & Robotics Data',
+                'Data Collection & Annotation',
+                'LLM & Agent Evaluation',
+                'Multilingual Speech Data',
+              ]}
+              techs={['Text', 'Audio', 'Image', 'Video', 'Code']}
+              ctaText="Explore AI Data Services"
+              href="/services/ai-data-services"
+              featured
+              delay={0.1}
+              index={3}
+            />
           </div>
         </section>
 

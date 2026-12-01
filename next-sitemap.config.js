@@ -65,6 +65,7 @@ const config = {
       'mobile-app-development',
       'cloud-devops',
       'ai-automation-agents',
+      'ai-data-services',
       'ui-ux-design',
       'technical-consulting',
       'growth-marketing-seo',

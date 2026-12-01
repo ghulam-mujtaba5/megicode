@@ -133,20 +133,54 @@ export default function ContactPage() {
   const { linkedinUrl, instagramUrl, githubUrl } = SITE_SOCIAL;
   const copyrightText = getCopyrightText();
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    country: '',
-    message: '',
-    service: '',
-    budget: '',
-    timeline: '',
-    stage: '',
-    hasRequirements: '',
-    needsNda: '',
-    timezone: '',
+  const [formData, setFormData] = useState(() => {
+    const base = {
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      companyWebsite: '',
+      country: '',
+      message: '',
+      service: '',
+      budget: '',
+      timeline: '',
+      stage: '',
+      hasRequirements: '',
+      needsNda: '',
+      timezone: '',
+      dataProjectType: '',
+      dataVolume: '',
+      dataDemographics: '',
+      engagementModel: '',
+    };
+
+    if (typeof window === 'undefined') return base;
+
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get('service');
+    const engagementParam = params.get('engagement');
+
+    const serviceMap: Record<string, string> = {
+      'ai-data-services': 'AI Data Services',
+      'ai-automation-agents': 'AI Automation',
+      'ai-saas-mvp-development': 'AI SaaS / MVP',
+      'custom-web-development': 'Custom Platform',
+    };
+    const engagementMap: Record<string, string> = {
+      pilot: 'Pilot Project',
+      project: 'Managed Data Project',
+      partnership: 'Vendor & Workforce Partnership',
+    };
+
+    if (serviceParam && serviceMap[serviceParam]) {
+      base.service = serviceMap[serviceParam];
+      if (engagementParam && engagementMap[engagementParam]) {
+        base.engagementModel = engagementMap[engagementParam];
+      }
+    }
+
+    return base;
   });
 
   useEffect(() => {
@@ -214,7 +248,13 @@ export default function ContactPage() {
       case 'service':
         return !value ? 'Please select a service' : '';
       case 'budget':
-        return !value ? 'Please select a budget range' : '';
+        return formData.service !== 'AI Data Services' && !value
+          ? 'Please select a budget range'
+          : '';
+      case 'dataProjectType':
+        return formData.service === 'AI Data Services' && !value
+          ? 'Please select a project type'
+          : '';
       case 'phone':
         if (value && !/^\+?[0-9\s\-\(\)]{10,}$/.test(value.replace(/\s/g, '')))
           return 'Please enter a valid phone number';
@@ -226,7 +266,11 @@ export default function ContactPage() {
 
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
-    ['name', 'email', 'message', 'service', 'budget'].forEach((field) => {
+    const requiredFields =
+      formData.service === 'AI Data Services'
+        ? ['name', 'email', 'message', 'service', 'dataProjectType']
+        : ['name', 'email', 'message', 'service', 'budget'];
+    requiredFields.forEach((field) => {
       const error = validateField(field, formData[field as keyof typeof formData]);
       if (error) newErrors[field] = error;
     });
@@ -261,17 +305,31 @@ export default function ContactPage() {
     setIsSubmitting(true);
     setSubmitError('');
     try {
-      const enrichedMessage = [
-        `Country: ${formData.country || 'Not provided'}`,
-        `Budget range: ${formData.budget || 'Not provided'}`,
-        `Timeline: ${formData.timeline || 'Not provided'}`,
-        `Project stage: ${formData.stage || 'Not provided'}`,
-        `Has designs/requirements: ${formData.hasRequirements || 'Not provided'}`,
-        `Needs NDA: ${formData.needsNda || 'Not provided'}`,
-        `Preferred meeting time zone: ${formData.timezone || 'Not provided'}`,
-        '',
-        formData.message,
-      ].join('\n');
+      const isAiData = formData.service === 'AI Data Services';
+      const enrichedMessage = isAiData
+        ? [
+            `Division: AI Data Services`,
+            `Company Website: ${formData.companyWebsite || 'Not provided'}`,
+            `Project Type: ${formData.dataProjectType || 'Not provided'}`,
+            `Engagement Model: ${formData.engagementModel || 'Not provided'}`,
+            `Estimated Data Volume: ${formData.dataVolume || 'Not provided'}`,
+            `Target Country, Language or Demographics: ${formData.dataDemographics || 'Not provided'}`,
+            `Expected Timeline: ${formData.timeline || 'Not provided'}`,
+            `Needs NDA: ${formData.needsNda || 'Not provided'}`,
+            '',
+            formData.message,
+          ].join('\n')
+        : [
+            `Country: ${formData.country || 'Not provided'}`,
+            `Budget range: ${formData.budget || 'Not provided'}`,
+            `Timeline: ${formData.timeline || 'Not provided'}`,
+            `Project stage: ${formData.stage || 'Not provided'}`,
+            `Has designs/requirements: ${formData.hasRequirements || 'Not provided'}`,
+            `Needs NDA: ${formData.needsNda || 'Not provided'}`,
+            `Preferred meeting time zone: ${formData.timezone || 'Not provided'}`,
+            '',
+            formData.message,
+          ].join('\n');
 
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -293,6 +351,7 @@ export default function ContactPage() {
           email: '',
           phone: '',
           company: '',
+          companyWebsite: '',
           country: '',
           message: '',
           service: '',
@@ -302,6 +361,10 @@ export default function ContactPage() {
           hasRequirements: '',
           needsNda: '',
           timezone: '',
+          dataProjectType: '',
+          dataVolume: '',
+          dataDemographics: '',
+          engagementModel: '',
         });
         setErrors({});
         setTouched({});
@@ -393,8 +456,16 @@ export default function ContactPage() {
                   <HiEnvelope size={22} />
                 </div>
                 <div>
-                  <h2 className={styles.formTitle}>Start a fit review</h2>
-                  <p className={styles.formSubtitle}>Tell us the goal, budget, and timeline</p>
+                  <h2 className={styles.formTitle}>
+                    {formData.service === 'AI Data Services'
+                      ? 'Discuss your data requirements'
+                      : 'Start a fit review'}
+                  </h2>
+                  <p className={styles.formSubtitle}>
+                    {formData.service === 'AI Data Services'
+                      ? 'For AI companies, research teams and data service partners.'
+                      : 'Tell us the goal, budget, and timeline'}
+                  </p>
                 </div>
               </div>
 
@@ -563,6 +634,7 @@ export default function ContactPage() {
                       <option value="" disabled hidden>
                         Select a service…
                       </option>
+                      <option value="AI Data Services">AI Data Services</option>
                       <option value="AI Automation">AI Automation</option>
                       <option value="AI SaaS / MVP">AI SaaS / MVP</option>
                       <option value="Custom Platform">Custom Platform</option>
@@ -579,115 +651,283 @@ export default function ContactPage() {
                   )}
                 </div>
 
-                <div className={styles.formGrid}>
-                  <div className={styles.formGroup}>
-                    <div className={styles.floatingLabelGroup}>
-                      <select
-                        id="budget"
-                        name="budget"
-                        value={formData.budget}
-                        onChange={handleInputChange}
-                        onBlur={handleBlur}
-                        className={`${styles.input} ${errors.budget ? styles.inputError : ''}`}
-                        aria-label="Budget range"
-                        required
-                      >
-                        <option value="" disabled hidden>
-                          Select budget…
-                        </option>
-                        <option value="Under $500">Under $500</option>
-                        <option value="$500-$1,500">$500-$1,500</option>
-                        <option value="$1,500-$3,500">$1,500-$3,500</option>
-                        <option value="$3,500-$7,500">$3,500-$7,500</option>
-                        <option value="$7,500-$15,000">$7,500-$15,000</option>
-                        <option value="$15,000-$30,000">$15,000-$30,000</option>
-                        <option value="$30,000+">$30,000+</option>
-                        <option value="Not sure yet">Not sure yet</option>
-                      </select>
-                      <label htmlFor="budget" className={styles.floatingLabel}>
-                        Budget range *
-                      </label>
-                    </div>
-                    {errors.budget ? (
-                      <span className={styles.errorText}>{errors.budget}</span>
-                    ) : (
-                      <span className={styles.helperText}>Required</span>
-                    )}
-                  </div>
-                  <div className={styles.formGroup}>
-                    <div className={styles.floatingLabelGroup}>
-                      <select
-                        id="timeline"
-                        name="timeline"
-                        value={formData.timeline}
-                        onChange={handleInputChange}
-                        onBlur={handleBlur}
-                        className={styles.input}
-                        aria-label="Timeline"
-                      >
-                        <option value="">Select timeline…</option>
-                        <option value="ASAP">ASAP</option>
-                        <option value="2-4 weeks">2-4 weeks</option>
-                        <option value="1-3 months">1-3 months</option>
-                        <option value="3+ months">3+ months</option>
-                        <option value="Not sure yet">Not sure yet</option>
-                      </select>
-                      <label htmlFor="timeline" className={styles.floatingLabel}>
-                        Timeline
-                      </label>
-                    </div>
-                    <span className={styles.helperText}>Optional</span>
-                  </div>
-                </div>
+                {formData.service === 'AI Data Services' ? (
+                  <>
+                    <div className={styles.formGrid}>
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <select
+                            id="dataProjectType"
+                            name="dataProjectType"
+                            value={formData.dataProjectType}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={`${styles.input} ${errors.dataProjectType ? styles.inputError : ''}`}
+                            aria-label="Project type"
+                            required
+                          >
+                            <option value="" disabled hidden>
+                              Select project type…
+                            </option>
+                            <option value="Egocentric & Physical AI Data">
+                              Egocentric &amp; Physical AI Data
+                            </option>
+                            <option value="Data Annotation & Labeling">
+                              Data Annotation &amp; Labeling
+                            </option>
+                            <option value="LLM Training & Evaluation">
+                              LLM Training &amp; Evaluation
+                            </option>
+                            <option value="Speech & Language Data">
+                              Speech &amp; Language Data
+                            </option>
+                            <option value="Multimodal Data Collection">
+                              Multimodal Data Collection
+                            </option>
+                            <option value="Technical & AI Agent Evaluation">
+                              Technical &amp; AI Agent Evaluation
+                            </option>
+                            <option value="Vendor & Workforce Partnership">
+                              Vendor &amp; Workforce Partnership
+                            </option>
+                            <option value="Other">Other</option>
+                          </select>
+                          <label htmlFor="dataProjectType" className={styles.floatingLabel}>
+                            Project type *
+                          </label>
+                        </div>
+                        {errors.dataProjectType ? (
+                          <span className={styles.errorText}>{errors.dataProjectType}</span>
+                        ) : (
+                          <span className={styles.helperText}>Required</span>
+                        )}
+                      </div>
 
-                <div className={styles.formGrid}>
-                  <div className={styles.formGroup}>
-                    <div className={styles.floatingLabelGroup}>
-                      <select
-                        id="stage"
-                        name="stage"
-                        value={formData.stage}
-                        onChange={handleInputChange}
-                        onBlur={handleBlur}
-                        className={styles.input}
-                        aria-label="Project stage"
-                      >
-                        <option value="">Select stage…</option>
-                        <option value="Idea only">Idea only</option>
-                        <option value="Requirements ready">Requirements ready</option>
-                        <option value="Designs ready">Designs ready</option>
-                        <option value="Existing product">Existing product</option>
-                        <option value="Need rescue or rebuild">Need rescue or rebuild</option>
-                      </select>
-                      <label htmlFor="stage" className={styles.floatingLabel}>
-                        Project stage
-                      </label>
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <input
+                            type="url"
+                            id="companyWebsite"
+                            name="companyWebsite"
+                            value={formData.companyWebsite}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={styles.input}
+                            aria-label="Company website"
+                            placeholder=" "
+                          />
+                          <label htmlFor="companyWebsite" className={styles.floatingLabel}>
+                            Company website
+                          </label>
+                        </div>
+                        <span className={styles.helperText}>Optional</span>
+                      </div>
                     </div>
-                    <span className={styles.helperText}>Optional</span>
-                  </div>
-                  <div className={styles.formGroup}>
-                    <div className={styles.floatingLabelGroup}>
-                      <select
-                        id="hasRequirements"
-                        name="hasRequirements"
-                        value={formData.hasRequirements}
-                        onChange={handleInputChange}
-                        onBlur={handleBlur}
-                        className={styles.input}
-                        aria-label="Do you already have designs or requirements?"
-                      >
-                        <option value="">Select answer…</option>
-                        <option value="Yes">Yes</option>
-                        <option value="Partial">Partial</option>
-                        <option value="No">No</option>
-                      </select>
-                      <label htmlFor="hasRequirements" className={styles.floatingLabel}>
-                        Designs or requirements?
-                      </label>
+
+                    <div className={styles.formGrid}>
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <input
+                            type="text"
+                            id="dataVolume"
+                            name="dataVolume"
+                            value={formData.dataVolume}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={styles.input}
+                            aria-label="Estimated data volume"
+                            placeholder=" "
+                          />
+                          <label htmlFor="dataVolume" className={styles.floatingLabel}>
+                            Estimated data volume
+                          </label>
+                        </div>
+                        <span className={styles.helperText}>
+                          e.g. 500 video hours or 10,000 annotations
+                        </span>
+                      </div>
+
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <input
+                            type="text"
+                            id="dataDemographics"
+                            name="dataDemographics"
+                            value={formData.dataDemographics}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={styles.input}
+                            aria-label="Target country, language or demographics"
+                            placeholder=" "
+                          />
+                          <label htmlFor="dataDemographics" className={styles.floatingLabel}>
+                            Target country, language or demographics
+                          </label>
+                        </div>
+                        <span className={styles.helperText}>Specify requirements</span>
+                      </div>
                     </div>
-                    <span className={styles.helperText}>Optional</span>
-                  </div>
-                </div>
+
+                    <div className={styles.formGrid}>
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <input
+                            type="text"
+                            id="timeline"
+                            name="timeline"
+                            value={formData.timeline}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={styles.input}
+                            aria-label="Expected timeline"
+                            placeholder=" "
+                          />
+                          <label htmlFor="timeline" className={styles.floatingLabel}>
+                            Expected timeline
+                          </label>
+                        </div>
+                        <span className={styles.helperText}>Project start or delivery date</span>
+                      </div>
+
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <select
+                            id="engagementModel"
+                            name="engagementModel"
+                            value={formData.engagementModel}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={styles.input}
+                            aria-label="Engagement model"
+                          >
+                            <option value="">Select model…</option>
+                            <option value="Pilot Project">Pilot Project</option>
+                            <option value="Managed Data Project">Managed Data Project</option>
+                            <option value="Vendor & Workforce Partnership">
+                              Vendor &amp; Workforce Partnership
+                            </option>
+                          </select>
+                          <label htmlFor="engagementModel" className={styles.floatingLabel}>
+                            Engagement model
+                          </label>
+                        </div>
+                        <span className={styles.helperText}>Optional</span>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className={styles.formGrid}>
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <select
+                            id="budget"
+                            name="budget"
+                            value={formData.budget}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={`${styles.input} ${errors.budget ? styles.inputError : ''}`}
+                            aria-label="Budget range"
+                            required
+                          >
+                            <option value="" disabled hidden>
+                              Select budget…
+                            </option>
+                            <option value="Under $500">Under $500</option>
+                            <option value="$500-$1,500">$500-$1,500</option>
+                            <option value="$1,500-$3,500">$1,500-$3,500</option>
+                            <option value="$3,500-$7,500">$3,500-$7,500</option>
+                            <option value="$7,500-$15,000">$7,500-$15,000</option>
+                            <option value="$15,000-$30,000">$15,000-$30,000</option>
+                            <option value="$30,000+">$30,000+</option>
+                            <option value="Not sure yet">Not sure yet</option>
+                          </select>
+                          <label htmlFor="budget" className={styles.floatingLabel}>
+                            Budget range *
+                          </label>
+                        </div>
+                        {errors.budget ? (
+                          <span className={styles.errorText}>{errors.budget}</span>
+                        ) : (
+                          <span className={styles.helperText}>Required</span>
+                        )}
+                      </div>
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <select
+                            id="timeline"
+                            name="timeline"
+                            value={formData.timeline}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={styles.input}
+                            aria-label="Timeline"
+                          >
+                            <option value="">Select timeline…</option>
+                            <option value="ASAP">ASAP</option>
+                            <option value="2-4 weeks">2-4 weeks</option>
+                            <option value="1-3 months">1-3 months</option>
+                            <option value="3+ months">3+ months</option>
+                            <option value="Not sure yet">Not sure yet</option>
+                          </select>
+                          <label htmlFor="timeline" className={styles.floatingLabel}>
+                            Timeline
+                          </label>
+                        </div>
+                        <span className={styles.helperText}>Optional</span>
+                      </div>
+                    </div>
+
+                    <div className={styles.formGrid}>
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <select
+                            id="stage"
+                            name="stage"
+                            value={formData.stage}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={styles.input}
+                            aria-label="Project stage"
+                          >
+                            <option value="">Select stage…</option>
+                            <option value="Idea only">Idea only</option>
+                            <option value="Requirements ready">Requirements ready</option>
+                            <option value="Designs ready">Designs ready</option>
+                            <option value="Existing product">Existing product</option>
+                            <option value="Need rescue or rebuild">Need rescue or rebuild</option>
+                          </select>
+                          <label htmlFor="stage" className={styles.floatingLabel}>
+                            Project stage
+                          </label>
+                        </div>
+                        <span className={styles.helperText}>Optional</span>
+                      </div>
+                      <div className={styles.formGroup}>
+                        <div className={styles.floatingLabelGroup}>
+                          <select
+                            id="hasRequirements"
+                            name="hasRequirements"
+                            value={formData.hasRequirements}
+                            onChange={handleInputChange}
+                            onBlur={handleBlur}
+                            className={styles.input}
+                            aria-label="Do you already have designs or requirements?"
+                          >
+                            <option value="">Select answer…</option>
+                            <option value="Yes">Yes</option>
+                            <option value="Partial">Partial</option>
+                            <option value="No">No</option>
+                          </select>
+                          <label htmlFor="hasRequirements" className={styles.floatingLabel}>
+                            Designs or requirements?
+                          </label>
+                        </div>
+                        <span className={styles.helperText}>Optional</span>
+                      </div>
+                    </div>
+                  </>
+                )}
 
                 <div className={styles.formGroupFull}>
                   <div className={styles.floatingLabelGroup}>
@@ -727,13 +967,19 @@ export default function ContactPage() {
                       required
                     />
                     <label htmlFor="message" className={styles.floatingLabel}>
-                      Message *
+                      {formData.service === 'AI Data Services'
+                        ? 'Project requirements *'
+                        : 'Message *'}
                     </label>
                   </div>
                   {errors.message ? (
                     <span className={styles.errorText}>{errors.message}</span>
                   ) : (
-                    <span className={styles.helperText}>Required — Tell us about your project</span>
+                    <span className={styles.helperText}>
+                      {formData.service === 'AI Data Services'
+                        ? 'Describe your data specifications, quality requirements and delivery expectations.'
+                        : 'Required — Tell us about your project'}
+                    </span>
                   )}
                 </div>
 
@@ -751,12 +997,21 @@ export default function ContactPage() {
                       </>
                     ) : (
                       <>
-                        <span>Send Message</span>
+                        <span>
+                          {formData.service === 'AI Data Services'
+                            ? 'Submit Project Inquiry'
+                            : 'Send Message'}
+                        </span>
                         <HiPaperAirplane size={18} aria-hidden="true" />
                       </>
                     )}
                   </div>
                 </button>
+                {formData.service === 'AI Data Services' && (
+                  <p className={styles.helperText} style={{ marginTop: 10 }}>
+                    Do not include confidential datasets or participant information in this form.
+                  </p>
+                )}
               </form>
             </div>
 

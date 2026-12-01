@@ -134,6 +134,7 @@ const nextConfig = {
       { source: '/services/seo-growth-marketing', destination: '/services/growth-marketing-seo', permanent: true },
       // High-intent top-level & service URL aliases (SEO & CRO)
       { source: '/ai-automation-services', destination: '/services/ai-automation-agents', permanent: true },
+      { source: '/ai-data-services', destination: '/services/ai-data-services', permanent: true },
       { source: '/ai-automation', destination: '/services/ai-automation-agents', permanent: true },
       { source: '/saas-mvp-development', destination: '/services/ai-saas-mvp-development', permanent: true },
       { source: '/saas-development', destination: '/services/ai-saas-mvp-development', permanent: true },

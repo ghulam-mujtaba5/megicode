@@ -478,6 +478,54 @@ const servicesData = [
     },
     canonical: 'https://www.megicode.com/services/growth-marketing-seo',
   },
+  {
+    icon: '/data scrapping icon.svg',
+    title: 'AI Data Collection, Annotation & Evaluation',
+    slug: 'ai-data-services',
+    description:
+      'Project-specific data collection, annotation, human evaluation and regional workforce partnerships from Pakistan for AI labs, robotics companies and data partners.',
+    features: [
+      'Egocentric & Physical AI Data',
+      'Data Annotation & Labeling',
+      'LLM Training & Evaluation',
+      'Speech & Language Data',
+      'Multimodal Data Collection',
+      'Technical & AI Agent Evaluation',
+    ],
+    techs: ['Text', 'Audio', 'Image', 'Video', 'Code'],
+    keywords: [
+      'AI data services',
+      'AI training data services',
+      'AI data collection services',
+      'egocentric video collection',
+      'robotics training data',
+      'data annotation company',
+      'LLM evaluation services',
+      'AI data services Pakistan',
+    ],
+    openGraph: {
+      title: 'AI Data Services — Megicode',
+      description:
+        'Project-specific AI data collection, annotation, LLM evaluation and egocentric video services from Pakistan.',
+      url: 'https://www.megicode.com/services/ai-data-services',
+      images: [
+        {
+          url: '/meta/services-og.png',
+          width: 1200,
+          height: 630,
+          alt: 'AI Data Services — Megicode',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image' as const,
+      title: 'AI Data Services — Megicode',
+      description:
+        'Project-specific AI data collection, annotation, LLM evaluation and egocentric video services from Pakistan.',
+      images: ['/meta/services-og.png'],
+    },
+    canonical: 'https://www.megicode.com/services/ai-data-services',
+  },
 ];
 
 export default servicesData;

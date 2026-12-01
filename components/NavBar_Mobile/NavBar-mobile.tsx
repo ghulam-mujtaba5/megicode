@@ -14,6 +14,7 @@ const NavBar = () => {
   const sections = [
     { id: 'about', label: 'About', href: '/about' },
     { id: 'services', label: 'Services', href: '/services' },
+    { id: 'ai-data', label: 'AI Data Services', href: '/services/ai-data-services' },
     { id: 'pricing', label: 'Pricing', href: '/pricing' },
     { id: 'projects', label: 'Case Studies', href: '/projects' },
     { id: 'insights', label: 'Insights', href: '/insights' },

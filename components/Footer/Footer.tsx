@@ -12,6 +12,7 @@ import styles from './FooterCommon.module.css';
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SERVICE_LINKS = [
+  { href: '/services/ai-data-services', label: 'AI Data Services' },
   { href: '/services/ai-automation-agents', label: 'AI Automation & Agents' },
   { href: '/services/ai-saas-mvp-development', label: 'AI SaaS MVPs' },
   { href: '/services/custom-web-development', label: 'Custom Platforms' },

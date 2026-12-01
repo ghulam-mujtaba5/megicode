@@ -81,6 +81,11 @@ const NewNavBar = () => {
             </Link>
           </li>
           <li>
+            <Link href="/services/ai-data-services" className={themeStyles.navLink}>
+              AI Data
+            </Link>
+          </li>
+          <li>
             <Link href="/pricing" className={`${themeStyles.navLink} ${themeStyles.navPricing}`}>
               Pricing
             </Link>

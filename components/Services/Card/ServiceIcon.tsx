@@ -23,6 +23,7 @@ const SVG_MAP: Record<string, IconMeta> = {
   'data-analytics': { src: '/service-icons/data-analytics.png', accent: '#8b5cf6' },
   'technical-consulting': { src: '/service-icons/consulting.png', accent: '#10b981' },
   'growth-marketing-seo': { src: '/service-icons/growth-marketing.png', accent: '#f97316' },
+  'ai-data-services': { src: '/service-icons/data-analytics.png', accent: '#416ed8' },
 };
 
 const FALLBACK: IconMeta = { src: '/service-icons/ai-automation.png', accent: '#4573df' };
