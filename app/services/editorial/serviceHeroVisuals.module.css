@@ -1,0 +1,468 @@
+.stage {
+  background: var(--ed-bg-alt);
+  border: 1px solid var(--ed-border-strong);
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ed-border);
+  margin-bottom: 16px;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ed-border-strong);
+}
+
+.barLabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ed-accent);
+}
+
+.toggleGroup {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.toggleBtn {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-height: 32px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ed-text-muted);
+  cursor: pointer;
+}
+
+.toggleBtn:focus-visible,
+.simBtn:focus-visible {
+  outline: 2px solid var(--ed-accent);
+  outline-offset: 2px;
+}
+
+.toggleActive {
+  background: var(--ed-primary);
+  color: #ffffff;
+}
+
+.simBtn {
+  background: var(--ed-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* Custom Software App Mockup */
+.appBody {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.appSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px solid var(--ed-border);
+  padding-right: 10px;
+  font-size: 0.8rem;
+}
+
+.navItem {
+  padding: 7px 9px;
+  border-radius: 6px;
+  color: var(--ed-text-muted);
+}
+
+.navItemActive {
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: rgba(69, 115, 223, 0.14);
+  color: var(--ed-accent);
+  font-weight: 700;
+}
+
+.appMain {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metricRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metricBox {
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metricBox span {
+  font-size: 0.72rem;
+  color: var(--ed-text-muted);
+}
+
+.metricBox strong {
+  font-size: 1.08rem;
+  color: var(--ed-text);
+}
+
+.tableMock,
+.pipelineList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tableRow,
+.pipelineRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  color: var(--ed-text-soft);
+}
+
+.statusPill,
+.pipeBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(69, 115, 223, 0.14);
+  color: var(--ed-accent);
+  white-space: nowrap;
+}
+
+.pipePassed {
+  background: rgba(34, 197, 94, 0.16);
+  color: #22c55e;
+}
+
+.pipeActive {
+  background: var(--ed-primary);
+  color: #ffffff;
+}
+
+.chaosGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.chaosItem {
+  background: var(--ed-bg);
+  border: 1px dashed var(--ed-border-strong);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chaosItem strong {
+  font-size: 0.88rem;
+  color: var(--ed-text);
+}
+
+.chaosItem span {
+  font-size: 0.8rem;
+  color: var(--ed-text-muted);
+}
+
+/* Automation Flow */
+.nodeFlow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.flowNode {
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.flowNodeActive {
+  border-left: 3px solid var(--ed-primary);
+}
+
+.flowNode strong {
+  font-size: 0.85rem;
+  color: var(--ed-text);
+}
+
+.flowNode span {
+  font-size: 0.78rem;
+  color: var(--ed-text-muted);
+}
+
+.flowArrow {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ed-accent);
+  line-height: 1;
+}
+
+/* SaaS Wireframe */
+.wireframeBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wireRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.wireBlock {
+  background: var(--ed-bg);
+  border: 1px dashed var(--ed-border-strong);
+  border-radius: 8px;
+}
+
+/* UI/UX Comparison */
+.clutterUi {
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.clutterWarn {
+  font-size: 0.82rem;
+  color: #f59e0b;
+  margin-bottom: 12px;
+}
+
+.clutterBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.clutterBtns span {
+  font-size: 0.74rem;
+  padding: 6px 10px;
+  border: 1px solid var(--ed-border);
+  border-radius: 4px;
+  color: var(--ed-text-muted);
+}
+
+.cleanUi {
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border-strong);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.cleanStep {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ed-accent);
+  margin-bottom: 8px;
+}
+
+.cleanField {
+  border: 1px solid var(--ed-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cleanField span {
+  font-size: 0.72rem;
+  color: var(--ed-text-muted);
+}
+
+.cleanField strong {
+  font-size: 0.92rem;
+  color: var(--ed-text);
+}
+
+.cleanActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.cleanPrimary {
+  background: var(--ed-primary);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 650;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.cleanGhost {
+  font-size: 0.8rem;
+  color: var(--ed-text-muted);
+}
+
+/* Mobile Phone Frame */
+.phonePair {
+  display: flex;
+  justify-content: center;
+}
+
+.phoneFrame {
+  width: 240px;
+  background: var(--ed-bg);
+  border: 2px solid var(--ed-border-strong);
+  border-radius: 24px;
+  padding: 14px;
+}
+
+.phoneNotch {
+  width: 64px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ed-border-strong);
+  margin: 0 auto 14px;
+}
+
+.phoneTitle {
+  font-size: 0.95rem;
+  font-weight: 750;
+  color: var(--ed-text);
+  margin-bottom: 10px;
+}
+
+.phoneCard {
+  background: var(--ed-bg-alt);
+  border: 1px solid var(--ed-border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phoneCard strong {
+  font-size: 0.86rem;
+  color: var(--ed-text);
+}
+
+.phoneCard span {
+  font-size: 0.78rem;
+  color: var(--ed-text-muted);
+}
+
+/* Analytics Bar Chart */
+.chartBars {
+  height: 120px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: end;
+  padding: 12px;
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+}
+
+.chartBarWrap {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.chartBar {
+  width: 100%;
+  background: var(--ed-primary);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.25s ease;
+}
+
+/* AI Data Mosaic */
+.dataMosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dataTile {
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dataTile strong {
+  font-size: 0.9rem;
+  color: var(--ed-text);
+}
+
+.dataTile span {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ed-text-muted);
+}
+
+.captionNote {
+  margin-top: 10px;
+  font-size: 0.76rem;
+  color: var(--ed-text-muted);
+}
+
+@media (max-width: 560px) {
+  .appBody,
+  .metricRow,
+  .dataMosaic {
+    grid-template-columns: 1fr;
+  }
+}

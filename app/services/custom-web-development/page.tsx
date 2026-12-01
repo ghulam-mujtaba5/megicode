@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { FaArrowLeft, FaArrowRight, FaChevronRight, FaEnvelope } from 'react-icons/fa';
+import { FaArrowLeft, FaArrowRight, FaEnvelope } from 'react-icons/fa';
 
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -19,46 +18,12 @@ import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
 import { EditorialFaqAccordion, TechLogoStrip } from '../editorial/EditorialPrimitives';
+import { ServiceHeroVisual } from '../editorial/ServiceHeroVisuals';
 import edStyles from '../editorial/serviceEditorial.module.css';
 import servicePageCopy from '../servicePageCopy';
 import wfStyles from './custom-web-editorial.module.css';
 
-const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlayer'), {
-  ssr: false,
-});
-
 const serviceCopy = servicePageCopy['custom-web-development'];
-
-const workflowStages = [
-  {
-    id: 'intake',
-    short: '1. Intake',
-    title: 'Structured Request & Client Onboarding',
-    desc: 'Forms, bookings, and inquiries route directly into a unified database with validation and role-based assignment—replacing scattered emails and spreadsheets.',
-    tags: ['Role-Based Access', 'Validation Rules', 'Instant Routing'],
-  },
-  {
-    id: 'operations',
-    short: '2. Operations',
-    title: 'Daily Workflow & Status Tracking',
-    desc: 'Teams work from one live queue with custom statuses, internal notes, audit logs, and automated notifications tailored to your actual operating rules.',
-    tags: ['Audit Trail', 'Custom Statuses', 'Staff Queues'],
-  },
-  {
-    id: 'approvals',
-    short: '3. Billing',
-    title: 'Approvals, Invoicing & External APIs',
-    desc: 'Trigger invoices, payment links, webhooks, or ERP/CRM updates automatically when milestones are approved—eliminating manual re-entry.',
-    tags: ['Stripe / Payments', 'REST & Webhooks', 'CRM Sync'],
-  },
-  {
-    id: 'reporting',
-    short: '4. Reporting',
-    title: 'Real-Time Operational Visibility',
-    desc: 'Leadership sees bottlenecks, turnaround times, and revenue metrics in real time without waiting for Friday afternoon spreadsheet exports.',
-    tags: ['PostgreSQL Views', 'CSV / PDF Export', 'Live Metrics'],
-  },
-];
 
 const painPoints = [
   {
@@ -77,59 +42,42 @@ const painPoints = [
 
 const capabilities = [
   {
-    id: 'portals',
-    label: 'Operations Portals',
-    tag: 'Internal Systems',
     iconImg: '/icons/icon-code-editor.png',
     title: 'Custom Operations & Admin Portals',
-    desc: 'Centralize multi-team workflows, approvals, records, and role-based permissions in a single fast web application built around your business rules.',
+    desc: 'Centralize multi-team workflows, approvals, records, and role-based permissions in a single web application built around your operating rules.',
     deliverables: [
-      'Role-based access control (RBAC)',
-      'Custom queues & status pipelines',
-      'Audit logs & activity history',
-      'Document uploads & PDF generation',
+      'Role-based access (RBAC)',
+      'Custom approval queues',
+      'Audit logs',
+      'PDF & CSV exports',
     ],
   },
   {
-    id: 'booking',
-    label: 'Client & Booking Platforms',
-    tag: 'Customer-Facing',
     iconImg: '/icons/icon-global-web.png',
     title: 'Booking, Intake & Client Portals',
-    desc: 'Give customers a branded self-service experience for scheduling, onboarding, status tracking, and payments—connected directly to your back office.',
-    deliverables: [
-      'Self-service client dashboards',
-      'Scheduling & reminder workflows',
-      'Secure authentication & profiles',
-      'Mobile-responsive Next.js UI',
-    ],
+    desc: 'Give customers a branded self-service experience for scheduling, onboarding, status tracking, and payments—connected to your back office.',
+    deliverables: ['Client dashboards', 'Scheduling flows', 'Secure login', 'Mobile-responsive UI'],
   },
   {
-    id: 'crm',
-    label: 'Custom CRMs & ERP Modules',
-    tag: 'Data Architecture',
     iconImg: '/icons/icon-database.png',
     title: 'Tailored CRMs & Business Databases',
-    desc: 'Replace bloated spreadsheets with relational PostgreSQL schemas, fast search, custom reporting, and zero per-seat licensing lock-in.',
+    desc: 'Replace bloated spreadsheets with relational PostgreSQL schemas, fast search, and custom reporting without per-seat licensing lock-in.',
     deliverables: [
-      'Relational PostgreSQL / Drizzle schema',
-      'Advanced filtering & CSV/Excel export',
-      'Automated follow-up & task triggers',
-      '100% source code & data ownership',
+      'PostgreSQL schema',
+      'Advanced filtering',
+      'Automated triggers',
+      'Contractual IP transfer',
     ],
   },
   {
-    id: 'integrations',
-    label: 'API & Legacy Integrations',
-    tag: 'Connected Stack',
     iconImg: '/icons/icon-api-plug.png',
     title: 'Third-Party APIs & System Sync',
-    desc: 'Connect payment gateways, accounting tools, WhatsApp/email providers, and legacy databases into one reliable source of truth.',
+    desc: 'Connect payment gateways, accounting tools, messaging providers, and legacy databases into one reliable source of truth.',
     deliverables: [
-      'Stripe & local payment gateways',
-      'Webhook & REST/GraphQL pipelines',
-      'Legacy data migration & cleanup',
-      'Automated error monitoring & retries',
+      'Stripe & payment APIs',
+      'REST & webhooks',
+      'Data migration',
+      'Error monitoring',
     ],
   },
 ];
@@ -137,7 +85,7 @@ const capabilities = [
 const realProjects = [
   {
     slug: 'aesthetics-clinic-platform',
-    category: 'Healthcare Operations Platform',
+    category: 'Client Platform · Healthcare Operations',
     title: 'The Aesthetics Place — Full-Stack Clinic Platform',
     summary:
       'Custom appointment booking, patient records, treatment tracking, and staff management portal built to replace fragmented manual scheduling.',
@@ -147,20 +95,20 @@ const realProjects = [
   },
   {
     slug: 'campusaxis-university-portal',
-    category: 'High-Traffic Student Portal',
+    category: 'In-House Product · Student Portal',
     title: 'CampusAxis — Student & Academic Platform',
     summary:
-      'Full-stack university portal serving thousands of students with GPA calculators, past-paper repositories, faculty directories, and admin moderation.',
+      'Full-stack university portal with GPA calculators, past-paper repositories, faculty directories, and admin moderation.',
     stack: ['Next.js', 'React', 'Relational DB', 'Admin Moderation'],
     image: '/images/campusaxis.png',
     href: '/projects/campusaxis-university-portal',
   },
   {
     slug: 'wajdan-growth-system-website',
-    category: 'Conversion & Booking System',
-    title: 'Wajdan Digital Alchemy — Growth System Platform',
+    category: 'Client Website · Booking & Offer Architecture',
+    title: 'Wajdan Digital Alchemy — Web Platform',
     summary:
-      'Conversion-focused web platform with structured offer architecture, interactive audit booking flows, and Core Web Vitals optimization.',
+      'Structured web platform with interactive audit booking flows and mobile-first responsive performance.',
     stack: ['Next.js', 'React', 'Booking Flow', 'Technical SEO'],
     image: '/images/wajdan.png',
     href: '/projects/wajdan-growth-system-website',
@@ -176,12 +124,12 @@ const deliverySteps = [
   {
     num: '02',
     title: 'Weekly Working Builds',
-    desc: 'You review real deployed progress every week on staging—no months-long black-box agency delays.',
+    desc: 'You review real deployed progress every week on staging—no months-long black-box delays.',
   },
   {
     num: '03',
-    title: 'Launch & Full Ownership',
-    desc: 'Production deployment, team onboarding, documentation, and 100% source code and repository transfer.',
+    title: 'Launch & Code Handover',
+    desc: 'Production deployment, team onboarding, documentation, and source code transfer per project agreement.',
   },
 ];
 
@@ -191,32 +139,27 @@ const faqs = [
     a: 'Yes. We audit your existing data, design a clean relational database schema, migrate historical records safely, and ship the new platform without disrupting daily operations.',
   },
   {
-    q: 'Do we own 100% of the source code and intellectual property?',
-    a: 'Yes. Every custom software engagement includes full source code, Git repository, and IP ownership transferred directly to your organization with zero vendor lock-in.',
+    q: 'Who owns the source code and intellectual property?',
+    a: 'Custom application code and repository ownership transfer to your organization upon final milestone completion, subject to project agreement and standard third-party open-source licenses.',
   },
   {
-    q: 'What does a typical timeline look like?',
-    a: 'Starter platforms ship in 2–3 weeks, full multi-role business platforms in 4–8 weeks, and complex enterprise systems in 6–10 weeks—with weekly staging builds throughout.',
+    q: 'How are timelines and milestones structured?',
+    a: 'Timelines depend on scope and integrations—typically 2–3 weeks for focused portals and 4–10 weeks for multi-role operational platforms, with weekly staging builds.',
   },
   {
     q: 'Do you provide post-launch support and maintenance?',
-    a: 'Yes. Every build includes a post-launch engineering warranty, documentation, and optional ongoing maintenance or feature-iteration retainers.',
+    a: 'Yes. Every build includes documentation, a post-launch stabilization window, and optional ongoing maintenance or feature-iteration support.',
   },
 ];
 
 export default function CustomWebDevelopmentPage() {
   const { theme } = useTheme();
   const [openCalendly, calendlyModalElement] = useCalendlyModal();
-  const [activeWf, setActiveWf] = useState(0);
-  const [activeCap, setActiveCap] = useState(0);
   const [activeProject, setActiveProject] = useState(0);
 
   const { linkedinUrl, instagramUrl, githubUrl } = SITE_SOCIAL;
   const copyrightText = getCopyrightText();
   const themeClass = theme === 'dark' ? edStyles.dark : edStyles.light;
-
-  const currentWf = workflowStages[activeWf];
-  const currentCap = capabilities[activeCap];
   const currentProject = realProjects[activeProject];
 
   return (
@@ -236,7 +179,7 @@ export default function CustomWebDevelopmentPage() {
       <GmIcon />
 
       <main id="main-content" aria-label="Custom Software Development">
-        {/* 1. Editorial Hero + Interactive Connected Workflow Demo */}
+        {/* 1. Editorial Hero + Live Connected Software UI Mockup */}
         <section
           className={`${edStyles.heroBand} ${edStyles.heroTexture}`}
           aria-labelledby="custom-sw-hero-title"
@@ -250,9 +193,8 @@ export default function CustomWebDevelopmentPage() {
               <div>
                 <span className={edStyles.kicker}>CUSTOM SOFTWARE DEVELOPMENT</span>
                 <h1 id="custom-sw-hero-title" className={edStyles.heroH1}>
-                  Your software should{' '}
-                  <span className={edStyles.heroHighlight}>fit your business,</span> not force it to
-                  adjust.
+                  Your business shouldn&apos;t have to{' '}
+                  <span className={edStyles.heroHighlight}>work around its software.</span>
                 </h1>
                 <p className={edStyles.heroLead}>
                   We build custom portals, internal operations platforms, CRMs, and booking systems
@@ -260,61 +202,20 @@ export default function CustomWebDevelopmentPage() {
                 </p>
                 <div className={edStyles.actionRow}>
                   <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
-                    {serviceCopy.primaryCta} <span aria-hidden="true">→</span>
+                    Discuss Your Business Requirements <span aria-hidden="true">→</span>
                   </button>
-                  <a href="#capabilities-explorer" className={edStyles.secondaryBtn}>
+                  <a href="#capabilities-grid" className={edStyles.secondaryBtn}>
                     Explore Capabilities <span aria-hidden="true">↓</span>
                   </a>
                 </div>
               </div>
 
-              {/* Service-specific visual: Interactive Connected Business Workflow */}
-              <div
-                className={wfStyles.workflowWidget}
-                aria-label="Interactive connected business workflow demonstration"
-              >
-                <div className={wfStyles.workflowHeader}>
-                  <span className={wfStyles.workflowTitle}>Connected Business Workflow</span>
-                  <span className={wfStyles.workflowBadge}>Interactive Demo</span>
-                </div>
-
-                <div className={wfStyles.workflowSteps} role="tablist" aria-label="Workflow stages">
-                  {workflowStages.map((stage, idx) => {
-                    const isActive = activeWf === idx;
-                    return (
-                      <button
-                        key={stage.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setActiveWf(idx)}
-                        className={`${wfStyles.workflowStepBtn} ${
-                          isActive ? wfStyles.workflowStepActive : ''
-                        }`}
-                      >
-                        {stage.short}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className={wfStyles.workflowDetail} role="tabpanel">
-                  <h2 className={wfStyles.workflowDetailTitle}>{currentWf.title}</h2>
-                  <p className={wfStyles.workflowDetailDesc}>{currentWf.desc}</p>
-                  <div className={wfStyles.workflowMetaRow}>
-                    {currentWf.tags.map((tag) => (
-                      <span key={tag} className={wfStyles.workflowMetaPill}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <ServiceHeroVisual variant="custom-software" />
             </div>
           </div>
         </section>
 
-        {/* 2. Recognizable Customer Problem (Asymmetric Editorial Band) */}
+        {/* 2. Compact Problem Narrative (No decorative filler) */}
         <section className={edStyles.bandContrast} aria-labelledby="problem-heading">
           <div className={edStyles.inner}>
             <div className={edStyles.splitAsymmetric}>
@@ -327,14 +228,6 @@ export default function CustomWebDevelopmentPage() {
                   Most growing teams outgrow spreadsheets and generic SaaS tools long before they
                   realize how many hours are lost to manual workarounds.
                 </p>
-                <div style={{ marginTop: 28, maxWidth: 260 }} aria-hidden="true">
-                  <LottiePlayer
-                    src="/lottie/web-coding.json"
-                    loop
-                    style={{ width: '100%', height: 190 }}
-                    ariaLabel="Custom web development workflow animation"
-                  />
-                </div>
               </div>
 
               <div className={edStyles.narrativeList}>
@@ -349,9 +242,9 @@ export default function CustomWebDevelopmentPage() {
           </div>
         </section>
 
-        {/* 3. Interactive Capability Explorer */}
+        {/* 3. Discoverable 2x2 Capability Rows (All visible, zero hidden tabs) */}
         <section
-          id="capabilities-explorer"
+          id="capabilities-grid"
           className={edStyles.bandOpen}
           aria-labelledby="explorer-heading"
         >
@@ -362,56 +255,34 @@ export default function CustomWebDevelopmentPage() {
                 Built around your daily operations.
               </h2>
               <p className={edStyles.sectionLead}>
-                Select a system layer to inspect what we design, build, and hand over.
+                Every system layer is engineered for clarity, role security, and clean handover.
               </p>
             </div>
 
-            <div className={edStyles.explorerGrid}>
-              <div className={edStyles.tabList} role="tablist" aria-label="Platform capabilities">
-                {capabilities.map((cap, idx) => {
-                  const isActive = activeCap === idx;
-                  return (
-                    <button
-                      key={cap.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveCap(idx)}
-                      className={`${edStyles.tabBtn} ${isActive ? edStyles.tabBtnActive : ''}`}
-                    >
-                      <span>{cap.label}</span>
-                      <FaChevronRight size={13} aria-hidden="true" />
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className={edStyles.explorerStage} role="tabpanel">
-                <div className={edStyles.stageHeaderRow}>
+            <div className={edStyles.capRowGrid}>
+              {capabilities.map((cap) => (
+                <article key={cap.title} className={edStyles.capRowItem}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={currentCap.iconImg}
+                    src={cap.iconImg}
                     alt=""
-                    className={edStyles.stagePngIcon}
+                    className={edStyles.capRowIcon}
                     aria-hidden="true"
                   />
                   <div>
-                    <span className={edStyles.stageTag}>{currentCap.tag}</span>
-                    <h3 className={edStyles.stageTitle} style={{ marginBottom: 0 }}>
-                      {currentCap.title}
-                    </h3>
+                    <h3 className={edStyles.capRowTitle}>{cap.title}</h3>
+                    <p className={edStyles.capRowDesc}>{cap.desc}</p>
+                    <ul className={edStyles.compactBullets}>
+                      {cap.deliverables.map((item) => (
+                        <li key={item}>
+                          <span className={edStyles.listMarker} aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
-                <p className={edStyles.stageDesc}>{currentCap.desc}</p>
-                <ul className={edStyles.checkList}>
-                  {currentCap.deliverables.map((item) => (
-                    <li key={item}>
-                      <span className={edStyles.listMarker} aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                </article>
+              ))}
             </div>
 
             <TechLogoStrip
@@ -435,7 +306,7 @@ export default function CustomWebDevelopmentPage() {
                 <span className={edStyles.stageTag}>{currentProject.category}</span>
                 <h3 className={edStyles.stageTitle}>{currentProject.title}</h3>
                 <p className={edStyles.stageDesc}>{currentProject.summary}</p>
-                <div className={wfStyles.workflowMetaRow} style={{ marginBottom: 24 }}>
+                <div className={wfStyles.workflowMetaRow} style={{ marginBottom: 20 }}>
                   {currentProject.stack.map((tech) => (
                     <span key={tech} className={wfStyles.workflowMetaPill}>
                       {tech}
@@ -491,17 +362,17 @@ export default function CustomWebDevelopmentPage() {
           </div>
         </section>
 
-        {/* 5. Concise Delivery Process & Engagement Options */}
+        {/* 5. Delivery Process & Commercial Engagement Options */}
         <section className={edStyles.bandOpen} aria-labelledby="delivery-engagement-heading">
           <div className={edStyles.inner}>
             <div className={edStyles.sectionHeader}>
               <span className={edStyles.kicker}>HOW WE DELIVER</span>
               <h2 id="delivery-engagement-heading" className={edStyles.sectionH2}>
-                Transparent scope, weekly builds, full code ownership.
+                Transparent scope, weekly builds, clean handover.
               </h2>
             </div>
 
-            <div className={edStyles.processRail} style={{ marginBottom: 64 }}>
+            <div className={edStyles.processRail} style={{ marginBottom: 48 }}>
               {deliverySteps.map((step) => (
                 <div key={step.num} className={edStyles.processItem}>
                   <span className={edStyles.processNum}>STEP {step.num}</span>
@@ -520,16 +391,13 @@ export default function CustomWebDevelopmentPage() {
                   }`}
                 >
                   <div>
-                    <div className={edStyles.pricingTopRow}>
-                      <span className={edStyles.stageTag}>{tier.timeline}</span>
-                      {tier.isPopular && <span className={edStyles.pricingBadge}>Most Common</span>}
-                    </div>
+                    <span className={edStyles.stageTag}>{tier.timeline} (Scope-dependent)</span>
                     <h3 className={edStyles.pricingTitle}>{tier.name}</h3>
-                    <div className={edStyles.pricingAmount}>{tier.price}</div>
+                    <div className={edStyles.pricingAmount}>From {tier.price}</div>
                     <p className={edStyles.pricingDesc}>{tier.description}</p>
 
                     <ul className={edStyles.pricingList}>
-                      {tier.deliverables.slice(0, 5).map((deliv) => (
+                      {tier.deliverables.slice(0, 4).map((deliv) => (
                         <li key={deliv}>
                           <span className={edStyles.listMarker} aria-hidden="true" />
                           <span>{deliv}</span>
@@ -542,9 +410,9 @@ export default function CustomWebDevelopmentPage() {
                     type="button"
                     onClick={openCalendly}
                     className={tier.isPopular ? edStyles.primaryBtn : edStyles.secondaryBtn}
-                    style={{ width: '100%', justifyContent: 'center' }}
+                    style={{ width: '100%' }}
                   >
-                    {tier.ctaText || 'Discuss Scope'} →
+                    Discuss Your Business Requirements →
                   </button>
                 </article>
               ))}
@@ -569,7 +437,7 @@ export default function CustomWebDevelopmentPage() {
                   Ready to replace manual workarounds with software that fits?
                 </h2>
                 <p className={edStyles.sectionLead}>
-                  Book a 30-minute architecture call or send your requirements for a fixed-scope
+                  Book a 30-minute architecture call or send your requirements for a scoped
                   milestone proposal.
                 </p>
                 <a href="mailto:contact@megicode.com" className={edStyles.directEmail}>

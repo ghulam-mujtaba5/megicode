@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
-import { FaChevronRight, FaEnvelope } from 'react-icons/fa';
+import React from 'react';
+import { FaEnvelope } from 'react-icons/fa';
 
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -21,26 +20,18 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 import wfStyles from '../custom-web-development/custom-web-editorial.module.css';
 import servicePageCopy from '../servicePageCopy';
 import { EditorialFaqAccordion, TechLogoStrip } from './EditorialPrimitives';
+import { ServiceHeroVisual } from './ServiceHeroVisuals';
 import edStyles from './serviceEditorial.module.css';
 import type { EditorialServiceConfig } from './serviceEditorialConfigs';
-
-const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlayer'), {
-  ssr: false,
-});
 
 export default function EditorialServiceTemplate({ config }: { config: EditorialServiceConfig }) {
   const { theme } = useTheme();
   const [openCalendly, calendlyModalElement] = useCalendlyModal();
-  const [activeStage, setActiveStage] = useState(0);
-  const [activeCap, setActiveCap] = useState(0);
 
   const { linkedinUrl, instagramUrl, githubUrl } = SITE_SOCIAL;
   const copyrightText = getCopyrightText();
   const themeClass = theme === 'dark' ? edStyles.dark : edStyles.light;
-
   const serviceCopy = servicePageCopy[config.slug];
-  const currentStage = config.demoStages[activeStage];
-  const currentCap = config.capabilities[activeCap];
 
   return (
     <div className={`${edStyles.pageRoot} ${themeClass}`}>
@@ -59,7 +50,7 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
       <GmIcon />
 
       <main id="main-content" aria-label={config.kicker}>
-        {/* 1. Editorial Hero + Open Interactive Demonstration */}
+        {/* 1. Editorial Hero + Substantial Service-Specific Interactive Visual */}
         <section
           className={`${edStyles.heroBand} ${edStyles.heroTexture}`}
           aria-labelledby={`${config.slug}-hero-title`}
@@ -79,63 +70,20 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
                 <p className={edStyles.heroLead}>{config.heroLead}</p>
                 <div className={edStyles.actionRow}>
                   <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
-                    {serviceCopy?.primaryCta || 'Book Free Consultation'}{' '}
-                    <span aria-hidden="true">→</span>
+                    {config.primaryCtaLabel} <span aria-hidden="true">→</span>
                   </button>
-                  <a href="#capabilities-explorer" className={edStyles.secondaryBtn}>
+                  <a href="#capabilities-grid" className={edStyles.secondaryBtn}>
                     Explore Capabilities <span aria-hidden="true">↓</span>
                   </a>
                 </div>
               </div>
 
-              {/* Open, non-boxy interactive demonstration */}
-              <div className={wfStyles.workflowWidget} aria-label={config.demoHeading}>
-                <div className={wfStyles.workflowHeader}>
-                  <span className={wfStyles.workflowTitle}>{config.demoHeading}</span>
-                  <span className={wfStyles.workflowBadge}>{config.demoBadge}</span>
-                </div>
-
-                <div
-                  className={wfStyles.workflowSteps}
-                  role="tablist"
-                  aria-label={config.demoHeading}
-                >
-                  {config.demoStages.map((stage, idx) => {
-                    const isActive = activeStage === idx;
-                    return (
-                      <button
-                        key={stage.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setActiveStage(idx)}
-                        className={`${wfStyles.workflowStepBtn} ${
-                          isActive ? wfStyles.workflowStepActive : ''
-                        }`}
-                      >
-                        {stage.short}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className={wfStyles.workflowDetail} role="tabpanel">
-                  <h2 className={wfStyles.workflowDetailTitle}>{currentStage.title}</h2>
-                  <p className={wfStyles.workflowDetailDesc}>{currentStage.desc}</p>
-                  <div className={wfStyles.workflowMetaRow}>
-                    {currentStage.tags.map((tag) => (
-                      <span key={tag} className={wfStyles.workflowMetaPill}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <ServiceHeroVisual variant={config.heroVisual} />
             </div>
           </div>
         </section>
 
-        {/* 2. Recognizable Customer Problem + Purposeful Lottie */}
+        {/* 2. Compact Problem Narrative (No decorative filler) */}
         <section className={edStyles.bandContrast} aria-labelledby={`${config.slug}-problem-title`}>
           <div className={edStyles.inner}>
             <div className={edStyles.splitAsymmetric}>
@@ -145,14 +93,6 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
                   {config.problemHeading}
                 </h2>
                 <p className={edStyles.sectionLead}>{config.problemLead}</p>
-                <div style={{ marginTop: 28, maxWidth: 260 }} aria-hidden="true">
-                  <LottiePlayer
-                    src={config.lottieSrc}
-                    loop
-                    style={{ width: '100%', height: 190 }}
-                    ariaLabel={config.lottieLabel}
-                  />
-                </div>
               </div>
 
               <div className={edStyles.narrativeList}>
@@ -167,9 +107,9 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
           </div>
         </section>
 
-        {/* 3. Interactive Capability Explorer */}
+        {/* 3. Discoverable Capability Rows + Brand Tech Logos */}
         <section
-          id="capabilities-explorer"
+          id="capabilities-grid"
           className={edStyles.bandOpen}
           aria-labelledby={`${config.slug}-explorer-title`}
         >
@@ -182,59 +122,37 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
               <p className={edStyles.sectionLead}>{config.capabilitiesLead}</p>
             </div>
 
-            <div className={edStyles.explorerGrid}>
-              <div className={edStyles.tabList} role="tablist" aria-label="Service capabilities">
-                {config.capabilities.map((cap, idx) => {
-                  const isActive = activeCap === idx;
-                  return (
-                    <button
-                      key={cap.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveCap(idx)}
-                      className={`${edStyles.tabBtn} ${isActive ? edStyles.tabBtnActive : ''}`}
-                    >
-                      <span>{cap.label}</span>
-                      <FaChevronRight size={13} aria-hidden="true" />
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className={edStyles.explorerStage} role="tabpanel">
-                <div className={edStyles.stageHeaderRow}>
+            <div className={edStyles.capRowGrid}>
+              {config.capabilities.map((cap) => (
+                <article key={cap.id} className={edStyles.capRowItem}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={currentCap.iconImg}
+                    src={cap.iconImg}
                     alt=""
-                    className={edStyles.stagePngIcon}
+                    className={edStyles.capRowIcon}
                     aria-hidden="true"
                   />
                   <div>
-                    <span className={edStyles.stageTag}>{currentCap.tag}</span>
-                    <h3 className={edStyles.stageTitle} style={{ marginBottom: 0 }}>
-                      {currentCap.title}
-                    </h3>
+                    <h3 className={edStyles.capRowTitle}>{cap.title}</h3>
+                    <p className={edStyles.capRowDesc}>{cap.desc}</p>
+                    <ul className={edStyles.compactBullets}>
+                      {cap.deliverables.map((item) => (
+                        <li key={item}>
+                          <span className={edStyles.listMarker} aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
-                <p className={edStyles.stageDesc}>{currentCap.desc}</p>
-                <ul className={edStyles.checkList}>
-                  {currentCap.deliverables.map((item) => (
-                    <li key={item}>
-                      <span className={edStyles.listMarker} aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                </article>
+              ))}
             </div>
 
             <TechLogoStrip techs={config.techs} />
           </div>
         </section>
 
-        {/* 4. Case Study / Technical Example */}
+        {/* 4. Case Study / Reference Architecture */}
         <section className={edStyles.bandContrast} aria-labelledby={`${config.slug}-example-title`}>
           <div className={edStyles.inner}>
             <div className={edStyles.sectionHeader}>
@@ -252,7 +170,7 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
                 <span className={edStyles.stageTag}>{config.exampleCategory}</span>
                 <h3 className={edStyles.stageTitle}>{config.exampleTitle}</h3>
                 <p className={edStyles.stageDesc}>{config.exampleSummary}</p>
-                <div className={wfStyles.workflowMetaRow} style={{ marginBottom: 24 }}>
+                <div className={wfStyles.workflowMetaRow} style={{ marginBottom: 20 }}>
                   {config.exampleTags.map((tag) => (
                     <span key={tag} className={wfStyles.workflowMetaPill}>
                       {tag}
@@ -289,11 +207,16 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
             <div className={edStyles.sectionHeader}>
               <span className={edStyles.kicker}>HOW WE DELIVER</span>
               <h2 id={`${config.slug}-delivery-title`} className={edStyles.sectionH2}>
-                Clear milestones, direct engineering, full ownership.
+                Clear milestones, direct engineering, transparent scope.
               </h2>
             </div>
 
-            <div className={edStyles.processRail} style={{ marginBottom: 64 }}>
+            <div
+              className={
+                config.deliverySteps.length === 4 ? edStyles.processRail4 : edStyles.processRail
+              }
+              style={{ marginBottom: 48 }}
+            >
               {config.deliverySteps.map((step) => (
                 <div key={step.num} className={edStyles.processItem}>
                   <span className={edStyles.processNum}>STEP {step.num}</span>
@@ -313,18 +236,13 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
                     }`}
                   >
                     <div>
-                      <div className={edStyles.pricingTopRow}>
-                        <span className={edStyles.stageTag}>{tier.timeline}</span>
-                        {tier.isPopular && (
-                          <span className={edStyles.pricingBadge}>Most Common</span>
-                        )}
-                      </div>
+                      <span className={edStyles.stageTag}>{tier.timeline} (Scope-dependent)</span>
                       <h3 className={edStyles.pricingTitle}>{tier.name}</h3>
-                      <div className={edStyles.pricingAmount}>{tier.price}</div>
+                      <div className={edStyles.pricingAmount}>From {tier.price}</div>
                       <p className={edStyles.pricingDesc}>{tier.description}</p>
 
                       <ul className={edStyles.pricingList}>
-                        {tier.deliverables.slice(0, 5).map((deliv) => (
+                        {tier.deliverables.slice(0, 4).map((deliv) => (
                           <li key={deliv}>
                             <span className={edStyles.listMarker} aria-hidden="true" />
                             <span>{deliv}</span>
@@ -337,9 +255,9 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
                       type="button"
                       onClick={openCalendly}
                       className={tier.isPopular ? edStyles.primaryBtn : edStyles.secondaryBtn}
-                      style={{ width: '100%', justifyContent: 'center' }}
+                      style={{ width: '100%' }}
                     >
-                      {tier.ctaText || 'Discuss Scope'} →
+                      {config.primaryCtaLabel} →
                     </button>
                   </article>
                 ))}
