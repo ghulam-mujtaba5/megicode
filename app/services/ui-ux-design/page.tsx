@@ -194,13 +194,28 @@ export default function UiUxDesignPage() {
                 </p>
               </div>
 
-              <div className={edStyles.narrativeList}>
-                {painPoints.map((pt) => (
-                  <div key={pt.title} className={edStyles.narrativeRow}>
-                    <h3 className={edStyles.narrativeTitle}>{pt.title}</h3>
-                    <p className={edStyles.narrativeDesc}>{pt.desc}</p>
-                  </div>
-                ))}
+              <div>
+                <blockquote className={edStyles.pullQuoteBlock} style={{ margin: '0 0 28px' }}>
+                  <span className={edStyles.pullQuoteMark} aria-hidden="true">
+                    “
+                  </span>
+                  <p className={edStyles.pullQuoteText}>
+                    Interface clarity is not a cosmetic layer added after engineering—it is how
+                    users form trust in the first ten seconds.
+                  </p>
+                  <footer className={edStyles.pullQuoteMeta}>
+                    Megicode Product Design Standard — Component-Ready Handoff
+                  </footer>
+                </blockquote>
+
+                <div className={edStyles.narrativeList}>
+                  {painPoints.map((pt) => (
+                    <div key={pt.title} className={edStyles.narrativeRow}>
+                      <h3 className={edStyles.narrativeTitle}>{pt.title}</h3>
+                      <p className={edStyles.narrativeDesc}>{pt.desc}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -220,9 +235,9 @@ export default function UiUxDesignPage() {
               </h2>
             </div>
 
-            <div className={edStyles.capRowGrid}>
+            <div className={edStyles.openCapGrid}>
               {capabilities.map((cap) => (
-                <article key={cap.title} className={edStyles.capRowItem}>
+                <article key={cap.title} className={edStyles.openCapItem}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={cap.iconImg}

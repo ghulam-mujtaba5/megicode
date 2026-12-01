@@ -192,6 +192,186 @@
   border-bottom: 1px solid var(--ed-border);
 }
 
+/* High-contrast full-bleed dark editorial band (works in both light & dark themes) */
+.bandDarkEditorial {
+  padding: clamp(56px, 6vw, 88px) 0;
+  background: #141923;
+  color: #f1f5f9;
+  --ed-text: #f1f5f9;
+  --ed-text-soft: #cbd5e1;
+  --ed-text-muted: #94a3b8;
+  --ed-accent: #7ba0ff;
+  --ed-border: rgba(123, 160, 255, 0.18);
+  --ed-bg-alt: #1c2331;
+}
+
+/* Centered editorial hero + wide diagram below (AI Data Services) */
+.centeredHero {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 44px;
+}
+
+.centeredHero .heroLead {
+  margin-inline: auto;
+}
+
+.centeredHero .actionRow {
+  justify-content: center;
+}
+
+/* Horizontal pipeline diagram */
+.pipelineDiagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--ed-bg-alt);
+  border: 1px solid var(--ed-border-strong);
+}
+
+.pipelineCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pipelineNode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ed-text);
+}
+
+.pipelineHub {
+  padding: 22px 20px;
+  border-radius: 14px;
+  background: var(--ed-bg);
+  border: 2px solid var(--ed-primary);
+  text-align: center;
+}
+
+.pipelineHub strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--ed-text);
+  margin-bottom: 6px;
+}
+
+.pipelineHub span {
+  font-size: 0.8rem;
+  color: var(--ed-text-muted);
+}
+
+.pipelineArrow {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ed-accent);
+}
+
+/* Open unboxed 2x2 capability grid (visual relief without card borders) */
+.openCapGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 48px;
+}
+
+.openCapItem {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+/* Editorial Pull-Quote */
+.pullQuoteBlock {
+  position: relative;
+  padding: 28px 0 28px 28px;
+  border-left: 3px solid var(--ed-primary);
+}
+
+.pullQuoteMark {
+  display: block;
+  font-size: 3rem;
+  line-height: 0.8;
+  color: var(--ed-accent);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.pullQuoteText {
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+  line-height: 1.48;
+  font-weight: 650;
+  color: var(--ed-text);
+  margin: 0 0 14px;
+}
+
+.pullQuoteMeta {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ed-text-muted);
+}
+
+/* Zig-Zag Vertical Process Timeline */
+.zigZagTimeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 12px 0;
+}
+
+.zigZagTimeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ed-border-strong);
+  transform: translateX(-50%);
+}
+
+.zigZagRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.zigZagNode {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ed-primary);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.zigZagCard {
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: var(--ed-bg-alt);
+  border: 1px solid var(--ed-border);
+}
+
 .sectionHeader {
   max-width: 700px;
   margin-bottom: 36px;
@@ -713,9 +893,38 @@
   .showcaseStage,
   .pricingGrid,
   .capRowGrid,
-  .faqSplit {
+  .faqSplit,
+  .openCapGrid,
+  .pipelineDiagram {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .pipelineArrow {
+    text-align: center;
+    transform: rotate(90deg);
+  }
+
+  .zigZagTimeline::before {
+    left: 22px;
+  }
+
+  .zigZagRow {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .zigZagNode {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .zigZagCard {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .zigZagEmpty {
+    display: none;
   }
 
   .faqLottieWrap {

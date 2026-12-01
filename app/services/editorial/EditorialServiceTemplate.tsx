@@ -37,6 +37,7 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
   const copyrightText = getCopyrightText();
   const themeClass = theme === 'dark' ? edStyles.dark : edStyles.light;
   const serviceCopy = servicePageCopy[config.slug];
+  const variant = config.layoutVariant ?? 'open-grid';
 
   return (
     <div className={`${edStyles.pageRoot} ${themeClass}`}>
@@ -89,7 +90,12 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
         </section>
 
         {/* 2. Compact Problem Narrative (No decorative filler) */}
-        <section className={edStyles.bandContrast} aria-labelledby={`${config.slug}-problem-title`}>
+        <section
+          className={
+            variant === 'dark-spotlight' ? edStyles.bandDarkEditorial : edStyles.bandContrast
+          }
+          aria-labelledby={`${config.slug}-problem-title`}
+        >
           <div className={edStyles.inner}>
             <div className={edStyles.splitAsymmetric}>
               <div>
@@ -127,9 +133,12 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
               <p className={edStyles.sectionLead}>{config.capabilitiesLead}</p>
             </div>
 
-            <div className={edStyles.capRowGrid}>
+            <div className={variant === 'open-grid' ? edStyles.openCapGrid : edStyles.capRowGrid}>
               {config.capabilities.map((cap) => (
-                <article key={cap.id} className={edStyles.capRowItem}>
+                <article
+                  key={cap.id}
+                  className={variant === 'open-grid' ? edStyles.openCapItem : edStyles.capRowItem}
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={cap.iconImg}
@@ -225,20 +234,44 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
               </h2>
             </div>
 
-            <div
-              className={
-                config.deliverySteps.length === 4 ? edStyles.processRail4 : edStyles.processRail
-              }
-              style={{ marginBottom: 48 }}
-            >
-              {config.deliverySteps.map((step) => (
-                <div key={step.num} className={edStyles.processItem}>
-                  <span className={edStyles.processNum}>STEP {step.num}</span>
-                  <h3 className={edStyles.processTitle}>{step.title}</h3>
-                  <p className={edStyles.processDesc}>{step.desc}</p>
-                </div>
-              ))}
-            </div>
+            {variant === 'zig-zag' ? (
+              <div className={edStyles.zigZagTimeline} style={{ marginBottom: 56 }}>
+                {config.deliverySteps.map((step, idx) => {
+                  const card = (
+                    <div className={edStyles.zigZagCard}>
+                      <span className={edStyles.processNum}>STEP {step.num}</span>
+                      <h3 className={edStyles.processTitle}>{step.title}</h3>
+                      <p className={edStyles.processDesc}>{step.desc}</p>
+                    </div>
+                  );
+                  const empty = <div className={edStyles.zigZagEmpty} aria-hidden="true" />;
+                  return (
+                    <div key={step.num} className={edStyles.zigZagRow}>
+                      {idx % 2 === 0 ? card : empty}
+                      <div className={edStyles.zigZagNode} aria-hidden="true">
+                        {step.num}
+                      </div>
+                      {idx % 2 === 0 ? empty : card}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div
+                className={
+                  config.deliverySteps.length === 4 ? edStyles.processRail4 : edStyles.processRail
+                }
+                style={{ marginBottom: 48 }}
+              >
+                {config.deliverySteps.map((step) => (
+                  <div key={step.num} className={edStyles.processItem}>
+                    <span className={edStyles.processNum}>STEP {step.num}</span>
+                    <h3 className={edStyles.processTitle}>{step.title}</h3>
+                    <p className={edStyles.processDesc}>{step.desc}</p>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {serviceCopy?.pricingTiers?.length ? (
               <div className={edStyles.pricingGrid}>

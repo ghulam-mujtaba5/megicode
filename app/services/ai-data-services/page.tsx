@@ -16,7 +16,6 @@ import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
 import { EditorialFaqAccordion } from '../editorial/EditorialPrimitives';
-import { ServiceHeroVisual } from '../editorial/ServiceHeroVisuals';
 import edStyles from '../editorial/serviceEditorial.module.css';
 
 const modalities = [
@@ -243,28 +242,72 @@ export default function AiDataServicesPage() {
               <Breadcrumbs theme={theme as 'light' | 'dark'} />
             </div>
 
-            <div className={edStyles.heroGrid}>
-              <div>
-                <span className={edStyles.kicker}>AI DATA SERVICES</span>
-                <h1 id="ai-data-hero-title" className={edStyles.heroH1}>
-                  Real-world data for the{' '}
-                  <span className={edStyles.heroHighlight}>next generation of AI.</span>
-                </h1>
-                <p className={edStyles.heroLead}>
-                  Project-specific data collection, annotation, and model evaluation for AI labs,
-                  robotics companies, and data partners—coordinated from Pakistan.
-                </p>
-                <div className={edStyles.actionRow}>
-                  <Link href="/contact?service=ai-data-services" className={edStyles.primaryBtn}>
-                    Discuss a Data Project <span aria-hidden="true">→</span>
-                  </Link>
-                  <a href="#ai-data-capabilities" className={edStyles.secondaryBtn}>
-                    Explore Capabilities <span aria-hidden="true">↓</span>
-                  </a>
+            <div className={edStyles.centeredHero}>
+              <span className={edStyles.kicker}>AI DATA SERVICES</span>
+              <h1 id="ai-data-hero-title" className={edStyles.heroH1}>
+                Real-world data for the{' '}
+                <span className={edStyles.heroHighlight}>next generation of AI.</span>
+              </h1>
+              <p className={edStyles.heroLead}>
+                Project-specific data collection, annotation, and model evaluation for AI labs,
+                robotics companies, and data partners—coordinated from Pakistan.
+              </p>
+              <div className={edStyles.actionRow}>
+                <Link href="/contact?service=ai-data-services" className={edStyles.primaryBtn}>
+                  Discuss a Data Project <span aria-hidden="true">→</span>
+                </Link>
+                <a href="#ai-data-capabilities" className={edStyles.secondaryBtn}>
+                  Explore Capabilities <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <div
+              className={edStyles.pipelineDiagram}
+              aria-label="AI data collection and evaluation pipeline"
+            >
+              <div className={edStyles.pipelineCol}>
+                <div className={edStyles.pipelineNode}>
+                  <span className={edStyles.listMarker} aria-hidden="true" />
+                  <span>Audio &amp; Regional Speech</span>
+                </div>
+                <div className={edStyles.pipelineNode}>
+                  <span className={edStyles.listMarker} aria-hidden="true" />
+                  <span>Field Vision &amp; Video</span>
+                </div>
+                <div className={edStyles.pipelineNode}>
+                  <span className={edStyles.listMarker} aria-hidden="true" />
+                  <span>Multilingual &amp; Domain Text</span>
                 </div>
               </div>
 
-              <ServiceHeroVisual variant="ai-data" />
+              <div className={edStyles.pipelineArrow} aria-hidden="true">
+                →
+              </div>
+
+              <div className={edStyles.pipelineHub}>
+                <strong>Megicode Pilot-First Data Ops</strong>
+                <span>Consent · Local Recruitment · Multi-Pass Human QC</span>
+              </div>
+
+              <div className={edStyles.pipelineArrow} aria-hidden="true">
+                →
+              </div>
+
+              <div className={edStyles.pipelineCol}>
+                <div className={edStyles.pipelineNode}>
+                  <span className={edStyles.listMarker} aria-hidden="true" />
+                  <span>Accepted Training Datasets</span>
+                </div>
+                <div className={edStyles.pipelineNode}>
+                  <span className={edStyles.listMarker} aria-hidden="true" />
+                  <span>Human Model Evaluation</span>
+                </div>
+                <div className={edStyles.pipelineNode}>
+                  <span className={edStyles.listMarker} aria-hidden="true" />
+                  <span>Audit-Ready Handover</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -364,7 +407,7 @@ export default function AiDataServicesPage() {
         </section>
 
         {/* 4. Who We Serve & Collection Environments */}
-        <section className={edStyles.bandContrast} aria-labelledby="serve-env-title">
+        <section className={edStyles.bandDarkEditorial} aria-labelledby="serve-env-title">
           <div className={edStyles.inner}>
             <div className={edStyles.splitAsymmetric}>
               <div>
@@ -432,14 +475,26 @@ export default function AiDataServicesPage() {
               </h2>
             </div>
 
-            <div className={edStyles.processRail4} style={{ marginBottom: 56 }}>
-              {deliveryStages.map((step) => (
-                <div key={step.num} className={edStyles.processItem}>
-                  <span className={edStyles.processNum}>STAGE {step.num}</span>
-                  <h3 className={edStyles.processTitle}>{step.title}</h3>
-                  <p className={edStyles.processDesc}>{step.desc}</p>
-                </div>
-              ))}
+            <div className={edStyles.zigZagTimeline} style={{ marginBottom: 56 }}>
+              {deliveryStages.map((step, idx) => {
+                const card = (
+                  <div className={edStyles.zigZagCard}>
+                    <span className={edStyles.processNum}>STAGE {step.num}</span>
+                    <h3 className={edStyles.processTitle}>{step.title}</h3>
+                    <p className={edStyles.processDesc}>{step.desc}</p>
+                  </div>
+                );
+                const empty = <div className={edStyles.zigZagEmpty} aria-hidden="true" />;
+                return (
+                  <div key={step.num} className={edStyles.zigZagRow}>
+                    {idx % 2 === 0 ? card : empty}
+                    <div className={edStyles.zigZagNode} aria-hidden="true">
+                      {step.num}
+                    </div>
+                    {idx % 2 === 0 ? empty : card}
+                  </div>
+                );
+              })}
             </div>
 
             <div className={edStyles.sectionHeader}>

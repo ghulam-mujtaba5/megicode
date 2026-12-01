@@ -13,6 +13,7 @@ export interface CapabilityTab {
 
 export interface EditorialServiceConfig {
   slug: string;
+  layoutVariant?: 'zig-zag' | 'dark-spotlight' | 'open-grid';
   kicker: string;
   heroTitlePrefix: string;
   heroTitleHighlight: string;
@@ -46,6 +47,7 @@ export interface EditorialServiceConfig {
 export const editorialConfigs: Record<string, EditorialServiceConfig> = {
   'ai-automation-agents': {
     slug: 'ai-automation-agents',
+    layoutVariant: 'zig-zag',
     kicker: 'AI & WORKFLOW AUTOMATION',
     heroTitlePrefix: 'Stop doing work your ',
     heroTitleHighlight: 'software could handle.',
@@ -181,6 +183,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
 
   'ai-saas-mvp-development': {
     slug: 'ai-saas-mvp-development',
+    layoutVariant: 'dark-spotlight',
     kicker: 'SAAS & MVP DEVELOPMENT',
     heroTitlePrefix: 'From your first idea to ',
     heroTitleHighlight: 'your first users.',
@@ -299,6 +302,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
 
   'cloud-devops': {
     slug: 'cloud-devops',
+    layoutVariant: 'zig-zag',
     kicker: 'CLOUD INFRASTRUCTURE & DEVOPS',
     heroTitlePrefix: 'Less deployment stress. ',
     heroTitleHighlight: 'More reliable releases.',
@@ -425,6 +429,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
 
   'data-analytics': {
     slug: 'data-analytics',
+    layoutVariant: 'dark-spotlight',
     kicker: 'DATA & ANALYTICS',
     heroTitlePrefix: "See what's happening ",
     heroTitleHighlight: 'across your business.',
@@ -563,6 +568,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
 
   'mobile-app-development': {
     slug: 'mobile-app-development',
+    layoutVariant: 'zig-zag',
     kicker: 'MOBILE APP DEVELOPMENT',
     heroTitlePrefix: 'Your product, wherever ',
     heroTitleHighlight: 'your customers go.',
@@ -689,6 +695,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
 
   'technical-consulting': {
     slug: 'technical-consulting',
+    layoutVariant: 'open-grid',
     kicker: 'TECHNICAL CONSULTING',
     heroTitlePrefix: 'Know what to build ',
     heroTitleHighlight: 'before you pay to build it.',
@@ -825,6 +832,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
 
   'growth-marketing-seo': {
     slug: 'growth-marketing-seo',
+    layoutVariant: 'open-grid',
     kicker: 'TECHNICAL SEO & WEBSITE OPTIMIZATION',
     heroTitlePrefix: 'Make your website easier to find ',
     heroTitleHighlight: 'and easier to use.',
