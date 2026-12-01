@@ -299,7 +299,15 @@ body.dark {
 
 main:has(.service-hero-gradient) {
   position: relative;
-  padding-top: 96px !important;
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 96px 24px 96px !important;
+}
+
+@media (max-width: 680px) {
+  main:has(.service-hero-gradient) {
+    padding: 84px 16px 64px !important;
+  }
 }
 
 main:has(.service-hero-gradient)::before {
@@ -329,8 +337,55 @@ main:has(.service-hero-gradient) > * {
 main:has(.service-hero-gradient) [class*='bgShape'],
 main:has(.service-hero-gradient) [class*='heroBlurCircle'],
 main:has(.service-hero-gradient) [class*='heroImageSparkles'],
-main:has(.service-hero-gradient) [class*='heroImageDot'] {
+main:has(.service-hero-gradient) [class*='heroImageDot'],
+main:has(.service-hero-gradient) [class*='sectionDivider'] {
   display: none !important;
+}
+
+/* Unify legacy service detail section cards & spacing */
+main:has(.service-hero-gradient) [class*='overviewSection'],
+main:has(.service-hero-gradient) [class*='processSection'],
+main:has(.service-hero-gradient) [class*='techSection'],
+main:has(.service-hero-gradient) [class*='howSection'],
+main:has(.service-hero-gradient) [class*='engagementSection'],
+main:has(.service-hero-gradient) [class*='faqSection'],
+main:has(.service-hero-gradient) [class*='featureCard'],
+main:has(.service-hero-gradient) [class*='whyStatCard'],
+main:has(.service-hero-gradient) [class*='techCard'],
+main:has(.service-hero-gradient) [class*='howCard'],
+main:has(.service-hero-gradient) [class*='engagementCard'] {
+  background: #ffffff !important;
+  border: 1px solid rgba(69, 115, 223, 0.15) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05) !important;
+}
+
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='overviewSection'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='processSection'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='techSection'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='howSection'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='engagementSection'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='faqSection'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='featureCard'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='whyStatCard'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='techCard'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='howCard'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='engagementCard'] {
+  background: #232830 !important;
+  border: 1px solid rgba(123, 160, 255, 0.16) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22) !important;
+}
+
+main:has(.service-hero-gradient) [class*='overviewSection'],
+main:has(.service-hero-gradient) [class*='processSection'],
+main:has(.service-hero-gradient) [class*='techSection'],
+main:has(.service-hero-gradient) [class*='howSection'],
+main:has(.service-hero-gradient) [class*='engagementSection'],
+main:has(.service-hero-gradient) [class*='faqSection'] {
+  margin: 3rem 0 !important;
+  padding: 2.25rem 2rem !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 /* Service detail hero polish */

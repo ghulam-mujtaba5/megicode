@@ -334,8 +334,8 @@ export function ServiceProofStrip({ proof, theme }: { proof: string; theme?: str
     <section
       aria-label="Service proof point"
       style={{
-        width: 'min(1120px, calc(100% - 32px))',
-        margin: '-0.5rem auto 2.6rem',
+        width: '100%',
+        margin: '0 0 2.5rem',
         padding: '1.1rem',
         borderRadius: 24,
         border: isDark ? '1px solid rgba(123,160,255,0.22)' : '1px solid rgba(69,115,223,0.16)',
@@ -498,8 +498,8 @@ export function ServicePersonalizationPanel({
     <section
       aria-label="Personalized service guidance"
       style={{
-        width: 'min(1120px, calc(100% - 32px))',
-        margin: '0 auto 2.5rem',
+        width: '100%',
+        margin: '0 0 2.5rem',
         border: isDark ? '1px solid rgba(123,160,255,0.22)' : '1px solid rgba(69,115,223,0.16)',
         borderRadius: 22,
         padding: '1.25rem',
@@ -613,13 +613,14 @@ export function ServiceConversionPanel({
     <section
       aria-label="Service action prompt"
       style={{
-        width: 'min(1120px, calc(100% - 32px))',
-        margin: '2.5rem auto',
-        borderRadius: 24,
-        padding: '1.4rem',
-        background: 'linear-gradient(135deg, #4573df, #2d4fa2)',
-        color: '#ffffff',
-        boxShadow: isDark ? '0 22px 52px rgba(0,0,0,0.28)' : '0 22px 52px rgba(69,115,223,0.18)',
+        width: '100%',
+        margin: '2.5rem 0',
+        borderRadius: 22,
+        padding: '2rem',
+        background: isDark ? '#232830' : '#ffffff',
+        border: isDark ? '1px solid rgba(69, 115, 223, 0.3)' : '1px solid rgba(69, 115, 223, 0.2)',
+        color: isDark ? '#f1f5f9' : '#111827',
+        boxShadow: isDark ? '0 18px 44px rgba(0,0,0,0.24)' : '0 16px 38px rgba(15,23,42,0.06)',
       }}
     >
       <div
@@ -639,7 +640,7 @@ export function ServiceConversionPanel({
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
               fontSize: '0.78rem',
-              color: 'rgba(255,255,255,0.78)',
+              color: isDark ? '#7ba0ff' : '#4573df',
             }}
           >
             Outcome first
@@ -650,7 +651,7 @@ export function ServiceConversionPanel({
               fontSize: 'clamp(1.35rem, 2.2vw, 2rem)',
               lineHeight: 1.18,
               letterSpacing: 0,
-              color: '#ffffff',
+              color: isDark ? '#f1f5f9' : '#111827',
             }}
           >
             {copy.abVariant}
@@ -660,15 +661,14 @@ export function ServiceConversionPanel({
           type="button"
           onClick={onConsultationClick}
           style={{
-            border: '1px solid rgba(255, 152, 0, 0.72)',
-            borderRadius: 999,
-            padding: '0.95rem 1.45rem',
-            background: 'rgba(255,255,255,0.08)',
+            border: 'none',
+            borderRadius: 12,
+            padding: '0.9rem 1.5rem',
+            background: '#4573df',
             color: '#ffffff',
-            fontWeight: 850,
-            fontSize: '0.98rem',
+            fontWeight: 750,
+            fontSize: '0.96rem',
             cursor: 'pointer',
-            boxShadow: '0 16px 32px rgba(0,0,0,0.22)',
           }}
         >
           {primaryCta}
@@ -1317,8 +1317,8 @@ export function ServiceAnswerCapsule({
       itemScope
       itemType="https://schema.org/Service"
       style={{
-        width: 'min(1120px, calc(100% - 32px))',
-        margin: '2rem auto 2.5rem',
+        width: '100%',
+        margin: '2rem 0 2.5rem',
         borderRadius: 24,
         padding: '1.75rem 2rem',
         background: cardBg,
@@ -1364,8 +1364,7 @@ export function ServiceAnswerCapsule({
                 width: 8,
                 height: 8,
                 borderRadius: '50%',
-                background: '#3b82f6',
-                boxShadow: '0 0 10px #3b82f6',
+                background: '#4573df',
               }}
             />
             Direct Answer Capsule / AI Overview Definition
@@ -1527,8 +1526,8 @@ export function ServicePricingBenchmarks({
     <section
       aria-labelledby="pricing-benchmarks-heading"
       style={{
-        width: 'min(1120px, calc(100% - 32px))',
-        margin: '3.5rem auto',
+        width: '100%',
+        margin: '3.5rem 0',
         padding: '2.25rem 1.75rem',
         borderRadius: 24,
         background: containerBg,
@@ -1618,7 +1617,6 @@ export function ServicePricingBenchmarks({
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 position: 'relative',
-                transform: isPopular ? 'scale(1.02)' : 'none',
                 transition: 'all 0.2s ease-in-out',
                 cursor: 'pointer',
               }}
@@ -1786,15 +1784,14 @@ export function ServicePricingBenchmarks({
                         ? '1px solid rgba(69, 115, 223, 0.4)'
                         : '1px solid rgba(69, 115, 223, 0.3)',
                     background: isPopular
-                      ? 'linear-gradient(135deg, #2563eb, #1d4ed8)'
+                      ? '#4573df'
                       : isDark
                         ? 'rgba(69, 115, 223, 0.12)'
                         : '#f1f5f9',
-                    color: isPopular ? '#ffffff' : isDark ? '#93c5fd' : '#1e40af',
+                    color: isPopular ? '#ffffff' : isDark ? '#7ba0ff' : '#2d4fa2',
                     fontWeight: 800,
                     fontSize: '0.92rem',
                     cursor: 'pointer',
-                    boxShadow: isPopular ? '0 8px 20px rgba(37, 99, 235, 0.3)' : 'none',
                     transition: 'all 0.15s ease',
                   }}
                 >
@@ -1907,28 +1904,26 @@ export function ServiceComparisonMatrix({ slug, theme }: { slug?: string; theme?
   const resolvedCopy = copyMap[resolvedSlug];
   const metrics = resolvedCopy?.comparisonMetrics || defaultComparisonMetrics;
 
-  const containerBg = isDark
-    ? 'linear-gradient(145deg, rgba(23, 28, 40, 0.96), rgba(30, 41, 59, 0.94))'
-    : 'linear-gradient(145deg, #ffffff, #f8fafc)';
+  const containerBg = isDark ? '#232830' : '#ffffff';
   const border = isDark
-    ? '1px solid rgba(123, 160, 255, 0.22)'
-    : '1px solid rgba(69, 115, 223, 0.18)';
-  const headingColor = isDark ? '#f8fafc' : '#0f172a';
+    ? '1px solid rgba(123, 160, 255, 0.18)'
+    : '1px solid rgba(69, 115, 223, 0.16)';
+  const headingColor = isDark ? '#f1f5f9' : '#111827';
   const textColor = isDark ? '#cbd5e1' : '#334155';
 
   return (
     <section
       aria-labelledby="comparison-matrix-heading"
       style={{
-        width: 'min(1120px, calc(100% - 32px))',
-        margin: '3.5rem auto',
+        width: '100%',
+        margin: '3.5rem 0',
         padding: '2.25rem 1.75rem',
         borderRadius: 24,
         background: containerBg,
         border,
         boxShadow: isDark
-          ? '0 24px 60px rgba(0, 0, 0, 0.3)'
-          : '0 20px 50px rgba(69, 115, 223, 0.1)',
+          ? '0 18px 44px rgba(0, 0, 0, 0.24)'
+          : '0 16px 38px rgba(15, 23, 42, 0.06)',
       }}
     >
       <div style={{ textAlign: 'center', maxWidth: 780, margin: '0 auto 2.25rem' }}>
