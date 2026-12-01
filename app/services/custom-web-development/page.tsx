@@ -1,171 +1,223 @@
 'use client';
-import React, { useMemo } from 'react';
-import { BsCheckCircleFill } from 'react-icons/bs';
-import {
-  FaAws,
-  FaCloud,
-  FaCode,
-  FaLifeRing,
-  FaPaintBrush,
-  FaPlug,
-  FaRocket,
-  FaSearch,
-  FaShieldAlt,
-} from 'react-icons/fa';
-// Import additional icons we'll need
-import { RiPriceTag3Fill, RiTeamFill, RiTimeFill } from 'react-icons/ri';
-import {
-  SiDocker,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiPostgresql,
-  SiReact,
-  SiSpringboot,
-  SiStripe,
-  SiTypescript,
-} from 'react-icons/si';
 
-import dynamic from 'next/dynamic';
+import React, { useState } from 'react';
+import {
+  FaArrowLeft,
+  FaArrowRight,
+  FaCheckCircle,
+  FaChevronRight,
+  FaEnvelope,
+} from 'react-icons/fa';
+
+import Image from 'next/image';
 import Link from 'next/link';
 
+import { SITE_SOCIAL, getCopyrightText } from '@/lib/constants';
+
+import { useTheme } from '@/context/ThemeContext';
+
+import { useCalendlyModal } from '@/components/CalendlyModal';
+import Footer from '@/components/Footer/Footer';
+import GmIcon from '@/components/Icon/sbicon';
+import NewNavBar from '@/components/NavBar_Desktop_Company/NewNavBar';
+import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
-import { useCalendlyModal } from '../../../components/CalendlyModal';
-import Footer from '../../../components/Footer/Footer';
-import GmIcon from '../../../components/Icon/sbicon';
-import NewNavBar from '../../../components/NavBar_Desktop_Company/NewNavBar';
-import NavBarMobile from '../../../components/NavBar_Mobile/NavBar-mobile';
-import { useTheme } from '../../../context/ThemeContext';
-import { useInViewAnimation } from '../../../hooks/useInViewAnimation';
-import {
-  ServiceAnswerCapsule,
-  ServiceComparisonMatrix,
-  ServiceConversionPanel,
-  ServiceDecisionGuide,
-  ServiceFAQs,
-  ServicePersonalizationPanel,
-  ServicePricingBenchmarks,
-  ServiceProofStrip,
-  ServiceUsabilityBlocks,
-} from '../ServiceDetailSections';
+import { EditorialFaqAccordion } from '../editorial/EditorialPrimitives';
+import edStyles from '../editorial/serviceEditorial.module.css';
 import servicePageCopy from '../servicePageCopy';
-import servicesData from '../servicesData';
-import commonStyles from './web-development-common.module.css';
-import darkStyles from './web-development-dark.module.css';
-import lightStyles from './web-development-light.module.css';
+import wfStyles from './custom-web-editorial.module.css';
 
-const LottiePlayer = dynamic(() => import('../../../components/LottiePlayer/LottiePlayer'), {
-  ssr: false,
-});
-// Clone the service object and override the techs array to remove 'AI' and 'Azure', and add other relevant technologies
-const service = {
-  ...servicesData.find((s) => s.slug === 'custom-web-development'),
-  title: 'Custom Web Development',
-  description:
-    'Robust, scalable, and secure web applications tailored to your business goals and user needs.',
-  techs: ['React', 'Next.js', 'Node.js', 'Spring Boot', 'AWS', 'Docker'],
-};
 const serviceCopy = servicePageCopy['custom-web-development'];
 
-const engagementModels = [
+const workflowStages = [
   {
-    title: 'Fixed Price',
-    icon: <RiPriceTag3Fill size={40} />,
-    benefits: ['Defined Project Scope', 'Predictable Budget', 'Milestone-Based Billing'],
-    color: '#2d4fa2',
-    isPopular: false,
+    id: 'intake',
+    short: '1. Intake',
+    title: 'Structured Request & Client Onboarding',
+    desc: 'Forms, bookings, and inquiries route directly into a unified database with validation and role-based assignment—replacing scattered emails and spreadsheets.',
+    tags: ['Role-Based Access', 'Validation Rules', 'Instant Routing'],
   },
   {
-    title: 'Dedicated Team',
-    icon: <RiTeamFill size={40} />,
-    benefits: ['Scalable Team Extension', 'Direct Expert Access', 'Seamless Integration'],
-    color: '#4573df',
-    isPopular: true,
+    id: 'operations',
+    short: '2. Operations',
+    title: 'Daily Workflow & Status Tracking',
+    desc: 'Teams work from one live queue with custom statuses, internal notes, audit logs, and automated notifications tailored to your actual operating rules.',
+    tags: ['Audit Trail', 'Custom Statuses', 'Staff Queues'],
   },
   {
-    title: 'Time & Material',
-    icon: <RiTimeFill size={40} />,
-    benefits: ['Flexible Scope', 'Agile Development', 'Pay-as-you-go'],
-    color: '#ff9800',
-    isPopular: false,
+    id: 'approvals',
+    short: '3. Billing',
+    title: 'Approvals, Invoicing & External APIs',
+    desc: 'Trigger invoices, payment links, webhooks, or ERP/CRM updates automatically when milestones are approved—eliminating manual re-entry.',
+    tags: ['Stripe / Payments', 'REST & Webhooks', 'CRM Sync'],
+  },
+  {
+    id: 'reporting',
+    short: '4. Reporting',
+    title: 'Real-Time Operational Visibility',
+    desc: 'Leadership sees bottlenecks, turnaround times, and revenue metrics in real time without waiting for Friday afternoon spreadsheet exports.',
+    tags: ['PostgreSQL Views', 'CSV / PDF Export', 'Live Metrics'],
   },
 ];
 
-const processSteps = [
+const painPoints = [
   {
-    title: 'Requirement Analysis',
-    desc: 'Define goals & features.',
-    icon: <FaSearch color="#4573df" size={36} title="Requirement Analysis" />,
+    title: 'Spreadsheet and email workarounds',
+    desc: 'Critical approvals, client records, and inventory live across disconnected tabs and chat threads, creating errors as volume grows.',
   },
   {
-    title: 'UI/UX Design',
-    desc: 'Wireframes & prototypes.',
-    icon: <FaPaintBrush color="#4573df" size={36} title="UI/UX Design" />,
+    title: 'Off-the-shelf tools that force compromises',
+    desc: 'Generic SaaS subscriptions charge per seat while forcing your staff to adapt their daily process to rigid templates.',
   },
   {
-    title: 'Development & Testing',
-    desc: 'Build & QA.',
-    icon: <FaCode color="#4573df" size={36} title="Development & Testing" />,
+    title: 'Manual re-entry between systems',
+    desc: 'Teams copy the same customer or order data across booking tools, CRMs, and accounting software every day.',
+  },
+];
+
+const capabilities = [
+  {
+    id: 'portals',
+    label: 'Operations Portals',
+    tag: 'Internal Systems',
+    title: 'Custom Operations & Admin Portals',
+    desc: 'Centralize multi-team workflows, approvals, records, and role-based permissions in a single fast web application built around your business rules.',
+    deliverables: [
+      'Role-based access control (RBAC)',
+      'Custom queues & status pipelines',
+      'Audit logs & activity history',
+      'Document uploads & PDF generation',
+    ],
   },
   {
-    title: 'Deployment & Launch',
-    desc: 'Go live!',
-    icon: <FaRocket color="#4573df" size={36} title="Deployment & Launch" />,
+    id: 'booking',
+    label: 'Client & Booking Platforms',
+    tag: 'Customer-Facing',
+    title: 'Booking, Intake & Client Portals',
+    desc: 'Give customers a branded self-service experience for scheduling, onboarding, status tracking, and payments—connected directly to your back office.',
+    deliverables: [
+      'Self-service client dashboards',
+      'Scheduling & reminder workflows',
+      'Secure authentication & profiles',
+      'Mobile-responsive Next.js UI',
+    ],
   },
   {
-    title: 'Maintenance & Growth',
-    desc: 'Support & optimize.',
-    icon: <FaLifeRing color="#4573df" size={36} title="Maintenance & Growth" />,
+    id: 'crm',
+    label: 'Custom CRMs & ERP Modules',
+    tag: 'Data Architecture',
+    title: 'Tailored CRMs & Business Databases',
+    desc: 'Replace bloated spreadsheets with relational PostgreSQL schemas, fast search, custom reporting, and zero per-seat licensing lock-in.',
+    deliverables: [
+      'Relational PostgreSQL / Drizzle schema',
+      'Advanced filtering & CSV/Excel export',
+      'Automated follow-up & task triggers',
+      '100% source code & data ownership',
+    ],
+  },
+  {
+    id: 'integrations',
+    label: 'API & Legacy Integrations',
+    tag: 'Connected Stack',
+    title: 'Third-Party APIs & System Sync',
+    desc: 'Connect payment gateways, accounting tools, WhatsApp/email providers, and legacy databases into one reliable source of truth.',
+    deliverables: [
+      'Stripe & local payment gateways',
+      'Webhook & REST/GraphQL pipelines',
+      'Legacy data migration & cleanup',
+      'Automated error monitoring & retries',
+    ],
+  },
+];
+
+const realProjects = [
+  {
+    slug: 'aesthetics-clinic-platform',
+    category: 'Healthcare Operations Platform',
+    title: 'The Aesthetics Place — Full-Stack Clinic Platform',
+    summary:
+      'Custom appointment booking, patient records, treatment tracking, and staff management portal built to replace fragmented manual scheduling.',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Role-Based Portal'],
+    image: '/images/aesthetics-clinic.png',
+    href: '/projects/aesthetics-clinic-platform',
+  },
+  {
+    slug: 'campusaxis-university-portal',
+    category: 'High-Traffic Student Portal',
+    title: 'CampusAxis — Student & Academic Platform',
+    summary:
+      'Full-stack university portal serving thousands of students with GPA calculators, past-paper repositories, faculty directories, and admin moderation.',
+    stack: ['Next.js', 'React', 'Relational DB', 'Admin Moderation'],
+    image: '/images/campusaxis.png',
+    href: '/projects/campusaxis-university-portal',
+  },
+  {
+    slug: 'wajdan-growth-system-website',
+    category: 'Conversion & Booking System',
+    title: 'Wajdan Digital Alchemy — Growth System Platform',
+    summary:
+      'Conversion-focused web platform with structured offer architecture, interactive audit booking flows, and Core Web Vitals optimization.',
+    stack: ['Next.js', 'React', 'Booking Flow', 'Technical SEO'],
+    image: '/images/wajdan.png',
+    href: '/projects/wajdan-growth-system-website',
+  },
+];
+
+const deliverySteps = [
+  {
+    num: '01',
+    title: 'Workflow Mapping & Architecture',
+    desc: 'We map your exact operational bottlenecks, user roles, and data model before writing production code.',
+  },
+  {
+    num: '02',
+    title: 'Weekly Working Builds',
+    desc: 'You review real deployed progress every week on staging—no months-long black-box agency delays.',
+  },
+  {
+    num: '03',
+    title: 'Launch & Full Ownership',
+    desc: 'Production deployment, team onboarding, documentation, and 100% source code and repository transfer.',
   },
 ];
 
 const faqs = [
   {
-    q: 'Can you migrate our legacy app?',
-    a: 'Yes, we specialize in modernizing legacy applications with minimal disruption to your business operations.',
+    q: 'Can you migrate or modernize our legacy app or spreadsheets?',
+    a: 'Yes. We audit your existing data, design a clean relational database schema, migrate historical records safely, and ship the new platform without disrupting daily operations.',
   },
   {
-    q: 'Do you offer post-launch support?',
-    a: 'Yes, we provide comprehensive maintenance, monitoring, and enhancement support after launch.',
+    q: 'Do we own 100% of the source code and intellectual property?',
+    a: 'Yes. Every custom software engagement includes full source code, Git repository, and IP ownership transferred directly to your organization with zero vendor lock-in.',
   },
   {
-    q: 'How do you ensure web app security?',
-    a: 'We implement industry-standard security practices, regular security audits, and follow OWASP guidelines.',
+    q: 'What does a typical timeline look like?',
+    a: 'Starter platforms ship in 2–3 weeks, full multi-role business platforms in 4–8 weeks, and complex enterprise systems in 6–10 weeks—with weekly staging builds throughout.',
   },
   {
-    q: 'What is the typical timeline?',
-    a: 'Web projects typically take 8-16 weeks, depending on complexity and requirements.',
+    q: 'Do you provide post-launch support and maintenance?',
+    a: 'Yes. Every build includes a post-launch engineering warranty, documentation, and optional ongoing maintenance or feature-iteration retainers.',
   },
 ];
 
-// Features/deliverables with icons
-const features = [
-  { icon: <FaCode color="#4573df" size={36} title="Custom Web Apps" />, label: 'Custom Web Apps' },
-  { icon: <FaPaintBrush color="#4573df" size={36} title="UI/UX Design" />, label: 'UI/UX Design' },
-  {
-    icon: <FaCloud color="#4573df" size={36} title="Cloud Deployment" />,
-    label: 'Cloud Deployment',
-  },
-  {
-    icon: <FaShieldAlt color="#4573df" size={36} title="Security Best Practices" />,
-    label: 'Security Best Practices',
-  },
-  {
-    icon: <FaPlug color="#4573df" size={36} title="API Integrations" />,
-    label: 'API Integrations',
-  },
-];
-
-export default function WebDevelopmentDetailPage() {
+export default function CustomWebDevelopmentPage() {
   const { theme } = useTheme();
-  const themeStyles = useMemo(() => (theme === 'dark' ? darkStyles : lightStyles), [theme]);
-  useInViewAnimation();
   const [openCalendly, calendlyModalElement] = useCalendlyModal();
-  if (!service) return null;
+  const [activeWf, setActiveWf] = useState(0);
+  const [activeCap, setActiveCap] = useState(0);
+  const [activeProject, setActiveProject] = useState(0);
+
+  const { linkedinUrl, instagramUrl, githubUrl } = SITE_SOCIAL;
+  const copyrightText = getCopyrightText();
+  const themeClass = theme === 'dark' ? edStyles.dark : edStyles.light;
+
+  const currentWf = workflowStages[activeWf];
+  const currentCap = capabilities[activeCap];
+  const currentProject = realProjects[activeProject];
 
   return (
-    <div className={`${commonStyles.aiMLBoxSizingAll} ${themeStyles.main}`}>
-      {/* NavBars */}
+    <div className={`${edStyles.pageRoot} ${themeClass}`}>
       <div
         className="desktop-navbar-wrapper"
         style={{ width: '100%', position: 'sticky', top: 0, zIndex: 2100 }}
@@ -180,444 +232,345 @@ export default function WebDevelopmentDetailPage() {
       </div>
       <GmIcon />
 
-      <main
-        id="main-content"
-        className={commonStyles.mainContent}
-        aria-label="Custom Web Development Service Detail"
-        style={{
-          maxWidth: '1440px',
-          margin: '0 auto',
-          padding: '88px 24px 64px',
-        }}
-      >
-        {/* Soft background shapes for extra depth */}
-        <div className={commonStyles.bgShapeLeft} aria-hidden="true" />
-        <div className={commonStyles.bgShapeRight} aria-hidden="true" />
-
-        {/* Breadcrumbs for Navigation & SEO */}
-        <Breadcrumbs theme={theme as 'light' | 'dark'} />
-
-        {/* Hero Section - Full-width gradient, Lottie/SVG, CTA */}
+      <main id="main-content" aria-label="Custom Software Development">
+        {/* 1. Editorial Hero + Interactive Connected Workflow Demo */}
         <section
-          className={`${commonStyles.heroSection} ${themeStyles.heroSection} service-hero-gradient`}
-          data-animate="fade-in"
-          aria-labelledby="hero-title"
+          className={`${edStyles.heroBand} ${edStyles.heroTexture}`}
+          aria-labelledby="custom-sw-hero-title"
         >
-          <div
-            className={`${commonStyles.heroOverlay} ${themeStyles.heroOverlay}`}
-            aria-hidden="true"
-          />
-          <div
-            className={`${commonStyles.heroBlurCircle} ${themeStyles.heroBlurCircle}`}
-            aria-hidden="true"
-          />
-          <div className={commonStyles.heroContent}>
-            <div className={commonStyles.heroTextBlock}>
-              <h1 id="hero-title" className={`${commonStyles.heroTitle} ${themeStyles.heroTitle}`}>
-                <span className={commonStyles.gradientText}>{serviceCopy.mainSalesPitch}</span>
-              </h1>
-              <p
-                className={`${commonStyles.heroDesc} ${themeStyles.heroDesc}`}
-                data-animate="typewriter"
+          <div className={edStyles.inner}>
+            <div className={edStyles.breadcrumbRow}>
+              <Breadcrumbs theme={theme as 'light' | 'dark'} />
+            </div>
+
+            <div className={edStyles.heroGrid}>
+              <div>
+                <span className={edStyles.kicker}>CUSTOM SOFTWARE DEVELOPMENT</span>
+                <h1 id="custom-sw-hero-title" className={edStyles.heroH1}>
+                  Your software should{' '}
+                  <span className={edStyles.heroHighlight}>fit your business,</span> not force it to
+                  adjust.
+                </h1>
+                <p className={edStyles.heroLead}>
+                  We build custom portals, internal operations platforms, CRMs, and booking systems
+                  around your real workflows—with Next.js, TypeScript, and PostgreSQL.
+                </p>
+                <div className={edStyles.actionRow}>
+                  <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
+                    {serviceCopy.primaryCta} <span aria-hidden="true">→</span>
+                  </button>
+                  <a href="#capabilities-explorer" className={edStyles.secondaryBtn}>
+                    Explore Capabilities <span aria-hidden="true">↓</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Service-specific visual: Interactive Connected Business Workflow */}
+              <div
+                className={wfStyles.workflowWidget}
+                aria-label="Interactive connected business workflow demonstration"
               >
-                {serviceCopy.supportingLine}
+                <div className={wfStyles.workflowHeader}>
+                  <span className={wfStyles.workflowTitle}>Connected Business Workflow</span>
+                  <span className={wfStyles.workflowBadge}>Interactive Demo</span>
+                </div>
+
+                <div className={wfStyles.workflowSteps} role="tablist" aria-label="Workflow stages">
+                  {workflowStages.map((stage, idx) => {
+                    const isActive = activeWf === idx;
+                    return (
+                      <button
+                        key={stage.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveWf(idx)}
+                        className={`${wfStyles.workflowStepBtn} ${
+                          isActive ? wfStyles.workflowStepActive : ''
+                        }`}
+                      >
+                        {stage.short}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className={wfStyles.workflowDetail} role="tabpanel">
+                  <h2 className={wfStyles.workflowDetailTitle}>{currentWf.title}</h2>
+                  <p className={wfStyles.workflowDetailDesc}>{currentWf.desc}</p>
+                  <div className={wfStyles.workflowMetaRow}>
+                    {currentWf.tags.map((tag) => (
+                      <span key={tag} className={wfStyles.workflowMetaPill}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Recognizable Customer Problem (Asymmetric Editorial Band) */}
+        <section className={edStyles.bandContrast} aria-labelledby="problem-heading">
+          <div className={edStyles.inner}>
+            <div className={edStyles.splitAsymmetric}>
+              <div>
+                <span className={edStyles.kicker}>THE OPERATIONAL BOTTLENECK</span>
+                <h2 id="problem-heading" className={edStyles.sectionH2}>
+                  Why off-the-shelf tools break down as you scale.
+                </h2>
+                <p className={edStyles.sectionLead}>
+                  Most growing teams outgrow spreadsheets and generic SaaS tools long before they
+                  realize how many hours are lost to manual workarounds.
+                </p>
+              </div>
+
+              <div className={edStyles.narrativeList}>
+                {painPoints.map((pt) => (
+                  <div key={pt.title} className={edStyles.narrativeRow}>
+                    <h3 className={edStyles.narrativeTitle}>{pt.title}</h3>
+                    <p className={edStyles.narrativeDesc}>{pt.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Interactive Capability Explorer */}
+        <section
+          id="capabilities-explorer"
+          className={edStyles.bandOpen}
+          aria-labelledby="explorer-heading"
+        >
+          <div className={edStyles.inner}>
+            <div className={edStyles.sectionHeader}>
+              <span className={edStyles.kicker}>CAPABILITIES</span>
+              <h2 id="explorer-heading" className={edStyles.sectionH2}>
+                Built around your daily operations.
+              </h2>
+              <p className={edStyles.sectionLead}>
+                Select a system layer to inspect what we design, build, and hand over.
               </p>
-              <div className={commonStyles.heroCTAWrapper}>
-                <button
-                  type="button"
-                  className={commonStyles.ctaBtn}
-                  data-animate="cta-bounce"
-                  aria-label="Build a Better Website"
-                  onClick={openCalendly}
-                >
-                  {serviceCopy.primaryCta}
-                  <span className={commonStyles.ctaBtnArrow} aria-hidden="true">
-                    →
-                  </span>
-                </button>
-              </div>
             </div>
-            <div className={commonStyles.heroImageBlock} aria-hidden="true">
-              <div className={commonStyles.heroImageCard} data-animate="float">
-                {/* Web coding Lottie - code editor animation for custom web development */}
-                <LottiePlayer
-                  src="/lottie/web-coding.json"
-                  loop
-                  style={{ width: '100%', height: '100%', minWidth: '180px', minHeight: '180px' }}
-                  ariaLabel="Animated code editor illustration for custom web development"
-                />
-                <div className={commonStyles.heroImageDot} />
-                <div className={commonStyles.heroImageSparkles}>
-                  {[...Array(3)].map((_, i) => (
-                    <div
-                      key={i}
-                      className={commonStyles.sparkle}
-                      style={{ animationDelay: `${i * 0.2}s` }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        <ServiceProofStrip proof={serviceCopy.proofMicroLine} theme={theme} />
-        <ServicePersonalizationPanel
-          currentSlug="custom-web-development"
-          currentTitle={service.title!}
-          primaryCta={serviceCopy.primaryCta}
-          onConsultationClick={openCalendly}
-          theme={theme}
-        />
-        <ServiceAnswerCapsule copy={serviceCopy} slug="custom-web-development" theme={theme} />
-
-        {/* Service Overview - Side-by-side layout */}
-        {/* Section divider */}
-        <div className={`${commonStyles.sectionDivider} ${themeStyles.sectionDivider}`} />
-        <section
-          className={`${commonStyles.overviewSection} ${themeStyles.overviewSection}`}
-          data-animate="slide-left"
-        >
-          <div className={commonStyles.overviewTextBlock}>
-            <h2 className={`${commonStyles.overviewTitle} ${themeStyles.overviewTitle}`}>
-              Overview
-            </h2>
-            <p className={`${commonStyles.overviewDesc} ${themeStyles.overviewDesc}`}>
-              We build high-performance web applications using modern frameworks like React,
-              Next.js, and Node.js. From enterprise portals to e-commerce platforms, our full-stack
-              team delivers SEO-optimized, accessible, and scalable solutions with security baked in
-              from day one.
-            </p>
-          </div>
-          <div className={commonStyles.overviewImageBlock}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/icons/icon-code-editor.png"
-              alt="Custom web development"
-              className={`${commonStyles.overviewImage} ${themeStyles.overviewImage}`}
-              data-animate="fade-in"
-              style={{
-                width: 200,
-                height: 200,
-                objectFit: 'contain',
-                filter: 'drop-shadow(0 16px 40px rgba(69,115,223,0.22))',
-              }}
-            />
-          </div>
-        </section>
-
-        <ServiceUsabilityBlocks copy={serviceCopy} theme={theme} />
-
-        {/* Why It Matters - Animated counters, impact */}
-        {/* Section divider */}
-        <div className={`${commonStyles.sectionDivider} ${themeStyles.sectionDivider}`} />
-        <section
-          className={`${commonStyles.whySection} ${themeStyles.whySection}`}
-          data-animate="fade-in"
-        >
-          <h2 className={`${commonStyles.whyTitle} ${themeStyles.whyTitle}`}>Why This Matters</h2>
-          <div className={commonStyles.whyStatsRow}>
-            <div className={`${commonStyles.whyStatCard} ${themeStyles.whyStatCard}`}>
-              <span data-animate="countup" data-value="85">
-                85%
-              </span>
-              <div className={`${commonStyles.whyStatDesc} ${themeStyles.whyStatDesc}`}>
-                of customers judge businesses by their websites
-              </div>
-            </div>
-            <div className={`${commonStyles.whyStatCard} ${themeStyles.whyStatCard}`}>
-              <span>100%</span>
-              <div className={`${commonStyles.whyStatDesc} ${themeStyles.whyStatDesc}`}>
-                source code &amp; IP ownership from day one
-              </div>
-            </div>
-          </div>
-          {/* Supporting illustration */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2.5rem' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/icons/icon-global-web.png"
-              alt="Global web - worldwide reach through web development"
-              width={140}
-              height={140}
-              loading="lazy"
-              style={{
-                objectFit: 'contain',
-                filter: 'drop-shadow(0 12px 32px rgba(69,115,223,0.24))',
-                opacity: 0.9,
-              }}
-            />
-          </div>
-        </section>
-
-        {/* Process Stepper - Timeline ready for animation */}
-        {/* Section divider */}
-        <div className={`${commonStyles.sectionDivider} ${themeStyles.sectionDivider}`} />
-        <section
-          className={`${commonStyles.processSection} ${themeStyles.processSection}`}
-          data-animate="timeline"
-        >
-          <h2 className={`${commonStyles.processTitle} ${themeStyles.processTitle}`}>
-            Our Process
-          </h2>
-          <div className={commonStyles.processStepsRow}>
-            {processSteps.map((step, idx) => (
-              <div key={idx} className={commonStyles.processStepCard}>
-                <div className={`${commonStyles.processStepIcon} ${themeStyles.processStepIcon}`}>
-                  {step.icon}
-                </div>
-                <div className={`${commonStyles.processStepTitle} ${themeStyles.processStepTitle}`}>
-                  {step.title}
-                </div>
-                <div className={`${commonStyles.processStepDesc} ${themeStyles.processStepDesc}`}>
-                  {step.desc}
-                </div>
-                {idx < processSteps.length - 1 && (
-                  <div
-                    className={`${commonStyles.processStepConnector} ${themeStyles.processStepConnector}`}
-                  />
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Features as Cards - Deliverables Grid */}
-        {/* Section divider */}
-        <div className={`${commonStyles.sectionDivider} ${themeStyles.sectionDivider}`} />
-        <section
-          className={`${commonStyles.featuresSection} ${themeStyles.featuresSection}`}
-          data-animate="stagger-fade"
-        >
-          <h2 className={`${commonStyles.featuresTitle} ${themeStyles.featuresTitle}`}>
-            What We Build
-          </h2>
-          <div className={commonStyles.featuresRow}>
-            {features.map((f, i) => (
-              <div
-                key={i}
-                className={`${commonStyles.featureCard} ${themeStyles.featureCard}`}
-                data-animate="fade-in"
-              >
-                {f.icon}
-                {f.label}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Technologies as Logo Cloud */}
-        {/* Section divider */}
-        <div className={`${commonStyles.sectionDivider} ${themeStyles.sectionDivider}`} />
-        <section
-          className={`${commonStyles.techSection} ${themeStyles.techSection}`}
-          data-animate="logo-cloud"
-        >
-          <h2 className={`${commonStyles.techTitle} ${themeStyles.techTitle}`}>Technologies</h2>
-          <div className={commonStyles.techRow}>
-            {service.techs.map((t, i) => {
-              let Icon = null;
-              let color = undefined;
-              switch (t.toLowerCase()) {
-                case 'react':
-                  Icon = SiReact;
-                  color = '#61DAFB';
-                  break;
-                case 'next.js':
-                  Icon = SiNextdotjs;
-                  color = '#000000';
-                  break;
-                case 'node.js':
-                  Icon = SiNodedotjs;
-                  color = '#339933';
-                  break;
-                case 'spring boot':
-                  Icon = SiSpringboot;
-                  color = '#6DB33F';
-                  break;
-                case 'aws':
-                  Icon = FaAws;
-                  color = '#FF9900';
-                  break;
-                case 'docker':
-                  Icon = SiDocker;
-                  color = '#2496ED';
-                  break;
-                case 'typescript':
-                  Icon = SiTypescript;
-                  color = '#3178C6';
-                  break;
-                case 'postgresql':
-                  Icon = SiPostgresql;
-                  color = '#336791';
-                  break;
-                case 'stripe':
-                  Icon = SiStripe;
-                  color = '#635BFF';
-                  break;
-                default:
-                  Icon = null;
-                  color = undefined;
-              }
-              return (
-                <span
-                  key={i}
-                  className={`${commonStyles.techCard} ${themeStyles.techCard}`}
-                  data-animate="scale-on-hover"
-                >
-                  {Icon ? (
-                    <Icon size={40} style={{ marginRight: 12 }} title={t} color={color} />
-                  ) : (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={`/meta/${
-                        t.toLowerCase().replace(/\s/g, '') === 'azureai' ||
-                        t.toLowerCase().replace(/\s/g, '') === 'azure' ||
-                        t.toLowerCase().replace(/\s/g, '') === 'microsoftazure'
-                          ? 'AzureAI.png'
-                          : `${t.replace(/\s/g, '')}.png`
-                      }`}
-                      alt={t}
-                      style={{ width: 40, height: 40, marginRight: 12 }}
-                    />
-                  )}
-                  {t}
-                </span>
-              );
-            })}
-          </div>
-        </section>
-        <ServicePricingBenchmarks
-          slug="custom-web-development"
-          theme={theme}
-          onConsultationClick={openCalendly}
-        />
-        <ServiceComparisonMatrix slug="custom-web-development" theme={theme} />
-        <ServiceConversionPanel
-          copy={serviceCopy}
-          primaryCta={serviceCopy.primaryCta}
-          onConsultationClick={openCalendly}
-          theme={theme}
-        />
-        <ServiceDecisionGuide copy={serviceCopy} theme={theme} />
-
-        {/* How We Work Section */}
-        {/* Section divider */}
-        <div className={`${commonStyles.sectionDivider} ${themeStyles.sectionDivider}`} />
-        <section
-          className={`${commonStyles.howSection} ${themeStyles.howSection}`}
-          aria-labelledby="how-we-work-title"
-        >
-          <h2 id="how-we-work-title" className={`${commonStyles.howTitle} ${themeStyles.howTitle}`}>
-            How We Work
-          </h2>
-          <div className={`${commonStyles.howDesc} ${themeStyles.howDesc}`}>
-            Choose the working model that fits your budget, speed, and level of product direction.
-          </div>
-          <div className={commonStyles.howGrid}>
-            {engagementModels.map((model) => (
-              <div
-                key={model.title}
-                className={`${commonStyles.howCard} ${themeStyles.howCard}`}
-                data-popular={model.isPopular ? 'true' : undefined}
-              >
-                {model.isPopular && <div className={commonStyles.popularBadge}>Most Popular</div>}
-                <div
-                  className={`${commonStyles.iconWrapper} ${themeStyles.iconWrapper}`}
-                  style={{ color: '#4573df' }}
-                >
-                  {model.icon}
-                </div>
-                <h3>{model.title}</h3>
-                <div className={commonStyles.benefitsList}>
-                  {model.benefits.map((benefit, idx) => (
-                    <div
-                      key={idx}
-                      className={`${commonStyles.benefitItem} ${themeStyles.benefitItem}`}
+            <div className={edStyles.explorerGrid}>
+              <div className={edStyles.tabList} role="tablist" aria-label="Platform capabilities">
+                {capabilities.map((cap, idx) => {
+                  const isActive = activeCap === idx;
+                  return (
+                    <button
+                      key={cap.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveCap(idx)}
+                      className={`${edStyles.tabBtn} ${isActive ? edStyles.tabBtnActive : ''}`}
                     >
-                      <BsCheckCircleFill size={16} style={{ color: '#4573df', flexShrink: 0 }} />
-                      <span>{benefit}</span>
-                    </div>
-                  ))}
-                </div>
+                      <span>{cap.label}</span>
+                      <FaChevronRight size={13} aria-hidden="true" />
+                    </button>
+                  );
+                })}
               </div>
-            ))}
+
+              <div className={edStyles.explorerStage} role="tabpanel">
+                <span className={edStyles.stageTag}>{currentCap.tag}</span>
+                <h3 className={edStyles.stageTitle}>{currentCap.title}</h3>
+                <p className={edStyles.stageDesc}>{currentCap.desc}</p>
+                <ul className={edStyles.checkList}>
+                  {currentCap.deliverables.map((item) => (
+                    <li key={item}>
+                      <FaCheckCircle size={15} className={edStyles.checkIcon} aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* FAQs */}
-        {/* Section divider */}
-        <div className={`${commonStyles.sectionDivider} ${themeStyles.sectionDivider}`} />
-        <div className={commonStyles.faqSection}>
-          <ServiceFAQs faqs={faqs} theme={theme} />
-        </div>
+        {/* 4. Real Megicode Project Showcase */}
+        <section className={edStyles.bandContrast} aria-labelledby="projects-showcase-heading">
+          <div className={edStyles.inner}>
+            <div className={edStyles.sectionHeader}>
+              <span className={edStyles.kicker}>SHIPPED PLATFORMS</span>
+              <h2 id="projects-showcase-heading" className={edStyles.sectionH2}>
+                Real systems we have designed and delivered.
+              </h2>
+            </div>
 
-        {/* CTA - Full-width colored strip */}
-        {/* Section divider */}
-        <div className={`${commonStyles.sectionDivider} ${themeStyles.sectionDivider}`} />
-        <section
-          className={`${commonStyles.ctaSection} ${themeStyles.ctaSection}`}
-          data-animate="cta-strip"
-        >
-          {/* Glassmorphism overlay */}
-          <div className={`${commonStyles.ctaOverlay} ${themeStyles.ctaOverlay}`} />
-          <button
-            type="button"
-            className={`${commonStyles.ctaBtnMain} ${themeStyles.ctaBtnMain}`}
-            data-animate="cta-bounce"
-            onClick={openCalendly}
-            aria-label={serviceCopy.primaryCta}
-          >
-            <FaCode className={commonStyles.ctaBtnIcon} title="Web Development Consultant" />
-            {serviceCopy.primaryCta}
-          </button>
-          <div className={`${commonStyles.ctaDesc} ${themeStyles.ctaDesc}`}>
-            {serviceCopy.abVariant}
+            <div className={edStyles.showcaseStage}>
+              <div>
+                <span className={edStyles.stageTag}>{currentProject.category}</span>
+                <h3 className={edStyles.stageTitle}>{currentProject.title}</h3>
+                <p className={edStyles.stageDesc}>{currentProject.summary}</p>
+                <div className={wfStyles.workflowMetaRow} style={{ marginBottom: 24 }}>
+                  {currentProject.stack.map((tech) => (
+                    <span key={tech} className={wfStyles.workflowMetaPill}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className={edStyles.actionRow}>
+                  <Link href={currentProject.href} className={edStyles.secondaryBtn}>
+                    Read Case Study <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+
+                <div className={edStyles.carouselControls}>
+                  <button
+                    type="button"
+                    aria-label="Previous shipped project"
+                    className={edStyles.carouselBtn}
+                    onClick={() =>
+                      setActiveProject(
+                        (prev) => (prev - 1 + realProjects.length) % realProjects.length
+                      )
+                    }
+                  >
+                    <FaArrowLeft size={14} aria-hidden="true" />
+                  </button>
+                  <span style={{ fontSize: '0.88rem', color: 'var(--ed-text-muted)' }}>
+                    {activeProject + 1} / {realProjects.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Next shipped project"
+                    className={edStyles.carouselBtn}
+                    onClick={() => setActiveProject((prev) => (prev + 1) % realProjects.length)}
+                  >
+                    <FaArrowRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className={edStyles.showcaseMediaWrap}>
+                <Image
+                  src={currentProject.image}
+                  alt={currentProject.title}
+                  width={900}
+                  height={560}
+                  className={edStyles.showcaseImg}
+                />
+              </div>
+            </div>
           </div>
-          <a
-            href="/contact"
-            className={`${commonStyles.ctaDesc} ${themeStyles.ctaDesc}`}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginTop: 14,
-              marginRight: 10,
-              padding: '0.75rem 1.15rem',
-              borderRadius: 999,
-              border: '1px solid rgba(255,255,255,0.42)',
-              background: 'rgba(255,255,255,0.12)',
-              color: '#ffffff',
-              textDecoration: 'none',
-              fontSize: '0.95rem',
-              fontWeight: 800,
-            }}
-          >
-            Send Project Details
-          </a>
-          <Link
-            href="/projects"
-            className={`${commonStyles.ctaDesc} ${themeStyles.ctaDesc}`}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginTop: 14,
-              padding: '0.75rem 1.15rem',
-              borderRadius: 999,
-              background: 'rgba(255,255,255,0.92)',
-              color: '#2d4fa2',
-              textDecoration: 'none',
-              fontSize: '0.95rem',
-              fontWeight: 800,
-            }}
-          >
-            View Case Studies
-          </Link>
+        </section>
+
+        {/* 5. Concise Delivery Process & Engagement Options */}
+        <section className={edStyles.bandOpen} aria-labelledby="delivery-engagement-heading">
+          <div className={edStyles.inner}>
+            <div className={edStyles.sectionHeader}>
+              <span className={edStyles.kicker}>HOW WE DELIVER</span>
+              <h2 id="delivery-engagement-heading" className={edStyles.sectionH2}>
+                Transparent scope, weekly builds, full code ownership.
+              </h2>
+            </div>
+
+            <div className={edStyles.processRail} style={{ marginBottom: 64 }}>
+              {deliverySteps.map((step) => (
+                <div key={step.num} className={edStyles.processItem}>
+                  <span className={edStyles.processNum}>STEP {step.num}</span>
+                  <h3 className={edStyles.processTitle}>{step.title}</h3>
+                  <p className={edStyles.processDesc}>{step.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className={edStyles.engagementStack}>
+              {serviceCopy.pricingTiers.map((tier) => (
+                <div
+                  key={tier.name}
+                  className={`${edStyles.engagementBand} ${
+                    tier.isPopular ? edStyles.engagementBandFeatured : ''
+                  }`}
+                >
+                  <div>
+                    <span className={edStyles.stageTag}>
+                      {tier.timeline}
+                      {tier.isPopular ? ' · Most Common' : ''}
+                    </span>
+                    <h3 className={edStyles.engagementTitle}>
+                      {tier.name} — {tier.price}
+                    </h3>
+                    <p className={edStyles.engagementDesc}>{tier.description}</p>
+                  </div>
+
+                  <ul className={edStyles.checkList}>
+                    {tier.deliverables.slice(0, 4).map((deliv) => (
+                      <li key={deliv}>
+                        <FaCheckCircle
+                          size={14}
+                          className={edStyles.checkIcon}
+                          aria-hidden="true"
+                        />
+                        <span>{deliv}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
+                    {tier.ctaText || 'Discuss Scope'} →
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Divider-Only FAQs */}
+        <EditorialFaqAccordion
+          eyebrow="FREQUENTLY ASKED QUESTIONS"
+          heading="Practical answers before we scope."
+          faqs={faqs}
+        />
+
+        {/* 7. Final Conversion Band */}
+        <section className={edStyles.ctaBand} aria-labelledby="custom-sw-cta-heading">
+          <div className={edStyles.inner}>
+            <div className={edStyles.ctaSplit}>
+              <div style={{ maxWidth: 640 }}>
+                <span className={edStyles.kicker}>START YOUR BUILD</span>
+                <h2 id="custom-sw-cta-heading" className={edStyles.sectionH2}>
+                  Ready to replace manual workarounds with software that fits?
+                </h2>
+                <p className={edStyles.sectionLead}>
+                  Book a 30-minute architecture call or send your requirements for a fixed-scope
+                  milestone proposal.
+                </p>
+                <a href="mailto:contact@megicode.com" className={edStyles.directEmail}>
+                  <FaEnvelope size={15} aria-hidden="true" />
+                  <span>contact@megicode.com</span>
+                </a>
+              </div>
+
+              <div className={edStyles.actionRow}>
+                <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
+                  Book Free Consultation →
+                </button>
+                <Link
+                  href="/contact?service=custom-web-development"
+                  className={edStyles.secondaryBtn}
+                >
+                  Send Requirements →
+                </Link>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
+
+      <Footer
+        linkedinUrl={linkedinUrl}
+        instagramUrl={instagramUrl}
+        githubUrl={githubUrl}
+        copyrightText={copyrightText}
+      />
       {calendlyModalElement}
-      <Footer />
     </div>
   );
 }

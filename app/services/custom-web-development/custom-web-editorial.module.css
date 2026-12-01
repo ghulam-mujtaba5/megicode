@@ -1,0 +1,120 @@
+/* Service-specific interactive Connected Business Workflow widget */
+.workflowWidget {
+  background: var(--ed-bg-alt);
+  border: 1px solid var(--ed-border-strong);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.workflowHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ed-border);
+  margin-bottom: 18px;
+}
+
+.workflowTitle {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ed-accent);
+}
+
+.workflowBadge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(69, 115, 223, 0.14);
+  color: var(--ed-accent);
+}
+
+.workflowSteps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.workflowStepBtn {
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--ed-text-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.workflowStepBtn:hover {
+  color: var(--ed-text);
+  border-color: var(--ed-border-strong);
+}
+
+.workflowStepBtn:focus-visible {
+  outline: 2px solid var(--ed-accent);
+  outline-offset: 2px;
+}
+
+.workflowStepActive {
+  background: var(--ed-primary);
+  border-color: var(--ed-primary);
+  color: #ffffff;
+}
+
+.workflowStepActive:hover {
+  color: #ffffff;
+}
+
+.workflowDetail {
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.workflowDetailTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ed-text);
+  margin: 0 0 6px;
+}
+
+.workflowDetailDesc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ed-text-soft);
+  margin: 0 0 14px;
+}
+
+.workflowMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workflowMetaPill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--ed-bg-alt);
+  border: 1px solid var(--ed-border);
+  color: var(--ed-text-soft);
+}
+
+@media (max-width: 680px) {
+  .workflowSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
