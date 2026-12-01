@@ -1,8 +1,9 @@
 .heroSection {
   position: relative;
+  min-height: clamp(460px, 68vh, 660px);
   display: flex;
   align-items: center;
-  padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(3rem, 5vw, 4.25rem);
+  padding: 2.5rem 0;
   overflow: hidden;
 }
 
@@ -28,19 +29,43 @@
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 2rem;
   position: relative;
   z-index: 1;
 }
 
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 3rem;
+}
+
 .content {
-  max-width: 760px;
+  max-width: 600px;
+  text-align: left;
+}
+
+/* Re-home the constellation: in-flow inside the grid instead of
+   its default absolute hero positioning */
+.visualWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.visualWrap > div {
+  position: relative;
+  right: auto;
+  top: auto;
+  transform: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 580px;
   margin: 0 auto;
-  text-align: center;
 }
 
 .title {
-  font-size: clamp(2.25rem, 4.5vw, 3.65rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.65rem);
   font-weight: 700;
   line-height: 1.15;
   margin: 0 0 1.25rem;
@@ -51,23 +76,61 @@
   display: inline-block;
   position: relative;
   padding: 0;
+  transform-origin: left center;
 }
 
 .subtitle {
-  font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   line-height: 1.65;
-  max-width: 620px;
-  margin: 0 auto;
+  max-width: 540px;
+  margin: 0;
   font-weight: 400;
+}
+
+@media (max-width: 1024px) {
+  .heroSection {
+    min-height: auto;
+    padding: 3rem 0 2.5rem;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .content {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .highlight {
+    transform-origin: center center;
+  }
+
+  .subtitle {
+    margin: 0 auto;
+  }
+
+  .visualWrap > div {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 768px) {
   .heroSection {
-    padding: 2.5rem 0 2.25rem;
+    min-height: auto;
+    padding: 2rem 0;
   }
 
   .container {
-    padding: 0 1.25rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .heroGrid {
+    gap: 1.5rem;
   }
 
   .title {
