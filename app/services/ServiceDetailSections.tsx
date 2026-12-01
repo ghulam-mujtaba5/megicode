@@ -1516,13 +1516,11 @@ export function ServicePricingBenchmarks({
   const tiers =
     resolvedCopy?.pricingTiers || servicePageCopy['custom-web-development'].pricingTiers;
 
-  const containerBg = isDark
-    ? 'linear-gradient(145deg, rgba(23, 28, 40, 0.96), rgba(30, 41, 59, 0.94))'
-    : 'linear-gradient(145deg, #ffffff, #f8fafc)';
+  const containerBg = isDark ? '#232830' : '#ffffff';
   const border = isDark
-    ? '1px solid rgba(123, 160, 255, 0.22)'
-    : '1px solid rgba(69, 115, 223, 0.18)';
-  const headingColor = isDark ? '#f8fafc' : '#0f172a';
+    ? '1px solid rgba(123, 160, 255, 0.18)'
+    : '1px solid rgba(69, 115, 223, 0.16)';
+  const headingColor = isDark ? '#f1f5f9' : '#111827';
   const textColor = isDark ? '#cbd5e1' : '#334155';
 
   return (
@@ -1536,8 +1534,8 @@ export function ServicePricingBenchmarks({
         background: containerBg,
         border,
         boxShadow: isDark
-          ? '0 24px 60px rgba(0, 0, 0, 0.3)'
-          : '0 20px 50px rgba(69, 115, 223, 0.1)',
+          ? '0 18px 44px rgba(0, 0, 0, 0.26)'
+          : '0 16px 38px rgba(15, 23, 42, 0.06)',
       }}
     >
       <div style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto 2.5rem' }}>
@@ -1591,19 +1589,17 @@ export function ServicePricingBenchmarks({
           const isPopular = tier.isPopular;
           const cardBg = isDark
             ? isPopular
-              ? 'linear-gradient(145deg, rgba(37, 50, 78, 0.95), rgba(24, 32, 50, 0.95))'
-              : 'rgba(28, 35, 49, 0.85)'
+              ? '#282e38'
+              : '#1d2127'
             : isPopular
-              ? 'linear-gradient(145deg, #f0f7ff, #ffffff)'
+              ? '#f8fafc'
               : '#ffffff';
 
           const cardBorder = isPopular
-            ? isDark
-              ? '2px solid #4573df'
-              : '2px solid #2563eb'
+            ? '2px solid #4573df'
             : isDark
-              ? '1px solid rgba(255, 255, 255, 0.1)'
-              : '1px solid rgba(69, 115, 223, 0.18)';
+              ? '1px solid rgba(123, 160, 255, 0.16)'
+              : '1px solid rgba(69, 115, 223, 0.16)';
 
           return (
             <article
@@ -1615,11 +1611,9 @@ export function ServicePricingBenchmarks({
                 border: cardBorder,
                 boxShadow: isPopular
                   ? isDark
-                    ? '0 16px 40px rgba(69, 115, 223, 0.25)'
-                    : '0 16px 40px rgba(37, 99, 235, 0.15)'
-                  : isDark
-                    ? '0 8px 24px rgba(0, 0, 0, 0.2)'
-                    : '0 8px 24px rgba(0, 0, 0, 0.05)',
+                    ? '0 16px 36px rgba(0, 0, 0, 0.28)'
+                    : '0 16px 36px rgba(15, 23, 42, 0.08)'
+                  : 'none',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -1636,15 +1630,15 @@ export function ServicePricingBenchmarks({
                     top: -13,
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
+                    background: '#4573df',
                     color: '#ffffff',
-                    padding: '0.28rem 0.95rem',
+                    padding: '0.28rem 1rem',
                     borderRadius: 999,
                     fontSize: '0.72rem',
                     fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: '0.08em',
-                    boxShadow: '0 4px 12px rgba(37, 99, 235, 0.35)',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   Most Popular Scope
@@ -1656,7 +1650,8 @@ export function ServicePricingBenchmarks({
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
-                    alignItems: 'baseline',
+                    alignItems: 'center',
+                    gap: '0.75rem',
                     marginBottom: '0.75rem',
                   }}
                 >
@@ -1664,7 +1659,7 @@ export function ServicePricingBenchmarks({
                     style={{
                       margin: 0,
                       color: headingColor,
-                      fontSize: '1.25rem',
+                      fontSize: '1.22rem',
                       fontWeight: 750,
                     }}
                   >
@@ -1674,10 +1669,12 @@ export function ServicePricingBenchmarks({
                     style={{
                       fontSize: '0.76rem',
                       fontWeight: 750,
-                      color: '#4573df',
-                      background: isDark ? 'rgba(69, 115, 223, 0.15)' : 'rgba(69, 115, 223, 0.1)',
-                      padding: '0.25rem 0.6rem',
+                      color: isDark ? '#7ba0ff' : '#4573df',
+                      background: isDark ? 'rgba(69, 115, 223, 0.16)' : 'rgba(69, 115, 223, 0.1)',
+                      padding: '0.25rem 0.65rem',
                       borderRadius: 8,
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0,
                     }}
                   >
                     ⏱️ {tier.timeline}
