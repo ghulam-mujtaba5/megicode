@@ -2,31 +2,15 @@
 
 import React, { useState } from 'react';
 import {
-  FaBuilding,
   FaCheckCircle,
   FaChevronRight,
-  FaCode,
-  FaComments,
-  FaDatabase,
   FaEnvelope,
-  FaFileSignature,
-  FaGlobeAsia,
   FaHome,
   FaIndustry,
-  FaLanguage,
   FaLaptopCode,
-  FaLayerGroup,
-  FaLock,
-  FaMapMarkerAlt,
-  FaMicrochip,
-  FaRobot,
-  FaShieldAlt,
-  FaTags,
   FaTools,
   FaTruckLoading,
-  FaUserCheck,
   FaUtensils,
-  FaVideo,
 } from 'react-icons/fa';
 
 import dynamic from 'next/dynamic';
@@ -50,17 +34,17 @@ const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlaye
 
 const trustItems = [
   {
-    icon: <FaMapMarkerAlt size={18} />,
+    img: '/icons/icon-global-web.png',
     title: 'Pakistan-based',
     desc: 'Regional data operations',
   },
   {
-    icon: <FaLanguage size={18} />,
+    img: '/icons/collaboration-icon.png',
     title: 'Multilingual',
     desc: 'Urdu, Punjabi & English',
   },
   {
-    icon: <FaShieldAlt size={18} />,
+    img: '/icons/icon-shield-check.png',
     title: 'Quality-first',
     desc: 'Defined acceptance criteria',
   },
@@ -69,7 +53,9 @@ const trustItems = [
 const capabilities = [
   {
     id: 'egocentric-physical-ai',
-    icon: <FaVideo size={20} />,
+    img: '/service-icons/ai-automation.png',
+    tag: 'Physical AI',
+    accent: '#38bdf8',
     title: 'Egocentric & Physical AI Data',
     desc: 'First-person recordings of real-world activities for robotics, embodied AI and human activity understanding.',
     items: [
@@ -82,7 +68,9 @@ const capabilities = [
   },
   {
     id: 'data-annotation',
-    icon: <FaTags size={20} />,
+    img: '/icons/icon-analytics-dashboard.png',
+    tag: 'Vision & NLP',
+    accent: '#818cf8',
     title: 'Data Annotation & Labeling',
     desc: 'Structured human annotation for computer vision, natural language processing and multimodal AI.',
     items: [
@@ -95,7 +83,9 @@ const capabilities = [
   },
   {
     id: 'llm-evaluation',
-    icon: <FaMicrochip size={20} />,
+    img: '/service-icons/ai-saas-mvp.png',
+    tag: 'RLHF & Eval',
+    accent: '#34d399',
     title: 'LLM Training & Evaluation',
     desc: 'Human feedback and structured evaluation to assess the accuracy, relevance and reliability of AI-generated responses.',
     items: [
@@ -108,7 +98,9 @@ const capabilities = [
   },
   {
     id: 'speech-language-data',
-    icon: <FaComments size={20} />,
+    img: '/icons/icon-support-agent.png',
+    tag: 'Audio & ASR',
+    accent: '#fbbf24',
     title: 'Speech & Language Data',
     desc: 'Language-specific datasets for speech recognition, conversational AI, translation and localization.',
     items: [
@@ -121,7 +113,9 @@ const capabilities = [
   },
   {
     id: 'multimodal-collection',
-    icon: <FaLayerGroup size={20} />,
+    img: '/icons/icon-database.png',
+    tag: 'Multimodal',
+    accent: '#f472b6',
     title: 'Multimodal Data Collection',
     desc: 'Project-specific collection of consented data across devices, environments and participant groups.',
     items: [
@@ -134,7 +128,9 @@ const capabilities = [
   },
   {
     id: 'technical-ai-evaluation',
-    icon: <FaCode size={20} />,
+    img: '/icons/icon-code-editor.png',
+    tag: 'Code & Agents',
+    accent: '#60a5fa',
     title: 'Technical & AI Agent Evaluation',
     desc: 'Engineering-focused evaluation for coding models, autonomous agents and computer-use systems.',
     items: [
@@ -149,32 +145,32 @@ const capabilities = [
 
 const clientCategories = [
   {
-    icon: <FaMicrochip size={18} />,
+    img: '/service-icons/ai-saas-mvp.png',
     title: 'AI Labs & Model Developers',
     desc: 'Training data, human feedback and model evaluation.',
   },
   {
-    icon: <FaRobot size={18} />,
+    img: '/icons/icon-automation-gear.png',
     title: 'Robotics & Physical AI Companies',
     desc: 'Real-world demonstrations and egocentric datasets.',
   },
   {
-    icon: <FaDatabase size={18} />,
+    img: '/icons/icon-cloud-network.png',
     title: 'AI Data Service Providers',
     desc: 'Regional subcontracting and project delivery.',
   },
   {
-    icon: <FaGlobeAsia size={18} />,
+    img: '/icons/icon-lightbulb.png',
     title: 'Research & Academic Teams',
     desc: 'Structured, project-specific research datasets.',
   },
   {
-    icon: <FaBuilding size={18} />,
+    img: '/service-icons/custom-web.png',
     title: 'Enterprise AI Teams',
     desc: 'Domain-specific evaluation and data preparation.',
   },
   {
-    icon: <FaLanguage size={18} />,
+    img: '/icons/collaboration-icon.png',
     title: 'Language Service Providers',
     desc: 'Multilingual collection, transcription and validation.',
   },
@@ -182,32 +178,32 @@ const clientCategories = [
 
 const environments = [
   {
-    icon: <FaHome size={18} />,
+    icon: <FaHome size={20} color="#38bdf8" />,
     title: 'Residential',
     desc: 'Cooking, cleaning, laundry and household activities.',
   },
   {
-    icon: <FaUtensils size={18} />,
+    icon: <FaUtensils size={20} color="#fbbf24" />,
     title: 'Food & Hospitality',
     desc: 'Food preparation, packaging and kitchen workflows.',
   },
   {
-    icon: <FaTruckLoading size={18} />,
+    icon: <FaTruckLoading size={20} color="#34d399" />,
     title: 'Retail & Logistics',
     desc: 'Sorting, stocking, picking and packing.',
   },
   {
-    icon: <FaIndustry size={18} />,
+    icon: <FaIndustry size={20} color="#818cf8" />,
     title: 'Manufacturing',
     desc: 'Assembly, textile work and material handling.',
   },
   {
-    icon: <FaTools size={18} />,
+    icon: <FaTools size={20} color="#f472b6" />,
     title: 'Repair & Maintenance',
     desc: 'Tools, equipment, electronics and mechanical tasks.',
   },
   {
-    icon: <FaLaptopCode size={18} />,
+    icon: <FaLaptopCode size={20} color="#60a5fa" />,
     title: 'Digital Environments',
     desc: 'Software interactions and computer-based workflows.',
   },
@@ -216,31 +212,37 @@ const environments = [
 const deliverySteps = [
   {
     step: 'STEP 01',
+    phase: 'Scope',
     title: 'Project Scoping',
     desc: 'Define data requirements, volume, demographics, formats, quality criteria and commercial terms.',
   },
   {
     step: 'STEP 02',
+    phase: 'Setup',
     title: 'Recruitment & Setup',
     desc: 'Identify suitable contributors, environments and approved recording equipment.',
   },
   {
     step: 'STEP 03',
+    phase: 'Calibrate',
     title: 'Training & Calibration',
     desc: 'Prepare project guidelines, train contributors and align reviewers with acceptance criteria.',
   },
   {
     step: 'STEP 04',
+    phase: 'Pilot',
     title: 'Pilot Delivery',
     desc: 'Submit a controlled sample batch for client review before production.',
   },
   {
     step: 'STEP 05',
+    phase: 'Produce',
     title: 'Production & Quality Control',
     desc: 'Collect, annotate, evaluate and review data against the agreed specifications.',
   },
   {
     step: 'STEP 06',
+    phase: 'Deliver',
     title: 'Delivery & Feedback',
     desc: 'Submit approved deliverables, resolve review feedback and plan subsequent batches.',
   },
@@ -248,32 +250,32 @@ const deliverySteps = [
 
 const governancePillars = [
   {
-    icon: <FaCheckCircle size={18} />,
+    img: '/icons/icon-target-goal.png',
     title: 'Clear Acceptance Criteria',
     desc: 'Project-specific guidelines, validation rules and review requirements agreed before production.',
   },
   {
-    icon: <FaUserCheck size={18} />,
+    img: '/icons/icon-team-success.png',
     title: 'Contributor Qualification',
     desc: 'Language, technical, demographic and equipment requirements verified against the project scope.',
   },
   {
-    icon: <FaShieldAlt size={18} />,
+    img: '/icons/icon-shield-check.png',
     title: 'Human Quality Review',
     desc: 'Structured checks, reviewer feedback and corrective workflows to improve consistency.',
   },
   {
-    icon: <FaFileSignature size={18} />,
+    img: '/icons/icon-handshake.png',
     title: 'Consent & Data Rights',
     desc: 'Participant consent, recording permissions and data usage rights established before collection.',
   },
   {
-    icon: <FaLock size={18} />,
+    img: '/icons/icon-security-badge.png',
     title: 'Confidentiality & Data Protection',
     desc: 'Project-specific confidentiality agreements, access controls, secure transfer and data retention requirements.',
   },
   {
-    icon: <FaDatabase size={18} />,
+    img: '/icons/icon-server-rack.png',
     title: 'Traceable Delivery',
     desc: 'Batch identifiers, metadata, review status and quality reporting aligned with client requirements.',
   },
@@ -281,18 +283,22 @@ const governancePillars = [
 
 const differentiators = [
   {
+    img: '/icons/icon-code-editor.png',
     title: 'Engineering-led operations',
     desc: 'Software engineering expertise for technical evaluation, data workflows and validation tools.',
   },
   {
+    img: '/icons/icon-global-web.png',
     title: 'Regional recruitment',
     desc: 'Pakistan-based coordination for language, demographic and environment-specific projects.',
   },
   {
+    img: '/icons/icon-rocket-launch.png',
     title: 'Pilot-first delivery',
     desc: 'Validate requirements, quality and feasibility before committing to larger volumes.',
   },
   {
+    img: '/icons/icon-handshake.png',
     title: 'Flexible partnerships',
     desc: 'Project-based delivery, regional vendor partnerships and confidential subcontracting.',
   },
@@ -404,6 +410,8 @@ export default function AiDataServicesPage() {
 
   return (
     <div className={`${styles.pageRoot} ${themeClass}`}>
+      <div className={styles.bgGrid} aria-hidden="true" />
+
       <div
         className="desktop-navbar-wrapper"
         style={{ width: '100%', position: 'sticky', top: 0, zIndex: 2100 }}
@@ -428,9 +436,12 @@ export default function AiDataServicesPage() {
           <div className={styles.heroGlow} aria-hidden="true" />
           <div className={styles.heroGrid}>
             <div>
-              <span className={styles.eyebrow}>AI DATA SERVICES</span>
+              <span className={styles.eyebrowPill}>
+                <span className={styles.eyebrowDot} aria-hidden="true" />
+                AI DATA SERVICES
+              </span>
               <h1 id="ai-data-hero-title" className={styles.heroTitle}>
-                Human data for better AI.
+                Human data for <span className={styles.heroTitleAccent}>better AI.</span>
               </h1>
               <p className={styles.heroSubtitle}>
                 Data collection, annotation and model evaluation for AI labs, robotics companies and
@@ -449,11 +460,17 @@ export default function AiDataServicesPage() {
 
             <div className={styles.heroVisualCard} aria-hidden="true">
               <LottiePlayer
-                src="/lottie/02_ai_automation_agent.json"
+                src="/lottie/ai-brain.json"
                 loop
-                style={{ width: '100%', maxWidth: '300px', height: '240px' }}
-                ariaLabel="AI Data Collection, Annotation and Evaluation animation"
+                style={{ width: '100%', maxWidth: '280px', height: '240px' }}
+                ariaLabel="AI brain and neural data intelligence animation"
               />
+              <div className={styles.heroModalityRow}>
+                <span className={styles.modalityChip}>Egocentric Video</span>
+                <span className={styles.modalityChip}>RLHF &amp; Eval</span>
+                <span className={styles.modalityChip}>Urdu · Punjabi · EN</span>
+                <span className={styles.modalityChip}>STEM &amp; Agents</span>
+              </div>
             </div>
           </div>
         </section>
@@ -462,9 +479,8 @@ export default function AiDataServicesPage() {
         <section className={styles.trustStrip} aria-label="Regional and quality highlights">
           {trustItems.map((item) => (
             <div key={item.title} className={styles.trustItem}>
-              <div className={styles.trustIcon} aria-hidden="true">
-                {item.icon}
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={item.img} alt="" className={styles.trustIconImg} aria-hidden="true" />
               <div>
                 <h2 className={styles.trustTitle}>{item.title}</h2>
                 <p className={styles.trustDesc}>{item.desc}</p>
@@ -481,20 +497,34 @@ export default function AiDataServicesPage() {
               <h2 id="overview-title" className={styles.sectionTitle}>
                 Your regional partner for AI training data.
               </h2>
+              <div className={styles.overviewParagraphs}>
+                <p>
+                  Megicode supports AI companies, research teams and data service providers with
+                  project-specific data collection, annotation and human evaluation.
+                </p>
+                <p>
+                  Based in Pakistan, we combine software engineering expertise with contributor
+                  recruitment, structured data workflows and quality control.
+                </p>
+                <p>
+                  From small pilot datasets to recurring data operations, we align recruitment,
+                  collection and delivery with your project requirements.
+                </p>
+              </div>
             </div>
-            <div className={styles.overviewParagraphs}>
-              <p>
-                Megicode supports AI companies, research teams and data service providers with
-                project-specific data collection, annotation and human evaluation.
-              </p>
-              <p>
-                Based in Pakistan, we combine software engineering expertise with contributor
-                recruitment, structured data workflows and quality control.
-              </p>
-              <p>
-                From small pilot datasets to recurring data operations, we align recruitment,
-                collection and delivery with your project requirements.
-              </p>
+
+            <div className={styles.overviewVisualBox} aria-hidden="true">
+              <LottiePlayer
+                src="/lottie/07_data_analytics_growth.json"
+                loop
+                style={{ width: '100%', maxWidth: '280px', height: '210px' }}
+                ariaLabel="Structured data workflows and quality analytics animation"
+              />
+              <div className={styles.overviewBadgeRow}>
+                <span className={styles.overviewTag}>Pilot-First</span>
+                <span className={styles.overviewTag}>Engineering-Led</span>
+                <span className={styles.overviewTag}>Traceable QA</span>
+              </div>
             </div>
           </div>
         </section>
@@ -514,13 +544,20 @@ export default function AiDataServicesPage() {
 
           <div className={styles.capabilitiesGrid}>
             {capabilities.map((cap) => (
-              <article key={cap.id} id={cap.id} className={styles.capabilityCard}>
-                <div className={styles.cardHeader}>
-                  <div className={styles.cardIcon} aria-hidden="true">
-                    {cap.icon}
+              <article
+                key={cap.id}
+                id={cap.id}
+                className={styles.capabilityCard}
+                style={{ '--cap-accent': cap.accent } as React.CSSProperties}
+              >
+                <div className={styles.capTopRow}>
+                  <div className={styles.capIconBadge} aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={cap.img} alt="" className={styles.capIconImg} />
                   </div>
-                  <h3 className={styles.cardTitle}>{cap.title}</h3>
+                  <span className={styles.capTag}>{cap.tag}</span>
                 </div>
+                <h3 className={styles.cardTitle}>{cap.title}</h3>
                 <p className={styles.cardDesc}>{cap.desc}</p>
                 <ul className={styles.bulletList}>
                   {cap.items.map((bullet) => (
@@ -547,8 +584,9 @@ export default function AiDataServicesPage() {
           <div className={styles.threeColGrid}>
             {clientCategories.map((client) => (
               <div key={client.title} className={styles.infoCard}>
-                <div className={styles.cardIcon} aria-hidden="true">
-                  {client.icon}
+                <div className={styles.colorfulIconWrap} aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={client.img} alt="" className={styles.colorfulIconImg} />
                 </div>
                 <h3 className={styles.infoCardTitle}>{client.title}</h3>
                 <p className={styles.infoCardDesc}>{client.desc}</p>
@@ -568,6 +606,21 @@ export default function AiDataServicesPage() {
 
           <div className={styles.regionSplit}>
             <div className={styles.regionPanel}>
+              <div className={styles.regionHubHeader}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/icons/icon-global-web.png"
+                  alt=""
+                  className={styles.trustIconImg}
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className={styles.regionHubTitle}>Regional Operations Hub</h3>
+                  <p className={styles.regionHubSub}>
+                    Coordinated on-ground recruitment with remote global delivery.
+                  </p>
+                </div>
+              </div>
               <div className={styles.regionList}>
                 <div className={styles.regionRow}>
                   <span className={styles.regionLabel}>Pakistan</span>
@@ -591,16 +644,19 @@ export default function AiDataServicesPage() {
                     اردو
                   </span>
                   <span className={styles.langName}>Urdu</span>
+                  <span className={styles.langTag}>National · Native</span>
                 </div>
                 <div className={styles.langCard}>
                   <span className={styles.langScript} lang="pa">
                     پنجابی
                   </span>
                   <span className={styles.langName}>Punjabi</span>
+                  <span className={styles.langTag}>Regional · Dialects</span>
                 </div>
                 <div className={styles.langCard}>
                   <span className={styles.langScript}>EN</span>
                   <span className={styles.langName}>English</span>
+                  <span className={styles.langTag}>Technical · STEM</span>
                 </div>
               </div>
               <p className={styles.disclaimerNote}>
@@ -627,7 +683,7 @@ export default function AiDataServicesPage() {
           <div className={styles.threeColGrid}>
             {environments.map((env) => (
               <div key={env.title} className={styles.infoCard}>
-                <div className={styles.cardIcon} aria-hidden="true">
+                <div className={styles.colorfulIconWrap} aria-hidden="true">
                   {env.icon}
                 </div>
                 <h3 className={styles.infoCardTitle}>{env.title}</h3>
@@ -651,10 +707,13 @@ export default function AiDataServicesPage() {
             </h2>
           </div>
 
-          <div className={styles.threeColGrid}>
+          <div className={styles.processGrid}>
             {deliverySteps.map((item) => (
-              <div key={item.step} className={styles.infoCard}>
-                <span className={styles.stepNumber}>{item.step}</span>
+              <div key={item.step} className={styles.processCard}>
+                <div className={styles.processHeader}>
+                  <span className={styles.stepBadge}>{item.step}</span>
+                  <span className={styles.phaseLabel}>{item.phase}</span>
+                </div>
                 <h3 className={styles.infoCardTitle}>{item.title}</h3>
                 <p className={styles.infoCardDesc}>{item.desc}</p>
               </div>
@@ -674,8 +733,9 @@ export default function AiDataServicesPage() {
           <div className={styles.threeColGrid}>
             {governancePillars.map((pillar) => (
               <div key={pillar.title} className={styles.infoCard}>
-                <div className={styles.cardIcon} aria-hidden="true">
-                  {pillar.icon}
+                <div className={styles.colorfulIconWrap} aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={pillar.img} alt="" className={styles.colorfulIconImg} />
                 </div>
                 <h3 className={styles.infoCardTitle}>{pillar.title}</h3>
                 <p className={styles.infoCardDesc}>{pillar.desc}</p>
@@ -695,7 +755,11 @@ export default function AiDataServicesPage() {
 
           <div className={styles.fourColGrid}>
             {differentiators.map((diff) => (
-              <div key={diff.title} className={styles.infoCard}>
+              <div key={diff.title} className={styles.diffCard}>
+                <div className={styles.colorfulIconWrap} aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={diff.img} alt="" className={styles.colorfulIconImg} />
+                </div>
                 <h3 className={styles.infoCardTitle}>{diff.title}</h3>
                 <p className={styles.infoCardDesc}>{diff.desc}</p>
               </div>
@@ -748,9 +812,18 @@ export default function AiDataServicesPage() {
           </div>
 
           <div className={styles.pricingBanner}>
-            <strong>Pricing information:</strong> Pricing is available per accepted data hour,
-            recording, annotation, evaluation task, dataset or contracted capacity, depending on
-            project requirements.
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/icons/icon-analytics-dashboard.png"
+              alt=""
+              className={styles.colorfulIconImg}
+              aria-hidden="true"
+            />
+            <div>
+              <strong>Pricing information:</strong> Pricing is available per accepted data hour,
+              recording, annotation, evaluation task, dataset or contracted capacity, depending on
+              project requirements.
+            </div>
           </div>
         </section>
 
@@ -767,7 +840,10 @@ export default function AiDataServicesPage() {
             {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={faq.q} className={styles.faqItem}>
+                <div
+                  key={faq.q}
+                  className={`${styles.faqItem} ${isOpen ? styles.faqItemOpen : ''}`}
+                >
                   <button
                     type="button"
                     className={styles.faqButton}
