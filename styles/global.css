@@ -287,16 +287,58 @@ body.dark {
   position: relative;
 }
 
+/* Service detail pages — consistent grid backdrop, clean surfaces, no cheap glows */
+[class*='aiMLBoxSizingAll']:has(.service-hero-gradient) {
+  background: #f8fafc !important;
+  position: relative;
+}
+
+[data-theme='dark'] [class*='aiMLBoxSizingAll']:has(.service-hero-gradient) {
+  background: #1d2127 !important;
+}
+
+main:has(.service-hero-gradient) {
+  position: relative;
+}
+
+main:has(.service-hero-gradient)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(69, 115, 223, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(69, 115, 223, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='dark'] main:has(.service-hero-gradient)::before {
+  background-image:
+    linear-gradient(to right, rgba(123, 160, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(123, 160, 255, 0.055) 1px, transparent 1px);
+}
+
+main:has(.service-hero-gradient) > * {
+  position: relative;
+  z-index: 1;
+}
+
+main:has(.service-hero-gradient) [class*='bgShape'],
+main:has(.service-hero-gradient) [class*='heroBlurCircle'],
+main:has(.service-hero-gradient) [class*='heroImageSparkles'] {
+  display: none !important;
+}
+
 /* Service detail hero polish */
 .service-hero-gradient {
-  background:
-    radial-gradient(circle at 86% 22%, rgba(69, 115, 223, 0.14), transparent 28%),
-    linear-gradient(135deg, #ffffff 0%, #f8fafc 54%, #e8eaf6 100%) !important;
+  background: #ffffff !important;
   border: 1px solid rgba(69, 115, 223, 0.16) !important;
-  border-radius: 28px !important;
-  box-shadow: 0 22px 60px rgba(69, 115, 223, 0.12) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06) !important;
   min-height: auto !important;
-  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.2rem, 4vw, 4rem) !important;
+  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.2rem, 4vw, 3.5rem) !important;
   margin-bottom: 1.5rem !important;
 }
 
@@ -305,16 +347,16 @@ body.dark {
   background: none !important;
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
-  -webkit-text-fill-color: #1d2127 !important;
-  color: #1d2127 !important;
+  -webkit-text-fill-color: #111827 !important;
+  color: #111827 !important;
   text-shadow: none !important;
-  letter-spacing: 0 !important;
+  letter-spacing: -0.02em !important;
   line-height: 1.08 !important;
 }
 
 .service-hero-gradient p {
   color: #475569 !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   max-width: 660px !important;
 }
 
@@ -323,21 +365,19 @@ body.dark {
 }
 
 [data-theme='dark'] .service-hero-gradient {
-  background:
-    radial-gradient(circle at 86% 22%, rgba(123, 160, 255, 0.16), transparent 28%),
-    linear-gradient(135deg, #1d2127 0%, #242936 55%, #1d2127 100%) !important;
-  border-color: rgba(123, 160, 255, 0.22) !important;
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28) !important;
+  background: #232830 !important;
+  border-color: rgba(123, 160, 255, 0.2) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28) !important;
 }
 
 [data-theme='dark'] .service-hero-gradient h1,
 [data-theme='dark'] .service-hero-gradient h1 span {
-  -webkit-text-fill-color: #f8fafc !important;
-  color: #f8fafc !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  color: #f1f5f9 !important;
 }
 
 [data-theme='dark'] .service-hero-gradient p {
-  color: #d9e3f7 !important;
+  color: #cbd5e1 !important;
 }
 
 @media (max-width: 700px) {

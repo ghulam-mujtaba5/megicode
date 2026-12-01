@@ -381,7 +381,6 @@ export function ServiceProofStrip({ proof, theme }: { proof: string; theme?: str
                 height: 8,
                 borderRadius: '50%',
                 background: '#4573df',
-                boxShadow: '0 0 0 5px rgba(69,115,223,0.12)',
               }}
             />
             {evidence.label}
@@ -490,9 +489,7 @@ export function ServicePersonalizationPanel({
   const isDark = theme === 'dark';
   const heading = isDark ? '#f8fafc' : '#1d2127';
   const text = isDark ? '#dbe6fb' : '#334155';
-  const panel = isDark
-    ? 'linear-gradient(135deg, rgba(29,33,39,0.96), rgba(36,41,54,0.92))'
-    : 'linear-gradient(135deg, #ffffff, #f8fafc)';
+  const panel = isDark ? '#232830' : '#ffffff';
   const quickLinks = isReturning
     ? viewedSlugs.map(getServiceBySlug).filter(Boolean)
     : bestSellingSlugs.map(getServiceBySlug).filter(Boolean);
@@ -705,10 +702,8 @@ export function ServiceUsabilityBlocks({ copy, theme }: { copy: ServicePageCopy;
           border,
           borderRadius: 22,
           padding: '2rem',
-          background: isDark
-            ? 'linear-gradient(145deg, rgba(29,33,39,0.96), rgba(36,41,54,0.9))'
-            : 'linear-gradient(145deg, #ffffff, #f8fafc)',
-          boxShadow: isDark ? '0 18px 44px rgba(0,0,0,0.22)' : '0 18px 44px rgba(69,115,223,0.08)',
+          background: isDark ? '#232830' : '#ffffff',
+          boxShadow: isDark ? '0 18px 44px rgba(0,0,0,0.22)' : '0 16px 38px rgba(15,23,42,0.06)',
         }}
       >
         <p
@@ -828,7 +823,7 @@ export function ServiceUsabilityBlocks({ copy, theme }: { copy: ServicePageCopy;
 
 export function ServiceDecisionGuide({ copy, theme }: { copy: ServicePageCopy; theme?: string }) {
   const isDark = theme === 'dark';
-  const panel = isDark ? 'rgba(29,33,39,0.96)' : 'rgba(255,255,255,0.92)';
+  const panel = isDark ? '#232830' : '#ffffff';
   const border = isDark ? '1px solid rgba(123,160,255,0.2)' : '1px solid rgba(69,115,223,0.14)';
   const text = isDark ? '#dbe6fb' : '#334155';
   const heading = isDark ? '#f8fafc' : '#1d2127';
