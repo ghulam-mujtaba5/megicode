@@ -12,6 +12,7 @@ export interface CapabilityTab {
   id: string;
   label: string;
   tag: string;
+  iconImg: string;
   title: string;
   desc: string;
   deliverables: string[];
@@ -25,6 +26,7 @@ export interface EditorialServiceConfig {
   heroLead: string;
   lottieSrc: string;
   lottieLabel: string;
+  techs: string[];
   demoHeading: string;
   demoBadge: string;
   demoStages: DemoStage[];
@@ -59,6 +61,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Replace manual lead follow-ups, booking coordination, and multi-app data entry with deterministic workflows and custom AI agents.',
     lottieSrc: '/lottie/automation-gears.json',
     lottieLabel: 'Automated workflow gears animation',
+    techs: ['Python', 'OpenAI', 'Node.js', 'Zapier'],
     demoHeading: 'Before & After Workflow',
     demoBadge: 'Interactive Comparison',
     demoStages: [
@@ -109,6 +112,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'receptionist',
         label: 'AI Chatbots & WhatsApp Flows',
         tag: 'Lead Capture',
+        iconImg: '/icons/icon-support-agent.png',
         title: 'Conversational Intake & Booking Agents',
         desc: 'Handle FAQs, qualify inquiries, collect intake details, and book appointments automatically with clean escalation to staff.',
         deliverables: [
@@ -122,6 +126,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'crm-workflows',
         label: 'CRM & Pipeline Automation',
         tag: 'Revenue Ops',
+        iconImg: '/icons/icon-automation-gear.png',
         title: 'End-to-End Lead & Follow-Up Pipelines',
         desc: 'Route leads, update deal stages, send reminders, and generate weekly pipeline summaries automatically.',
         deliverables: [
@@ -135,6 +140,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'middleware',
         label: 'Custom APIs & Middleware',
         tag: 'System Sync',
+        iconImg: '/icons/icon-api-plug.png',
         title: 'Reliable Cross-App Integration',
         desc: 'Connect legacy software, spreadsheets, webhooks, and third-party APIs with proper error handling and monitoring.',
         deliverables: [
@@ -202,6 +208,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Go from concept to a live, paying SaaS product with authentication, relational databases, Stripe billing, AI features, and admin controls.',
     lottieSrc: '/lottie/ai-brain.json',
     lottieLabel: 'AI SaaS intelligence animation',
+    techs: ['Next.js', 'TypeScript', 'OpenAI', 'PostgreSQL', 'Stripe'],
     demoHeading: 'Prototype-to-Product Path',
     demoBadge: 'Interactive Roadmap',
     demoStages: [
@@ -252,6 +259,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'saas-core',
         label: 'Auth, Billing & Multi-Tenancy',
         tag: 'SaaS Foundation',
+        iconImg: '/icons/icon-security-badge.png',
         title: 'Production SaaS Infrastructure',
         desc: 'User onboarding, role-based workspaces, Stripe subscriptions/webhooks, and customer account management out of the box.',
         deliverables: [
@@ -265,6 +273,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'ai-engine',
         label: 'AI Features & RAG Pipelines',
         tag: 'Applied AI',
+        iconImg: '/service-icons/ai-saas-mvp.png',
         title: 'Reliable LLM & Knowledge Workflows',
         desc: 'Streaming responses, document indexing, structured JSON extraction, and usage metering built for real users.',
         deliverables: [
@@ -278,6 +287,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'admin-ops',
         label: 'Admin Dashboard & Analytics',
         tag: 'Operator Control',
+        iconImg: '/icons/icon-analytics-dashboard.png',
         title: 'Founder & Admin Visibility',
         desc: 'Monitor active users, subscription status, AI usage, and support flags from one clean internal console.',
         deliverables: [
@@ -345,6 +355,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Conversion-focused UX research, wireframing, and scalable Figma design systems for SaaS products, AI tools, and business platforms.',
     lottieSrc: '/lottie/design-ux.json',
     lottieLabel: 'UI/UX product design animation',
+    techs: ['Figma', 'React', 'Next.js', 'TypeScript'],
     demoHeading: 'Design Comparison',
     demoBadge: 'Interactive Before / After',
     demoStages: [
@@ -395,6 +406,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'ux-flows',
         label: 'UX Audits & User Flows',
         tag: 'Research & Structure',
+        iconImg: '/icons/icon-target-goal.png',
         title: 'Journey Mapping & Friction Audits',
         desc: 'Identify where users hesitate, simplify multi-step flows, and restructure information architecture around user intent.',
         deliverables: [
@@ -408,6 +420,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'ui-systems',
         label: 'Figma Design Systems',
         tag: 'Scalable UI',
+        iconImg: '/icons/icon-wireframe-ui.png',
         title: 'Tokenized Component Libraries',
         desc: 'Build a unified Figma system with typography scales, light/dark color tokens, and reusable interactive components.',
         deliverables: [
@@ -421,6 +434,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'prototypes',
         label: 'Interactive Prototypes',
         tag: 'Validation',
+        iconImg: '/service-icons/ui-ux.png',
         title: 'Clickable High-Fidelity Prototypes',
         desc: 'Test realistic user journeys with stakeholders and customers before writing a single line of frontend code.',
         deliverables: [
@@ -488,6 +502,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Automated CI/CD pipelines, containerized deployments, zero-downtime releases, and observability on AWS, Vercel, and Docker.',
     lottieSrc: '/lottie/cloud-devops.json',
     lottieLabel: 'Cloud infrastructure and DevOps animation',
+    techs: ['AWS', 'Docker', 'Terraform', 'PostgreSQL'],
     demoHeading: 'Deployment Pipeline',
     demoBadge: 'Interactive CI/CD Flow',
     demoStages: [
@@ -538,6 +553,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'cicd',
         label: 'CI/CD & Release Pipelines',
         tag: 'Automation',
+        iconImg: '/icons/icon-rocket-launch.png',
         title: 'Automated Build, Test & Deploy',
         desc: 'GitHub Actions pipelines with preview environments, automated checks, and one-click production rollbacks.',
         deliverables: [
@@ -551,6 +567,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'containers',
         label: 'AWS, Docker & IaC',
         tag: 'Cloud Architecture',
+        iconImg: '/icons/icon-cloud-server.png',
         title: 'Scalable, Reproducible Infrastructure',
         desc: 'Clean AWS, ECS/EC2, RDS, S3, and Vercel setups defined in code so environments are repeatable and auditable.',
         deliverables: [
@@ -564,6 +581,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'security-obs',
         label: 'Security & Monitoring',
         tag: 'Reliability',
+        iconImg: '/icons/icon-shield-check.png',
         title: 'Observability, Backups & Hardening',
         desc: 'Least-privilege IAM, secret management, uptime alerts, and automated backup verification.',
         deliverables: [
@@ -629,6 +647,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Unified ETL pipelines, clean data warehouses, and executive dashboards that give your team one reliable source of truth.',
     lottieSrc: '/lottie/analytics-data.json',
     lottieLabel: 'Data analytics and dashboard animation',
+    techs: ['Python', 'PostgreSQL', 'Google Analytics', 'React'],
     demoHeading: 'Sample Analytics Views',
     demoBadge: 'Interactive Sample Demo',
     demoStages: [
@@ -679,6 +698,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'etl',
         label: 'ETL Pipelines & Warehousing',
         tag: 'Data Engineering',
+        iconImg: '/icons/icon-database.png',
         title: 'Automated Data Ingestion & Modeling',
         desc: 'Extract data from CRMs, Stripe, GA4, and databases into clean, tested PostgreSQL or BigQuery models.',
         deliverables: [
@@ -692,6 +712,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'bi',
         label: 'Custom BI & Executive Dashboards',
         tag: 'Decision Support',
+        iconImg: '/icons/icon-analytics-dashboard.png',
         title: 'Role-Specific Analytics Interfaces',
         desc: 'Fast, interactive dashboards tailored for founders, operations leads, or client-facing reporting portals.',
         deliverables: [
@@ -705,6 +726,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'tracking',
         label: 'Event & Funnel Instrumentation',
         tag: 'Measurement',
+        iconImg: '/icons/icon-growth-chart.png',
         title: 'Accurate Product & Web Analytics',
         desc: 'Clean event schemas across web apps and marketing sites so conversion data is trustworthy.',
         deliverables: [
@@ -772,6 +794,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Cross-platform React Native and Flutter applications engineered for offline resilience, push notifications, and smooth App Store delivery.',
     lottieSrc: '/lottie/mobile-app.json',
     lottieLabel: 'Mobile application interface animation',
+    techs: ['React Native', 'TypeScript', 'Node.js', 'PostgreSQL'],
     demoHeading: 'Mobile Architecture',
     demoBadge: 'Interactive Layer View',
     demoStages: [
@@ -822,6 +845,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'cross-platform',
         label: 'React Native & Flutter Apps',
         tag: 'Core Engineering',
+        iconImg: '/service-icons/mobile-app.png',
         title: 'Single-Codebase iOS & Android Apps',
         desc: 'Ship simultaneously to both app stores with shared logic, native modules, and crisp animations.',
         deliverables: [
@@ -835,6 +859,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'device-features',
         label: 'Push, Maps, Camera & Auth',
         tag: 'Device APIs',
+        iconImg: '/icons/icon-cloud-network.png',
         title: 'Native Hardware & Cloud Integration',
         desc: 'Seamless integration with push notifications, geolocation, camera uploads, and secure token storage.',
         deliverables: [
@@ -848,6 +873,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'release-ops',
         label: 'Store Submission & Analytics',
         tag: 'Launch Ops',
+        iconImg: '/icons/icon-rocket-launch.png',
         title: 'End-to-End Store Release Management',
         desc: 'Handle TestFlight, Play Console tracks, crash reporting, and over-the-air JS updates.',
         deliverables: [
@@ -913,6 +939,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Fractional CTO guidance, system architecture audits, vendor code reviews, and technical roadmaps for founders and growing teams.',
     lottieSrc: '/lottie/security-it.json',
     lottieLabel: 'Technical consulting and security architecture animation',
+    techs: ['Next.js', 'TypeScript', 'PostgreSQL', 'AWS', 'Docker'],
     demoHeading: 'Diagnostic Workflow',
     demoBadge: 'Interactive Advisory',
     demoStages: [
@@ -963,6 +990,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'roadmap-scoping',
         label: 'Product & Architecture Blueprint',
         tag: 'Pre-Build Clarity',
+        iconImg: '/icons/icon-lightbulb.png',
         title: 'Technical Scoping Before You Spend',
         desc: 'Get a complete system architecture, database plan, third-party API breakdown, and realistic build estimate.',
         deliverables: [
@@ -976,6 +1004,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'code-audit',
         label: 'Codebase & Security Audit',
         tag: 'Rescue & Due Diligence',
+        iconImg: '/icons/icon-security-badge.png',
         title: 'Independent Code & Risk Assessment',
         desc: 'Audit an existing product for performance bottlenecks, security gaps, and maintainability before scaling or investing.',
         deliverables: [
@@ -989,6 +1018,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'fractional-cto',
         label: 'Fractional CTO Advisory',
         tag: 'Ongoing Guidance',
+        iconImg: '/service-icons/consulting.png',
         title: 'Weekly Principal-Level Leadership',
         desc: 'Ongoing architecture reviews, hiring support, sprint planning, and technical decision support.',
         deliverables: [
@@ -1054,6 +1084,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Technical SEO, Core Web Vitals optimization, high-intent landing pages, and conversion tracking built for SaaS and B2B service teams.',
     lottieSrc: '/lottie/growth-seo.json',
     lottieLabel: 'Growth marketing and SEO trajectory animation',
+    techs: ['Next.js', 'Google Analytics', 'React', 'TypeScript'],
     demoHeading: 'Growth Funnel System',
     demoBadge: 'Interactive Funnel View',
     demoStages: [
@@ -1104,6 +1135,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'technical-seo',
         label: 'Technical SEO & Web Vitals',
         tag: 'Site Health',
+        iconImg: '/icons/icon-global-web.png',
         title: 'Clean Indexing, Speed & Structured Data',
         desc: 'Audit and fix Next.js/React rendering, sitemaps, redirects, metadata, and Schema.org structured data directly in code.',
         deliverables: [
@@ -1117,6 +1149,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'content-strategy',
         label: 'High-Intent Pages & Content',
         tag: 'Organic Pipeline',
+        iconImg: '/icons/icon-content-publish.png',
         title: 'Buyer-Focused Landing Pages & Guides',
         desc: 'Structure service pages, comparisons, and practical technical guides around real customer questions.',
         deliverables: [
@@ -1130,6 +1163,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         id: 'cro-analytics',
         label: 'CRO & Conversion Tracking',
         tag: 'Measurement',
+        iconImg: '/icons/icon-growth-chart.png',
         title: 'Turn Existing Traffic Into Booked Calls',
         desc: 'Instrument form, CTA, and calendar events accurately and refine page hierarchy to lift conversion rates.',
         deliverables: [

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { FaCheckCircle, FaChevronRight, FaEnvelope } from 'react-icons/fa';
+import { FaChevronRight, FaEnvelope } from 'react-icons/fa';
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -29,6 +29,7 @@ const modalities = [
     id: 'egocentric-physical-ai',
     label: 'Egocentric & Physical AI',
     tag: 'Robotics & Embodied AI',
+    iconImg: '/service-icons/ai-automation.png',
     title: 'Egocentric & Physical AI Data',
     desc: 'First-person recordings of real-world activities for robotics, embodied AI and human activity understanding.',
     items: [
@@ -43,6 +44,7 @@ const modalities = [
     id: 'data-annotation',
     label: 'Data Annotation & Labeling',
     tag: 'Vision, NLP & Multimodal',
+    iconImg: '/icons/icon-analytics-dashboard.png',
     title: 'Data Annotation & Labeling',
     desc: 'Structured human annotation for computer vision, natural language processing and multimodal AI.',
     items: [
@@ -57,6 +59,7 @@ const modalities = [
     id: 'llm-evaluation',
     label: 'LLM Training & Evaluation',
     tag: 'RLHF & Model Eval',
+    iconImg: '/service-icons/ai-saas-mvp.png',
     title: 'LLM Training & Evaluation',
     desc: 'Human feedback and structured evaluation to assess the accuracy, relevance and reliability of AI-generated responses.',
     items: [
@@ -71,6 +74,7 @@ const modalities = [
     id: 'speech-language-data',
     label: 'Speech & Language Data',
     tag: 'ASR & Localization',
+    iconImg: '/icons/icon-support-agent.png',
     title: 'Speech & Language Data',
     desc: 'Language-specific datasets for speech recognition, conversational AI, translation and localization.',
     items: [
@@ -85,6 +89,7 @@ const modalities = [
     id: 'multimodal-collection',
     label: 'Multimodal Data Collection',
     tag: 'Consented Collection',
+    iconImg: '/icons/icon-database.png',
     title: 'Multimodal Data Collection',
     desc: 'Project-specific collection of consented data across devices, environments and participant groups.',
     items: [
@@ -99,6 +104,7 @@ const modalities = [
     id: 'technical-ai-evaluation',
     label: 'Technical & Agent Evaluation',
     tag: 'Code & Computer-Use',
+    iconImg: '/icons/icon-code-editor.png',
     title: 'Technical & AI Agent Evaluation',
     desc: 'Engineering-focused evaluation for coding models, autonomous agents and computer-use systems.',
     items: [
@@ -495,13 +501,26 @@ export default function AiDataServicesPage() {
               </div>
 
               <div className={edStyles.explorerStage} role="tabpanel">
-                <span className={edStyles.stageTag}>{currentMod.tag}</span>
-                <h3 className={edStyles.stageTitle}>{currentMod.title}</h3>
+                <div className={edStyles.stageHeaderRow}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={currentMod.iconImg}
+                    alt=""
+                    className={edStyles.stagePngIcon}
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <span className={edStyles.stageTag}>{currentMod.tag}</span>
+                    <h3 className={edStyles.stageTitle} style={{ marginBottom: 0 }}>
+                      {currentMod.title}
+                    </h3>
+                  </div>
+                </div>
                 <p className={edStyles.stageDesc}>{currentMod.desc}</p>
                 <ul className={edStyles.checkList}>
                   {currentMod.items.map((item) => (
                     <li key={item}>
-                      <FaCheckCircle size={15} className={edStyles.checkIcon} aria-hidden="true" />
+                      <span className={edStyles.listMarker} aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -623,40 +642,40 @@ export default function AiDataServicesPage() {
               </p>
             </div>
 
-            <div className={edStyles.engagementStack}>
+            <div className={edStyles.pricingGrid}>
               {engagementModels.map((model) => (
-                <div
+                <article
                   key={model.title}
-                  className={`${edStyles.engagementBand} ${
-                    model.featured ? edStyles.engagementBandFeatured : ''
+                  className={`${edStyles.pricingCol} ${
+                    model.featured ? edStyles.pricingColFeatured : ''
                   }`}
                 >
                   <div>
-                    <span className={edStyles.stageTag}>{model.tag}</span>
-                    <h3 className={edStyles.engagementTitle}>{model.title}</h3>
-                    <p className={edStyles.engagementDesc}>{model.desc}</p>
-                  </div>
+                    <div className={edStyles.pricingTopRow}>
+                      <span className={edStyles.stageTag}>{model.tag}</span>
+                      {model.featured && <span className={edStyles.pricingBadge}>Recommended</span>}
+                    </div>
+                    <h3 className={edStyles.pricingTitle}>{model.title}</h3>
+                    <p className={edStyles.pricingDesc}>{model.desc}</p>
 
-                  <ul className={edStyles.checkList}>
-                    {model.bullets.map((bullet) => (
-                      <li key={bullet}>
-                        <FaCheckCircle
-                          size={14}
-                          className={edStyles.checkIcon}
-                          aria-hidden="true"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    <ul className={edStyles.pricingList}>
+                      {model.bullets.map((bullet) => (
+                        <li key={bullet}>
+                          <span className={edStyles.listMarker} aria-hidden="true" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
                   <Link
                     href={model.href}
                     className={model.featured ? edStyles.primaryBtn : edStyles.secondaryBtn}
+                    style={{ width: '100%', justifyContent: 'center' }}
                   >
                     {model.ctaLabel} →
                   </Link>
-                </div>
+                </article>
               ))}
             </div>
           </div>

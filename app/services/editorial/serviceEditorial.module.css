@@ -299,6 +299,20 @@
   padding: 36px;
 }
 
+.stageHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.stagePngIcon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .stageTag {
   display: inline-block;
   font-size: 0.74rem;
@@ -306,11 +320,11 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ed-accent);
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .stageTitle {
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 750;
   color: var(--ed-text);
   margin: 0 0 12px;
@@ -329,7 +343,7 @@
   margin: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 20px;
+  gap: 12px 24px;
 }
 
 .checkList li {
@@ -341,10 +355,43 @@
   color: var(--ed-text-soft);
 }
 
-.checkIcon {
-  color: var(--ed-accent);
+.listMarker {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ed-accent);
   flex-shrink: 0;
-  margin-top: 3px;
+  margin-top: 8px;
+}
+
+/* ── Real Tech Stack Logo Strip ── */
+.techStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  padding: 28px 0;
+  border-top: 1px solid var(--ed-border);
+  border-bottom: 1px solid var(--ed-border);
+  margin-top: 48px;
+}
+
+.techStripLabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ed-text-muted);
+  margin-right: 8px;
+}
+
+.techLogoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ed-text-soft);
 }
 
 /* ── Real Project Showcase Stage ── */
@@ -439,42 +486,91 @@
   margin: 0;
 }
 
-/* ── Full-Width Accent-Striped Engagement Bands ── */
-.engagementStack {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+/* ── 3-Column Vertical Pricing & Engagement Cards ── */
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
-.engagementBand {
+.pricingCol {
   background: var(--ed-bg-alt);
   border: 1px solid var(--ed-border);
-  border-top: 4px solid var(--ed-primary);
-  border-radius: 14px;
-  padding: 32px 36px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto;
-  gap: 32px;
-  align-items: center;
+  border-top: 3px solid var(--ed-border-strong);
+  border-radius: 16px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.engagementBandFeatured {
+.pricingColFeatured {
   background: var(--ed-bg-elevated);
   border-color: var(--ed-border-strong);
+  border-top: 4px solid var(--ed-primary);
 }
 
-.engagementTitle {
-  font-size: 1.32rem;
+.pricingTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pricingBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(69, 115, 223, 0.14);
+  color: var(--ed-accent);
+  white-space: nowrap;
+}
+
+.pricingTitle {
+  font-size: 1.25rem;
   font-weight: 750;
   color: var(--ed-text);
-  margin: 4px 0 8px;
+  margin: 0 0 8px;
 }
 
-.engagementDesc {
-  font-size: 0.96rem;
-  line-height: 1.58;
+.pricingAmount {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ed-text);
+  margin: 0 0 12px;
+}
+
+.pricingDesc {
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--ed-text-soft);
+  margin: 0 0 20px;
+}
+
+.pricingList {
+  list-style: none;
+  padding: 18px 0 0;
   margin: 0;
+  border-top: 1px solid var(--ed-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pricingList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--ed-text-soft);
 }
 
 /* ── Divider-Only FAQ Accordion (Zero Cards) ── */
@@ -546,7 +642,7 @@
   .splitAsymmetric,
   .explorerGrid,
   .showcaseStage,
-  .engagementBand {
+  .pricingGrid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
@@ -578,7 +674,7 @@
 
   .explorerStage,
   .showcaseStage,
-  .engagementBand {
+  .pricingCol {
     padding: 24px 20px;
   }
 }

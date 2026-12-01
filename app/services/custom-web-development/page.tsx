@@ -1,13 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import {
-  FaArrowLeft,
-  FaArrowRight,
-  FaCheckCircle,
-  FaChevronRight,
-  FaEnvelope,
-} from 'react-icons/fa';
+import { FaArrowLeft, FaArrowRight, FaChevronRight, FaEnvelope } from 'react-icons/fa';
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
@@ -24,7 +18,7 @@ import NewNavBar from '@/components/NavBar_Desktop_Company/NewNavBar';
 import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
-import { EditorialFaqAccordion } from '../editorial/EditorialPrimitives';
+import { EditorialFaqAccordion, TechLogoStrip } from '../editorial/EditorialPrimitives';
 import edStyles from '../editorial/serviceEditorial.module.css';
 import servicePageCopy from '../servicePageCopy';
 import wfStyles from './custom-web-editorial.module.css';
@@ -86,6 +80,7 @@ const capabilities = [
     id: 'portals',
     label: 'Operations Portals',
     tag: 'Internal Systems',
+    iconImg: '/icons/icon-code-editor.png',
     title: 'Custom Operations & Admin Portals',
     desc: 'Centralize multi-team workflows, approvals, records, and role-based permissions in a single fast web application built around your business rules.',
     deliverables: [
@@ -99,6 +94,7 @@ const capabilities = [
     id: 'booking',
     label: 'Client & Booking Platforms',
     tag: 'Customer-Facing',
+    iconImg: '/icons/icon-global-web.png',
     title: 'Booking, Intake & Client Portals',
     desc: 'Give customers a branded self-service experience for scheduling, onboarding, status tracking, and payments—connected directly to your back office.',
     deliverables: [
@@ -112,6 +108,7 @@ const capabilities = [
     id: 'crm',
     label: 'Custom CRMs & ERP Modules',
     tag: 'Data Architecture',
+    iconImg: '/icons/icon-database.png',
     title: 'Tailored CRMs & Business Databases',
     desc: 'Replace bloated spreadsheets with relational PostgreSQL schemas, fast search, custom reporting, and zero per-seat licensing lock-in.',
     deliverables: [
@@ -125,6 +122,7 @@ const capabilities = [
     id: 'integrations',
     label: 'API & Legacy Integrations',
     tag: 'Connected Stack',
+    iconImg: '/icons/icon-api-plug.png',
     title: 'Third-Party APIs & System Sync',
     desc: 'Connect payment gateways, accounting tools, WhatsApp/email providers, and legacy databases into one reliable source of truth.',
     deliverables: [
@@ -389,19 +387,36 @@ export default function CustomWebDevelopmentPage() {
               </div>
 
               <div className={edStyles.explorerStage} role="tabpanel">
-                <span className={edStyles.stageTag}>{currentCap.tag}</span>
-                <h3 className={edStyles.stageTitle}>{currentCap.title}</h3>
+                <div className={edStyles.stageHeaderRow}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={currentCap.iconImg}
+                    alt=""
+                    className={edStyles.stagePngIcon}
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <span className={edStyles.stageTag}>{currentCap.tag}</span>
+                    <h3 className={edStyles.stageTitle} style={{ marginBottom: 0 }}>
+                      {currentCap.title}
+                    </h3>
+                  </div>
+                </div>
                 <p className={edStyles.stageDesc}>{currentCap.desc}</p>
                 <ul className={edStyles.checkList}>
                   {currentCap.deliverables.map((item) => (
                     <li key={item}>
-                      <FaCheckCircle size={15} className={edStyles.checkIcon} aria-hidden="true" />
+                      <span className={edStyles.listMarker} aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
+
+            <TechLogoStrip
+              techs={['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'AWS', 'Docker']}
+            />
           </div>
         </section>
 
@@ -494,42 +509,42 @@ export default function CustomWebDevelopmentPage() {
               ))}
             </div>
 
-            <div className={edStyles.engagementStack}>
+            <div className={edStyles.pricingGrid}>
               {serviceCopy.pricingTiers.map((tier) => (
-                <div
+                <article
                   key={tier.name}
-                  className={`${edStyles.engagementBand} ${
-                    tier.isPopular ? edStyles.engagementBandFeatured : ''
+                  className={`${edStyles.pricingCol} ${
+                    tier.isPopular ? edStyles.pricingColFeatured : ''
                   }`}
                 >
                   <div>
-                    <span className={edStyles.stageTag}>
-                      {tier.timeline}
-                      {tier.isPopular ? ' · Most Common' : ''}
-                    </span>
-                    <h3 className={edStyles.engagementTitle}>
-                      {tier.name} — {tier.price}
-                    </h3>
-                    <p className={edStyles.engagementDesc}>{tier.description}</p>
+                    <div className={edStyles.pricingTopRow}>
+                      <span className={edStyles.stageTag}>{tier.timeline}</span>
+                      {tier.isPopular && <span className={edStyles.pricingBadge}>Most Common</span>}
+                    </div>
+                    <h3 className={edStyles.pricingTitle}>{tier.name}</h3>
+                    <div className={edStyles.pricingAmount}>{tier.price}</div>
+                    <p className={edStyles.pricingDesc}>{tier.description}</p>
+
+                    <ul className={edStyles.pricingList}>
+                      {tier.deliverables.slice(0, 5).map((deliv) => (
+                        <li key={deliv}>
+                          <span className={edStyles.listMarker} aria-hidden="true" />
+                          <span>{deliv}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <ul className={edStyles.checkList}>
-                    {tier.deliverables.slice(0, 4).map((deliv) => (
-                      <li key={deliv}>
-                        <FaCheckCircle
-                          size={14}
-                          className={edStyles.checkIcon}
-                          aria-hidden="true"
-                        />
-                        <span>{deliv}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
+                  <button
+                    type="button"
+                    onClick={openCalendly}
+                    className={tier.isPopular ? edStyles.primaryBtn : edStyles.secondaryBtn}
+                    style={{ width: '100%', justifyContent: 'center' }}
+                  >
                     {tier.ctaText || 'Discuss Scope'} →
                   </button>
-                </div>
+                </article>
               ))}
             </div>
           </div>
