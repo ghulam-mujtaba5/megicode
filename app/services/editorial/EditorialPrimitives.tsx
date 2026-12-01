@@ -18,7 +18,13 @@ import {
   SiZapier,
 } from 'react-icons/si';
 
+import dynamic from 'next/dynamic';
+
 import styles from './serviceEditorial.module.css';
+
+const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlayer'), {
+  ssr: false,
+});
 
 const TECH_ICON_MAP: Record<string, { icon: React.ReactNode }> = {
   react: { icon: <SiReact size={20} color="#61DAFB" aria-hidden="true" /> },
@@ -71,50 +77,66 @@ export function EditorialFaqAccordion({
   eyebrow = 'QUESTIONS',
   heading = 'Commercial & operational details.',
   faqs,
+  lottieSrc,
+  lottieLabel,
 }: {
   eyebrow?: string;
   heading?: string;
   faqs: FaqEntry[];
+  lottieSrc?: string;
+  lottieLabel?: string;
 }) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
     <section className={styles.bandOpen} aria-labelledby="editorial-faq-heading">
       <div className={styles.inner}>
-        <div className={styles.sectionHeader}>
-          <span className={styles.kicker}>{eyebrow}</span>
-          <h2 id="editorial-faq-heading" className={styles.sectionH2}>
-            {heading}
-          </h2>
-        </div>
-
-        <div className={styles.faqList}>
-          {faqs.map((faq, idx) => {
-            const isOpen = openIdx === idx;
-            return (
-              <div key={faq.q} className={styles.faqItem}>
-                <button
-                  type="button"
-                  className={styles.faqBtn}
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIdx(isOpen ? null : idx)}
-                >
-                  <span>{faq.q}</span>
-                  <FaChevronDown
-                    size={15}
-                    style={{
-                      color: 'var(--ed-accent)',
-                      transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.2s ease',
-                      flexShrink: 0,
-                    }}
-                    aria-hidden="true"
-                  />
-                </button>
-                {isOpen && <div className={styles.faqBody}>{faq.a}</div>}
+        <div className={styles.faqSplit}>
+          <div>
+            <span className={styles.kicker}>{eyebrow}</span>
+            <h2 id="editorial-faq-heading" className={styles.sectionH2}>
+              {heading}
+            </h2>
+            {lottieSrc && (
+              <div className={styles.faqLottieWrap} aria-hidden="true">
+                <LottiePlayer
+                  src={lottieSrc}
+                  loop
+                  style={{ width: '100%', height: 170 }}
+                  ariaLabel={lottieLabel || 'Service illustration animation'}
+                />
               </div>
-            );
-          })}
+            )}
+          </div>
+
+          <div className={styles.faqList}>
+            {faqs.map((faq, idx) => {
+              const isOpen = openIdx === idx;
+              return (
+                <div key={faq.q} className={styles.faqItem}>
+                  <button
+                    type="button"
+                    className={styles.faqBtn}
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenIdx(isOpen ? null : idx)}
+                  >
+                    <span>{faq.q}</span>
+                    <FaChevronDown
+                      size={15}
+                      style={{
+                        color: 'var(--ed-accent)',
+                        transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.2s ease',
+                        flexShrink: 0,
+                      }}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {isOpen && <div className={styles.faqBody}>{faq.a}</div>}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

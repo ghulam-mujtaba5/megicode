@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { FaArrowLeft, FaArrowRight, FaEnvelope } from 'react-icons/fa';
 
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -23,10 +22,6 @@ import { ServiceHeroVisual } from '../editorial/ServiceHeroVisuals';
 import edStyles from '../editorial/serviceEditorial.module.css';
 import servicePageCopy from '../servicePageCopy';
 import wfStyles from './custom-web-editorial.module.css';
-
-const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlayer'), {
-  ssr: false,
-});
 
 const serviceCopy = servicePageCopy['custom-web-development'];
 
@@ -430,6 +425,8 @@ export default function CustomWebDevelopmentPage() {
           eyebrow="FREQUENTLY ASKED QUESTIONS"
           heading="Practical answers before we scope."
           faqs={faqs}
+          lottieSrc="/lottie/web-coding.json"
+          lottieLabel="Custom web engineering animation"
         />
 
         {/* 7. Final Conversion Band */}
@@ -452,14 +449,6 @@ export default function CustomWebDevelopmentPage() {
               </div>
 
               <div className={edStyles.actionRow}>
-                <div style={{ width: 110, height: 90, flexShrink: 0 }} aria-hidden="true">
-                  <LottiePlayer
-                    src="/lottie/web-coding.json"
-                    loop
-                    style={{ width: '100%', height: '100%' }}
-                    ariaLabel="Custom web engineering animation"
-                  />
-                </div>
                 <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
                   Book Free Consultation →
                 </button>

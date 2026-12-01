@@ -285,6 +285,8 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
           eyebrow="FREQUENTLY ASKED QUESTIONS"
           heading="Practical answers before we scope."
           faqs={config.faqs}
+          lottieSrc={config.exampleImage ? config.lottieSrc : undefined}
+          lottieLabel={config.lottieLabel}
         />
 
         {/* 7. Final Conversion Band */}
@@ -304,16 +306,6 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
               </div>
 
               <div className={edStyles.actionRow}>
-                {config.exampleImage && (
-                  <div style={{ width: 110, height: 90, flexShrink: 0 }} aria-hidden="true">
-                    <LottiePlayer
-                      src={config.lottieSrc}
-                      loop
-                      style={{ width: '100%', height: '100%' }}
-                      ariaLabel={config.lottieLabel}
-                    />
-                  </div>
-                )}
                 <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
                   Book Free Consultation →
                 </button>

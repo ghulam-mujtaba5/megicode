@@ -629,7 +629,19 @@
   color: var(--ed-text-soft);
 }
 
-/* ── Divider-Only FAQ Accordion ── */
+/* ── Divider-Only FAQ Accordion (Asymmetric Split) ── */
+.faqSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.faqLottieWrap {
+  margin-top: 24px;
+  max-width: 220px;
+}
+
 .faqList {
   border-top: 1px solid var(--ed-border);
 }
@@ -700,9 +712,14 @@
   .explorerGrid,
   .showcaseStage,
   .pricingGrid,
-  .capRowGrid {
+  .capRowGrid,
+  .faqSplit {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .faqLottieWrap {
+    display: none;
   }
 
   .processRail,
