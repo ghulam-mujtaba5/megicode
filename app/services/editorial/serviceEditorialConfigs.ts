@@ -38,6 +38,7 @@ export interface EditorialServiceConfig {
   exampleSummary: string;
   exampleTags: string[];
   exampleImage?: string;
+  exampleIllustration?: string;
   exampleHref?: string;
   deliverySteps: { num: string; title: string; desc: string }[];
   faqs: FaqEntry[];
@@ -656,6 +657,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
     exampleSummary:
       'Mobile apps share typed REST/GraphQL APIs, authentication, and notification triggers with your web platform so data stays consistent everywhere.',
     exampleTags: ['React Native', 'Expo', 'TypeScript', 'PostgreSQL'],
+    exampleIllustration: '/images/services/illustrations/mobile-interface.svg',
     deliverySteps: [
       {
         num: '01',

@@ -96,9 +96,7 @@ function AutomationNodeFlow() {
 }
 
 function SaasBuilderMockup() {
-  const [stage, setStage] = useState<'wireframe' | 'campusaxis' | 'megilance' | 'analytics'>(
-    'campusaxis'
-  );
+  const [stage, setStage] = useState<'wireframe' | 'campusaxis' | 'analytics'>('campusaxis');
 
   const stageConfig = {
     wireframe: {
@@ -112,15 +110,10 @@ function SaasBuilderMockup() {
       alt: 'CampusAxis SaaS portal built by Megicode',
       caption: 'Stage 02 · CampusAxis: Multi-role academic SaaS serving active student workflows.',
     },
-    megilance: {
-      src: '/images/services/megilance-live.png',
-      alt: 'MegiLance freelance marketplace SaaS built by Megicode',
-      caption: 'Stage 03 · MegiLance: Milestone escrow & AI matching SaaS platform.',
-    },
     analytics: {
       src: '/projects/campusaxis-analytics-proof.webp',
       alt: 'CampusAxis production analytics proof',
-      caption: 'Stage 04 · Live Telemetry: Verified usage analytics and cohort reporting.',
+      caption: 'Stage 03 · Live Telemetry: Verified usage analytics and cohort reporting.',
     },
   }[stage];
 
@@ -130,9 +123,8 @@ function SaasBuilderMockup() {
         {(
           [
             ['wireframe', '01 Wireframe'],
-            ['campusaxis', '02 CampusAxis'],
-            ['megilance', '03 MegiLance'],
-            ['analytics', '04 Telemetry'],
+            ['campusaxis', '02 Shipped SaaS'],
+            ['analytics', '03 Live Telemetry'],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -333,6 +325,7 @@ function MobileScreensMockup() {
       >
         <div
           style={{
+            order: active === 'aesthetics' ? -1 : 1,
             transform: active === 'aesthetics' ? 'scale(1)' : 'scale(0.92)',
             opacity: active === 'aesthetics' ? 1 : 0.72,
             transition: 'all 0.25s ease',
@@ -347,6 +340,7 @@ function MobileScreensMockup() {
         </div>
         <div
           style={{
+            order: active === 'campusaxis' ? -1 : 1,
             transform: active === 'campusaxis' ? 'scale(1)' : 'scale(0.92)',
             opacity: active === 'campusaxis' ? 1 : 0.72,
             transition: 'all 0.25s ease',

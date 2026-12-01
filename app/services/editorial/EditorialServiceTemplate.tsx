@@ -197,6 +197,15 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
 
               {config.exampleImage ? (
                 <MacBookMockup imageSrc={config.exampleImage} imageAlt={config.exampleTitle} />
+              ) : config.exampleIllustration ? (
+                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={config.exampleIllustration}
+                    alt={config.exampleTitle}
+                    style={{ width: '100%', maxWidth: 360, height: 'auto', display: 'block' }}
+                  />
+                </div>
               ) : (
                 <div
                   style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
