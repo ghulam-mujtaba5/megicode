@@ -339,25 +339,13 @@ export function ServiceProofStrip({ proof, theme }: { proof: string; theme?: str
         padding: '1.1rem',
         borderRadius: 24,
         border: isDark ? '1px solid rgba(123,160,255,0.22)' : '1px solid rgba(69,115,223,0.16)',
-        background: isDark
-          ? 'linear-gradient(135deg, rgba(29,33,39,0.96), rgba(38,43,52,0.92))'
-          : 'linear-gradient(135deg, #ffffff, #f8fafc)',
-        boxShadow: isDark ? '0 24px 58px rgba(0,0,0,0.24)' : '0 22px 52px rgba(69,115,223,0.11)',
+        background: isDark ? '#232830' : '#ffffff',
+        boxShadow: isDark ? '0 18px 44px rgba(0,0,0,0.24)' : '0 16px 38px rgba(15,23,42,0.06)',
         color: text,
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'linear-gradient(135deg, rgba(69,115,223,0.1), transparent 42%), radial-gradient(circle at 92% 12%, rgba(45,79,162,0.13), transparent 32%)',
-          pointerEvents: 'none',
-        }}
-      />
       <div style={{ position: 'relative', zIndex: 1 }}>
         <div
           style={{
@@ -1323,12 +1311,8 @@ export function ServiceAnswerCapsule({
   const turnaround = resolvedCopy.answerCapsule?.turnaround || '2–6 Weeks';
   const ownership = resolvedCopy.answerCapsule?.ownership || '100% Full IP & Source Code Ownership';
 
-  const cardBg = isDark
-    ? 'linear-gradient(135deg, rgba(20, 26, 38, 0.95), rgba(30, 41, 59, 0.92))'
-    : 'linear-gradient(135deg, #ffffff, #f0f7ff)';
-  const border = isDark
-    ? '1px solid rgba(69, 115, 223, 0.35)'
-    : '1px solid rgba(69, 115, 223, 0.25)';
+  const cardBg = isDark ? '#232830' : '#ffffff';
+  const border = isDark ? '1px solid rgba(69, 115, 223, 0.3)' : '1px solid rgba(69, 115, 223, 0.2)';
   const textColor = isDark ? '#e2e8f0' : '#1e293b';
   const headingColor = isDark ? '#f8fafc' : '#0f172a';
 
@@ -1345,26 +1329,12 @@ export function ServiceAnswerCapsule({
         background: cardBg,
         border,
         boxShadow: isDark
-          ? '0 20px 50px rgba(0, 0, 0, 0.35), 0 0 30px rgba(69, 115, 223, 0.15)'
-          : '0 20px 50px rgba(69, 115, 223, 0.12), 0 4px 12px rgba(69, 115, 223, 0.05)',
+          ? '0 18px 44px rgba(0, 0, 0, 0.26)'
+          : '0 16px 38px rgba(15, 23, 42, 0.06)',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: 0,
-          right: 0,
-          width: 320,
-          height: 320,
-          background:
-            'radial-gradient(circle at top right, rgba(69, 115, 223, 0.18), transparent 70%)',
-          pointerEvents: 'none',
-        }}
-      />
-
       <div style={{ position: 'relative', zIndex: 1 }}>
         <div
           style={{

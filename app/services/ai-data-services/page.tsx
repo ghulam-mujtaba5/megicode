@@ -410,6 +410,8 @@ export default function AiDataServicesPage() {
 
   return (
     <div className={`${styles.pageRoot} ${themeClass}`}>
+      <div className={styles.bgGrid} aria-hidden="true" />
+
       <div
         className="desktop-navbar-wrapper"
         style={{ width: '100%', position: 'sticky', top: 0, zIndex: 2100 }}
@@ -431,13 +433,9 @@ export default function AiDataServicesPage() {
 
         {/* 01 Hero */}
         <section className={styles.heroSection} aria-labelledby="ai-data-hero-title">
-          <div className={styles.heroGlow} aria-hidden="true" />
           <div className={styles.heroGrid}>
             <div>
-              <span className={styles.eyebrowPill}>
-                <span className={styles.eyebrowDot} aria-hidden="true" />
-                AI DATA SERVICES
-              </span>
+              <span className={styles.eyebrowPill}>AI DATA SERVICES</span>
               <h1 id="ai-data-hero-title" className={styles.heroTitle}>
                 Human data for <span className={styles.heroTitleAccent}>better AI.</span>
               </h1>
@@ -495,34 +493,21 @@ export default function AiDataServicesPage() {
               <h2 id="overview-title" className={styles.sectionTitle}>
                 Your regional partner for AI training data.
               </h2>
-              <div className={styles.overviewParagraphs}>
-                <p>
-                  Megicode supports AI companies, research teams and data service providers with
-                  project-specific data collection, annotation and human evaluation.
-                </p>
-                <p>
-                  Based in Pakistan, we combine software engineering expertise with contributor
-                  recruitment, structured data workflows and quality control.
-                </p>
-                <p>
-                  From small pilot datasets to recurring data operations, we align recruitment,
-                  collection and delivery with your project requirements.
-                </p>
-              </div>
             </div>
 
-            <div className={styles.overviewVisualBox} aria-hidden="true">
-              <LottiePlayer
-                src="/lottie/07_data_analytics_growth.json"
-                loop
-                style={{ width: '100%', maxWidth: '280px', height: '210px' }}
-                ariaLabel="Structured data workflows and quality analytics animation"
-              />
-              <div className={styles.overviewBadgeRow}>
-                <span className={styles.overviewTag}>Pilot-First</span>
-                <span className={styles.overviewTag}>Engineering-Led</span>
-                <span className={styles.overviewTag}>Traceable QA</span>
-              </div>
+            <div className={styles.overviewParagraphs}>
+              <p>
+                Megicode supports AI companies, research teams and data service providers with
+                project-specific data collection, annotation and human evaluation.
+              </p>
+              <p>
+                Based in Pakistan, we combine software engineering expertise with contributor
+                recruitment, structured data workflows and quality control.
+              </p>
+              <p>
+                From small pilot datasets to recurring data operations, we align recruitment,
+                collection and delivery with your project requirements.
+              </p>
             </div>
           </div>
         </section>

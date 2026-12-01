@@ -8,43 +8,55 @@
 }
 
 .dark {
-  --ds-bg: #0c1220;
-  --ds-surface: #161f30;
-  --ds-surface-alt: #1b273e;
-  --ds-surface-glass: rgba(22, 31, 48, 0.78);
-  --ds-border: rgba(131, 169, 255, 0.16);
-  --ds-border-strong: rgba(131, 169, 255, 0.36);
-  --ds-primary: #416ed8;
-  --ds-accent: #83a9ff;
+  --ds-bg: #1d2127;
+  --ds-surface: #232830;
+  --ds-surface-alt: #282e38;
+  --ds-border: rgba(123, 160, 255, 0.16);
+  --ds-border-strong: rgba(69, 115, 223, 0.34);
+  --ds-primary: #4573df;
+  --ds-accent: #7ba0ff;
   --ds-text: #f1f5f9;
   --ds-text-muted: #94a3b8;
   --ds-text-soft: #cbd5e1;
-  --ds-shadow: 0 24px 60px rgba(3, 7, 18, 0.5);
+  --ds-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+  --ds-grid-line: rgba(123, 160, 255, 0.055);
   background-color: var(--ds-bg);
   color: var(--ds-text);
 }
 
 .light {
-  --ds-bg: #f5f8ff;
+  --ds-bg: #f8fafc;
   --ds-surface: #ffffff;
-  --ds-surface-alt: #edf3ff;
-  --ds-surface-glass: rgba(255, 255, 255, 0.88);
-  --ds-border: rgba(65, 110, 216, 0.16);
-  --ds-border-strong: rgba(65, 110, 216, 0.35);
-  --ds-primary: #416ed8;
-  --ds-accent: #2c55bc;
-  --ds-text: #0f172a;
+  --ds-surface-alt: #f1f5f9;
+  --ds-border: rgba(69, 115, 223, 0.14);
+  --ds-border-strong: rgba(69, 115, 223, 0.3);
+  --ds-primary: #4573df;
+  --ds-accent: #2d4fa2;
+  --ds-text: #111827;
   --ds-text-muted: #475569;
   --ds-text-soft: #334155;
-  --ds-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
+  --ds-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+  --ds-grid-line: rgba(69, 115, 223, 0.055);
   background-color: var(--ds-bg);
   color: var(--ds-text);
 }
 
+/* Clean architectural grid backdrop */
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--ds-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ds-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .mainContainer {
-  max-width: 1340px;
+  max-width: 1320px;
   margin: 0 auto;
-  /* 96px top padding clears the fixed 72px desktop navbar cleanly */
   padding: 96px 24px 96px;
   position: relative;
   z-index: 1;
@@ -57,26 +69,12 @@
 /* ── Hero ── */
 .heroSection {
   position: relative;
-  border-radius: 28px;
-  background: linear-gradient(145deg, rgba(29, 33, 39, 0.95) 0%, rgba(25, 29, 35, 0.98) 100%);
-  border: 1px solid var(--ds-border-strong);
+  border-radius: 24px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
   box-shadow: var(--ds-shadow);
-  padding: 56px 52px;
+  padding: 52px 48px;
   overflow: hidden;
-}
-
-.light .heroSection {
-  background: linear-gradient(135deg, rgba(69, 115, 223, 0.08) 0%, rgba(69, 115, 223, 0.02) 100%);
-}
-
-.heroGlow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 82% 24%, rgba(65, 110, 216, 0.28), transparent 46%),
-    radial-gradient(circle at 14% 88%, rgba(56, 189, 248, 0.14), transparent 42%),
-    radial-gradient(circle at 50% 0%, rgba(131, 169, 255, 0.14), transparent 50%);
-  pointer-events: none;
 }
 
 .heroGrid {
@@ -94,22 +92,14 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(65, 110, 216, 0.15);
-  border: 1px solid rgba(131, 169, 255, 0.3);
+  background: rgba(69, 115, 223, 0.12);
+  border: 1px solid var(--ds-border-strong);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ds-accent);
   margin-bottom: 18px;
-}
-
-.eyebrowDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 10px #38bdf8;
 }
 
 .eyebrow {
@@ -125,31 +115,33 @@
 }
 
 .heroTitle {
-  font-size: clamp(2.4rem, 4.6vw, 3.85rem);
+  font-size: clamp(2.35rem, 4.4vw, 3.7rem);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--ds-text);
   margin: 0 0 18px;
 }
 
 .heroTitleAccent {
-  background: linear-gradient(120deg, #83a9ff 0%, #38bdf8 55%, #a78bfa 100%);
+  background: linear-gradient(135deg, #4573df 0%, #7ba0ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
+  color: #7ba0ff;
 }
 
 .light .heroTitleAccent {
-  background: linear-gradient(120deg, #2c55bc 0%, #0284c7 60%, #6366f1 100%);
+  background: linear-gradient(135deg, #4573df 0%, #2d4fa2 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
+  color: #4573df;
 }
 
 .heroSubtitle {
-  font-size: 1.08rem;
-  line-height: 1.68;
+  font-size: 1.06rem;
+  line-height: 1.66;
   color: var(--ds-text-soft);
   max-width: 620px;
   margin: 0 0 28px;
@@ -168,23 +160,20 @@
   gap: 10px;
   padding: 14px 26px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #416ed8 0%, #2f59c4 100%);
+  background: #4573df;
   color: #ffffff;
   font-weight: 650;
   font-size: 0.96rem;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 10px 26px rgba(65, 110, 216, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
+    background-color 0.2s ease;
 }
 
 .primaryBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(65, 110, 216, 0.42);
-  filter: brightness(1.06);
+  background: #3863ca;
 }
 
 .secondaryBtn {
@@ -193,7 +182,7 @@
   gap: 8px;
   padding: 14px 22px;
   border-radius: 12px;
-  background: var(--ds-surface-glass);
+  background: var(--ds-surface-alt);
   color: var(--ds-text);
   font-weight: 600;
   font-size: 0.96rem;
@@ -207,24 +196,22 @@
 
 .secondaryBtn:hover {
   transform: translateY(-2px);
-  background: rgba(65, 110, 216, 0.12);
+  background: rgba(69, 115, 223, 0.12);
   border-color: var(--ds-accent);
 }
 
 /* Hero Visual Showcase */
 .heroVisualCard {
   position: relative;
-  background: var(--ds-surface-glass);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--ds-border-strong);
-  border-radius: 24px;
-  padding: 26px 22px 22px;
+  background: var(--ds-surface-alt);
+  border: 1px solid var(--ds-border);
+  border-radius: 20px;
+  padding: 24px 20px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  box-shadow: 0 18px 42px rgba(65, 110, 216, 0.16);
 }
 
 .heroModalityRow {
@@ -243,7 +230,7 @@
   border-radius: 999px;
   font-size: 0.76rem;
   font-weight: 600;
-  background: rgba(65, 110, 216, 0.12);
+  background: var(--ds-surface);
   border: 1px solid var(--ds-border);
   color: var(--ds-text-soft);
 }
@@ -253,7 +240,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 .trustItem {
@@ -275,11 +262,10 @@
 }
 
 .trustIconImg {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 6px 14px rgba(65, 110, 216, 0.22));
 }
 
 .trustTitle {
@@ -297,48 +283,47 @@
 
 /* ── Shared Section Layout ── */
 .section {
-  margin-top: 84px;
+  margin-top: 80px;
   scroll-margin-top: 100px;
 }
 
 .sectionHeader {
   max-width: 760px;
-  margin-bottom: 34px;
+  margin-bottom: 32px;
 }
 
 .sectionTitle {
-  font-size: clamp(1.75rem, 3.1vw, 2.45rem);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.16;
   letter-spacing: -0.025em;
   color: var(--ds-text);
   margin: 0 0 12px;
 }
 
 .sectionLead {
-  font-size: 1.03rem;
+  font-size: 1.02rem;
   line-height: 1.65;
   color: var(--ds-text-muted);
   margin: 0;
 }
 
-/* ── Overview Bento ── */
+/* ── Overview (Clean 2-Column Text Split) ── */
 .overviewCard {
   background: var(--ds-surface);
   border: 1px solid var(--ds-border);
-  border-radius: 24px;
+  border-radius: 22px;
   padding: 42px;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 0.95fr 1.25fr;
   gap: 40px;
-  align-items: center;
+  align-items: start;
 }
 
 .overviewParagraphs {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-top: 16px;
 }
 
 .overviewParagraphs p {
@@ -346,34 +331,6 @@
   font-size: 1.02rem;
   line-height: 1.72;
   color: var(--ds-text-soft);
-}
-
-.overviewVisualBox {
-  background: var(--ds-surface-alt);
-  border: 1px solid var(--ds-border);
-  border-radius: 20px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.overviewBadgeRow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.overviewTag {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 8px;
-  background: var(--ds-surface);
-  border: 1px solid var(--ds-border);
-  color: var(--ds-accent);
 }
 
 /* ── 6-Card Capability Grid ── */
@@ -387,7 +344,7 @@
   position: relative;
   background: var(--ds-surface);
   border: 1px solid var(--ds-border);
-  border-radius: 20px;
+  border-radius: 18px;
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -407,14 +364,14 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: var(--cap-accent, #416ed8);
+  background: var(--cap-accent, #4573df);
   opacity: 0.85;
 }
 
 .capabilityCard:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--cap-accent, var(--ds-border-strong));
-  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+  box-shadow: var(--ds-shadow);
 }
 
 .capTopRow {
@@ -425,9 +382,9 @@
 }
 
 .capIconBadge {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
   background: var(--ds-surface-alt);
   border: 1px solid var(--ds-border);
   display: inline-flex;
@@ -438,8 +395,8 @@
 }
 
 .capIconImg {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
 }
 
@@ -450,13 +407,13 @@
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(65, 110, 216, 0.12);
+  background: rgba(69, 115, 223, 0.1);
   color: var(--cap-accent, var(--ds-accent));
-  border: 1px solid rgba(131, 169, 255, 0.2);
+  border: 1px solid var(--ds-border);
 }
 
 .cardTitle {
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   font-weight: 750;
   color: var(--ds-text);
   margin: 0;
@@ -520,7 +477,7 @@
 }
 
 .infoCard:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--ds-border-strong);
 }
 
@@ -596,7 +553,7 @@
 .regionList {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .regionRow {
@@ -631,7 +588,7 @@
 }
 
 .langCard {
-  background: linear-gradient(160deg, var(--ds-surface-alt) 0%, var(--ds-surface) 100%);
+  background: var(--ds-surface-alt);
   border: 1px solid var(--ds-border-strong);
   border-radius: 16px;
   padding: 22px 14px;
@@ -698,9 +655,9 @@
   letter-spacing: 0.1em;
   padding: 5px 10px;
   border-radius: 8px;
-  background: rgba(65, 110, 216, 0.16);
+  background: rgba(69, 115, 223, 0.14);
   color: var(--ds-accent);
-  border: 1px solid rgba(131, 169, 255, 0.25);
+  border: 1px solid var(--ds-border-strong);
 }
 
 .phaseLabel {
@@ -714,7 +671,7 @@
 /* ── Why Megicode Accent Cards ── */
 .diffCard {
   position: relative;
-  background: linear-gradient(180deg, var(--ds-surface-alt) 0%, var(--ds-surface) 100%);
+  background: var(--ds-surface);
   border: 1px solid var(--ds-border);
   border-radius: 18px;
   padding: 26px;
@@ -731,8 +688,8 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #416ed8, #38bdf8);
-  opacity: 0.6;
+  background: #4573df;
+  opacity: 0.55;
 }
 
 /* ── Engagement Models ── */
@@ -748,9 +705,9 @@
 }
 
 .engagementFeatured {
-  background: linear-gradient(160deg, var(--ds-surface-alt) 0%, var(--ds-surface) 100%);
+  background: var(--ds-surface-alt);
   border-color: var(--ds-primary);
-  box-shadow: 0 16px 40px rgba(65, 110, 216, 0.2);
+  box-shadow: var(--ds-shadow);
 }
 
 .engagementTag {
@@ -761,14 +718,14 @@
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(65, 110, 216, 0.15);
+  background: rgba(69, 115, 223, 0.14);
   color: var(--ds-accent);
   margin-bottom: 10px;
 }
 
 .pricingBanner {
   margin-top: 22px;
-  background: var(--ds-surface-alt);
+  background: var(--ds-surface);
   border: 1px solid var(--ds-border-strong);
   border-radius: 16px;
   padding: 20px 24px;
@@ -837,10 +794,10 @@
 /* ── Final CTA ── */
 .finalCtaCard {
   position: relative;
-  background: linear-gradient(135deg, rgba(65, 110, 216, 0.22) 0%, var(--ds-surface) 58%);
+  background: var(--ds-surface);
   border: 1px solid var(--ds-border-strong);
-  border-radius: 24px;
-  padding: 50px 44px;
+  border-radius: 22px;
+  padding: 48px 44px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -892,7 +849,6 @@
 
 @media (max-width: 680px) {
   .mainContainer {
-    /* 84px top padding clears mobile navbar cleanly */
     padding: 84px 16px 64px;
   }
 
