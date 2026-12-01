@@ -4,7 +4,6 @@ import React from 'react';
 import { FaEnvelope } from 'react-icons/fa';
 
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { SITE_SOCIAL, getCopyrightText } from '@/lib/constants';
@@ -21,6 +20,7 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 import wfStyles from '../custom-web-development/custom-web-editorial.module.css';
 import servicePageCopy from '../servicePageCopy';
 import { EditorialFaqAccordion, TechLogoStrip } from './EditorialPrimitives';
+import { MacBookMockup } from './MagicShowcasePrimitives';
 import { ServiceHeroVisual } from './ServiceHeroVisuals';
 import edStyles from './serviceEditorial.module.css';
 import type { EditorialServiceConfig } from './serviceEditorialConfigs';
@@ -196,17 +196,7 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
               </div>
 
               {config.exampleImage ? (
-                <div className={edStyles.showcaseMediaWrap}>
-                  <Image
-                    src={config.exampleImage}
-                    alt={config.exampleTitle}
-                    width={900}
-                    height={560}
-                    unoptimized
-                    priority
-                    className={edStyles.showcaseImg}
-                  />
-                </div>
+                <MacBookMockup imageSrc={config.exampleImage} imageAlt={config.exampleTitle} />
               ) : (
                 <div
                   style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
@@ -318,7 +308,8 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
           eyebrow="FREQUENTLY ASKED QUESTIONS"
           heading="Practical answers before we scope."
           faqs={config.faqs}
-          lottieSrc={config.exampleImage ? config.lottieSrc : undefined}
+          illustrationSrc={config.faqIllustration}
+          lottieSrc={!config.faqIllustration && config.exampleImage ? config.lottieSrc : undefined}
           lottieLabel={config.lottieLabel}
         />
 

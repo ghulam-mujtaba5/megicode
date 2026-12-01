@@ -22,6 +22,7 @@ export interface EditorialServiceConfig {
   heroVisual: HeroVisualVariant;
   lottieSrc: string;
   lottieLabel: string;
+  faqIllustration?: string;
   techs: string[];
   problemKicker: string;
   problemHeading: string;
@@ -184,6 +185,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
   'ai-saas-mvp-development': {
     slug: 'ai-saas-mvp-development',
     layoutVariant: 'dark-spotlight',
+    faqIllustration: '/images/services/illustrations/wireframe-to-app.svg',
     kicker: 'SAAS & MVP DEVELOPMENT',
     heroTitlePrefix: 'From your first idea to ',
     heroTitleHighlight: 'your first users.',

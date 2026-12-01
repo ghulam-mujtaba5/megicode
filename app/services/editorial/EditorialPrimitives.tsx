@@ -79,12 +79,16 @@ export function EditorialFaqAccordion({
   faqs,
   lottieSrc,
   lottieLabel,
+  illustrationSrc,
+  illustrationAlt,
 }: {
   eyebrow?: string;
   heading?: string;
   faqs: FaqEntry[];
   lottieSrc?: string;
   lottieLabel?: string;
+  illustrationSrc?: string;
+  illustrationAlt?: string;
 }) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
@@ -97,7 +101,16 @@ export function EditorialFaqAccordion({
             <h2 id="editorial-faq-heading" className={styles.sectionH2}>
               {heading}
             </h2>
-            {lottieSrc && (
+            {illustrationSrc ? (
+              <div className={styles.faqLottieWrap}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={illustrationSrc}
+                  alt={illustrationAlt || ''}
+                  style={{ width: '100%', height: 'auto', maxHeight: 180, display: 'block' }}
+                />
+              </div>
+            ) : lottieSrc ? (
               <div className={styles.faqLottieWrap} aria-hidden="true">
                 <LottiePlayer
                   src={lottieSrc}
@@ -106,7 +119,7 @@ export function EditorialFaqAccordion({
                   ariaLabel={lottieLabel || 'Service illustration animation'}
                 />
               </div>
-            )}
+            ) : null}
           </div>
 
           <div className={styles.faqList}>

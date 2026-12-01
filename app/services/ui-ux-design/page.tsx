@@ -3,7 +3,6 @@
 import React from 'react';
 import { FaEnvelope } from 'react-icons/fa';
 
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { SITE_SOCIAL, getCopyrightText } from '@/lib/constants';
@@ -19,6 +18,7 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
 import wfStyles from '../custom-web-development/custom-web-editorial.module.css';
 import { EditorialFaqAccordion, TechLogoStrip } from '../editorial/EditorialPrimitives';
+import { MacBookMockup } from '../editorial/MagicShowcasePrimitives';
 import { ServiceHeroVisual } from '../editorial/ServiceHeroVisuals';
 import edStyles from '../editorial/serviceEditorial.module.css';
 import servicePageCopy from '../servicePageCopy';
@@ -298,17 +298,10 @@ export default function UiUxDesignPage() {
                 </Link>
               </div>
 
-              <div className={edStyles.showcaseMediaWrap}>
-                <Image
-                  src="/images/wajdan.png"
-                  alt="Wajdan Digital Alchemy responsive web interface"
-                  width={900}
-                  height={560}
-                  unoptimized
-                  priority
-                  className={edStyles.showcaseImg}
-                />
-              </div>
+              <MacBookMockup
+                imageSrc="/images/wajdan.png"
+                imageAlt="Wajdan Digital Alchemy responsive web interface"
+              />
             </div>
           </div>
         </section>

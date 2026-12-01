@@ -269,16 +269,49 @@ export default function AiDataServicesPage() {
             >
               <div className={edStyles.pipelineCol}>
                 <div className={edStyles.pipelineNode}>
-                  <span className={edStyles.listMarker} aria-hidden="true" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/services/speech-recording-env.jpg"
+                    alt=""
+                    style={{
+                      width: 42,
+                      height: 30,
+                      borderRadius: 6,
+                      objectFit: 'cover',
+                      flexShrink: 0,
+                    }}
+                  />
                   <span>Audio &amp; Regional Speech</span>
                 </div>
                 <div className={edStyles.pipelineNode}>
-                  <span className={edStyles.listMarker} aria-hidden="true" />
-                  <span>Field Vision &amp; Video</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/services/food-prep-env.jpg"
+                    alt=""
+                    style={{
+                      width: 42,
+                      height: 30,
+                      borderRadius: 6,
+                      objectFit: 'cover',
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span>Egocentric Vision &amp; Tasks</span>
                 </div>
                 <div className={edStyles.pipelineNode}>
-                  <span className={edStyles.listMarker} aria-hidden="true" />
-                  <span>Multilingual &amp; Domain Text</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/services/warehouse-logistics-env.jpg"
+                    alt=""
+                    style={{
+                      width: 42,
+                      height: 30,
+                      borderRadius: 6,
+                      objectFit: 'cover',
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span>Field Robotics &amp; Multimodal</span>
                 </div>
               </div>
 
@@ -618,8 +651,8 @@ export default function AiDataServicesPage() {
           eyebrow="FREQUENTLY ASKED QUESTIONS"
           heading="Commercial & operational details."
           faqs={faqs}
-          lottieSrc="/lottie/ai-brain.json"
-          lottieLabel="AI training data intelligence animation"
+          illustrationSrc="/images/services/illustrations/coding-architecture.svg"
+          illustrationAlt="Structured AI data pipeline illustration"
         />
 
         {/* 7. Final Conversion Band */}

@@ -23,7 +23,7 @@ import {
   CodeComparison,
   CompareSlider,
   IPhoneMockup,
-  SafariMockup,
+  MacBookMockup,
 } from './MagicShowcasePrimitives';
 import styles from './serviceHeroVisuals.module.css';
 
@@ -66,12 +66,10 @@ export function ServiceHeroVisual({ variant }: { variant: HeroVisualVariant }) {
 
 function CustomSoftwareMockup() {
   return (
-    <SafariMockup
-      url="app.aestheticsplace.pk · Clinic Operations Portal"
+    <MacBookMockup
       imageSrc="/images/aesthetics-clinic.png"
       imageAlt="The Aesthetics Place full-stack clinic operations and booking platform built by Megicode"
-      badge="Shipped Platform"
-      caption="Real Megicode client delivery: role-based scheduling, patient intake & billing portal."
+      caption="Real Megicode client delivery: role-based clinic scheduling, patient intake & billing portal."
     />
   );
 }
@@ -98,137 +96,134 @@ function AutomationNodeFlow() {
 }
 
 function SaasBuilderMockup() {
+  const [stage, setStage] = useState<'wireframe' | 'campusaxis' | 'megilance' | 'analytics'>(
+    'campusaxis'
+  );
+
+  const stageConfig = {
+    wireframe: {
+      src: '/images/services/illustrations/wireframe-to-app.svg',
+      alt: 'Wireframe to product architecture blueprint',
+      caption:
+        'Stage 01 · Wireframe: Scope, user roles, and information hierarchy validated first.',
+    },
+    campusaxis: {
+      src: '/images/campusaxis.png',
+      alt: 'CampusAxis SaaS portal built by Megicode',
+      caption: 'Stage 02 · CampusAxis: Multi-role academic SaaS serving active student workflows.',
+    },
+    megilance: {
+      src: '/images/services/megilance-live.png',
+      alt: 'MegiLance freelance marketplace SaaS built by Megicode',
+      caption: 'Stage 03 · MegiLance: Milestone escrow & AI matching SaaS platform.',
+    },
+    analytics: {
+      src: '/projects/campusaxis-analytics-proof.webp',
+      alt: 'CampusAxis production analytics proof',
+      caption: 'Stage 04 · Live Telemetry: Verified usage analytics and cohort reporting.',
+    },
+  }[stage];
+
   return (
-    <SafariMockup
-      url="campusaxis.pk · Multi-Tenant Academic SaaS"
-      imageSrc="/images/campusaxis.png"
-      imageAlt="CampusAxis SaaS portal built by Megicode"
-      badge="Shipped SaaS"
-      caption="Real Megicode platform: multi-role accounts, structured workflows & production deployment."
-    />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className={styles.toggleGroup} role="tablist" aria-label="SaaS build stage">
+        {(
+          [
+            ['wireframe', '01 Wireframe'],
+            ['campusaxis', '02 CampusAxis'],
+            ['megilance', '03 MegiLance'],
+            ['analytics', '04 Telemetry'],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={stage === key}
+            className={`${styles.toggleBtn} ${stage === key ? styles.toggleActive : ''}`}
+            onClick={() => setStage(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <MacBookMockup
+        imageSrc={stageConfig.src}
+        imageAlt={stageConfig.alt}
+        caption={stageConfig.caption}
+      />
+    </div>
   );
 }
 
 function UiUxBeforeAfter() {
   return (
     <CompareSlider
-      title="UI/UX Interface Clarity · Before vs After"
+      fullBleed
+      title="UI/UX Architecture · Wireframe vs Shipped Interface"
       beforeContent={
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: '100%' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span
-              style={{
-                padding: '3px 9px',
-                borderRadius: 999,
-                fontSize: '0.68rem',
-                fontWeight: 700,
-                background: 'rgba(248, 113, 113, 0.16)',
-                color: '#fca5a5',
-              }}
-            >
-              BEFORE · HIGH FRICTION
-            </span>
-            <span style={{ fontSize: '0.72rem', opacity: 0.7 }}>Unstructured Flow</span>
-          </div>
-          <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>
-            Legacy Onboarding (14 Mixed Fields)
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, opacity: 0.72 }}>
-            <div
-              style={{ padding: 8, border: '1px dashed rgba(255,255,255,0.2)', fontSize: '0.7rem' }}
-            >
-              Account / Billing / Team ID*
-            </div>
-            <div
-              style={{ padding: 8, border: '1px dashed rgba(255,255,255,0.2)', fontSize: '0.7rem' }}
-            >
-              Tax / Region Code*
-            </div>
-            <div
-              style={{ padding: 8, border: '1px dashed rgba(255,255,255,0.2)', fontSize: '0.7rem' }}
-            >
-              Manual CSV Template
-            </div>
-            <div
-              style={{ padding: 8, border: '1px dashed rgba(255,255,255,0.2)', fontSize: '0.7rem' }}
-            >
-              Unclear Permissions
-            </div>
-          </div>
-          <div style={{ marginTop: 'auto', display: 'flex', gap: 8 }}>
-            <span
-              style={{
-                padding: '6px 10px',
-                background: '#475569',
-                borderRadius: 4,
-                fontSize: '0.72rem',
-              }}
-            >
-              Submit
-            </span>
-            <span
-              style={{
-                padding: '6px 10px',
-                background: '#475569',
-                borderRadius: 4,
-                fontSize: '0.72rem',
-              }}
-            >
-              Reset Form
-            </span>
-          </div>
+        <div
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            background: '#141b29',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/services/illustrations/approved-wireframe.svg"
+            alt="Wireframe and component layout stage"
+            style={{ width: '84%', height: '84%', objectFit: 'contain' }}
+          />
+          <span
+            style={{
+              position: 'absolute',
+              top: 12,
+              left: 12,
+              padding: '4px 10px',
+              borderRadius: 999,
+              fontSize: '0.68rem',
+              fontWeight: 700,
+              background: 'rgba(15, 23, 42, 0.85)',
+              color: '#cbd5e1',
+              border: '1px solid rgba(148, 163, 184, 0.3)',
+            }}
+          >
+            BEFORE · WIREFRAME FLOW
+          </span>
         </div>
       }
       afterContent={
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, height: '100%' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span
-              style={{
-                padding: '3px 9px',
-                borderRadius: 999,
-                fontSize: '0.68rem',
-                fontWeight: 700,
-                background: 'rgba(69, 115, 223, 0.16)',
-                color: 'var(--ed-accent)',
-              }}
-            >
-              AFTER · MEGICODE SYSTEM
-            </span>
-            <span style={{ fontSize: '0.72rem', color: 'var(--ed-text-muted)' }}>Step 1 of 2</span>
-          </div>
-          <div style={{ fontSize: '0.96rem', fontWeight: 800 }}>Guided Workspace Setup</div>
-          <div
+        <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+          <Image
+            src="/images/wajdan.png"
+            alt="Shipped responsive editorial web UI built by Megicode"
+            width={900}
+            height={560}
+            unoptimized
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
+          />
+          <span
             style={{
-              padding: '12px 14px',
-              borderRadius: 10,
-              border: '1px solid var(--ed-border-strong)',
-              background: 'var(--ed-bg-alt)',
+              position: 'absolute',
+              top: 12,
+              right: 12,
+              padding: '4px 10px',
+              borderRadius: 999,
+              fontSize: '0.68rem',
+              fontWeight: 700,
+              background: 'var(--ed-primary)',
+              color: '#ffffff',
             }}
           >
-            <div style={{ fontSize: '0.72rem', color: 'var(--ed-text-muted)', marginBottom: 4 }}>
-              Primary Workspace Goal
-            </div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>
-              Launch Client Operations Portal
-            </div>
-          </div>
-          <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span
-              style={{
-                padding: '8px 14px',
-                borderRadius: 8,
-                background: 'var(--ed-primary)',
-                color: '#ffffff',
-                fontSize: '0.76rem',
-                fontWeight: 700,
-              }}
-            >
-              Continue →
-            </span>
-            <span style={{ fontSize: '0.74rem', color: 'var(--ed-text-muted)' }}>
-              Save &amp; resume anytime
-            </span>
-          </div>
+            AFTER · SHIPPED UI
+          </span>
         </div>
       }
     />
@@ -236,118 +231,176 @@ function UiUxBeforeAfter() {
 }
 
 function DevOpsPipelineSim() {
+  const [step, setStep] = useState(2);
+  const stages = [
+    '01 Code Commit',
+    '02 Automated Tests',
+    '03 Docker Build',
+    '04 Staging Gate',
+    '05 Production',
+  ];
+
   return (
-    <AnimatedBeamWorkflow
-      headerLabel="CI/CD & Cloud Delivery · Illustrative"
-      statusText="Zero-Downtime Flow"
-      inputs={[
-        { id: 'github', label: 'GitHub PR Merge', icon: <SiGithub size={14} /> },
-        { id: 'docker', label: 'Docker Image Build', icon: <SiDocker size={14} /> },
-        { id: 'terraform', label: 'Terraform IaC Plan', icon: <SiTerraform size={14} /> },
-      ]}
-      hubTitle="Release Gate"
-      hubSubtitle="Tests · Security · Health Probes"
-      outputs={[
-        { id: 'aws', label: 'AWS Production', icon: <FaAws size={14} /> },
-        { id: 'k8s', label: 'Kubernetes Rollout', icon: <SiKubernetes size={14} /> },
-        { id: 'grafana', label: 'Grafana Telemetry', icon: <SiGrafana size={14} /> },
-      ]}
-    />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <AnimatedBeamWorkflow
+        headerLabel="CI/CD & Cloud Delivery · Illustrative"
+        statusText={stages[step]}
+        inputs={[
+          { id: 'github', label: 'GitHub PR Merge', icon: <SiGithub size={14} /> },
+          { id: 'docker', label: 'Docker Image Build', icon: <SiDocker size={14} /> },
+          { id: 'terraform', label: 'Terraform IaC Plan', icon: <SiTerraform size={14} /> },
+        ]}
+        hubTitle="Release Gate"
+        hubSubtitle="Tests · Security · Health Probes"
+        outputs={[
+          { id: 'aws', label: 'AWS Production', icon: <FaAws size={14} /> },
+          { id: 'k8s', label: 'Kubernetes Rollout', icon: <SiKubernetes size={14} /> },
+          { id: 'grafana', label: 'Grafana Telemetry', icon: <SiGrafana size={14} /> },
+        ]}
+      />
+
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 12,
+          padding: '10px 14px',
+          borderRadius: 12,
+          border: '1px solid var(--ed-border)',
+          background: 'var(--ed-bg-card)',
+        }}
+      >
+        <span style={{ fontSize: '0.78rem', color: 'var(--ed-text-soft)' }}>
+          Pipeline Stage: <strong>{stages[step]}</strong>
+        </span>
+        <button
+          type="button"
+          onClick={() => setStep((s) => (s + 1) % stages.length)}
+          style={{
+            padding: '6px 12px',
+            borderRadius: 8,
+            border: '1px solid var(--ed-primary)',
+            background: 'var(--ed-primary)',
+            color: '#ffffff',
+            fontSize: '0.74rem',
+            fontWeight: 700,
+            cursor: 'pointer',
+          }}
+        >
+          Advance Simulation →
+        </button>
+      </div>
+    </div>
   );
 }
 
 function MobileScreensMockup() {
+  const [active, setActive] = useState<'aesthetics' | 'campusaxis'>('aesthetics');
+
   return (
-    <IPhoneMockup ariaLabel="Mobile application interface inside iPhone frame">
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+      <div className={styles.toggleGroup} role="tablist" aria-label="Mobile screen preview">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={active === 'aesthetics'}
+          className={`${styles.toggleBtn} ${active === 'aesthetics' ? styles.toggleActive : ''}`}
+          onClick={() => setActive('aesthetics')}
+        >
+          Clinic Portal Mobile
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={active === 'campusaxis'}
+          className={`${styles.toggleBtn} ${active === 'campusaxis' ? styles.toggleActive : ''}`}
+          onClick={() => setActive('campusaxis')}
+        >
+          CampusAxis Mobile
+        </button>
+      </div>
+
       <div
         style={{
-          padding: '8px 14px 14px',
           display: 'flex',
-          flexDirection: 'column',
-          gap: 10,
-          flex: 1,
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 16,
+          width: '100%',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--ed-accent)' }}>
-            MOBILE PORTAL · iOS &amp; ANDROID
-          </span>
-          <span style={{ fontSize: '0.68rem', color: 'var(--ed-text-muted)' }}>Offline Sync</span>
-        </div>
-
         <div
           style={{
-            padding: '12px',
-            borderRadius: 12,
-            background: 'var(--ed-bg-alt)',
-            border: '1px solid var(--ed-border)',
+            transform: active === 'aesthetics' ? 'scale(1)' : 'scale(0.92)',
+            opacity: active === 'aesthetics' ? 1 : 0.72,
+            transition: 'all 0.25s ease',
           }}
         >
-          <div style={{ fontSize: '0.68rem', color: 'var(--ed-text-muted)' }}>Next Scheduled</div>
-          <div style={{ fontSize: '0.88rem', fontWeight: 800, marginTop: 2 }}>
-            Client Onboarding Review
-          </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--ed-accent)', marginTop: 4 }}>
-            Today · 2:30 PM · Push Ready
-          </div>
+          <IPhoneMockup
+            finish="black"
+            imageSrc="/images/services/mobile-aesthetics.png"
+            imageAlt="Aesthetics Place responsive mobile interface"
+            ariaLabel="Aesthetics Place mobile screen inside iPhone 15 Pro Black Titanium frame"
+          />
         </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-          <div
-            style={{
-              padding: 10,
-              borderRadius: 10,
-              border: '1px solid var(--ed-border)',
-              background: 'var(--ed-bg-card)',
-            }}
-          >
-            <div style={{ fontSize: '0.68rem', color: 'var(--ed-text-muted)' }}>Check-ins</div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>18 Active</div>
-          </div>
-          <div
-            style={{
-              padding: 10,
-              borderRadius: 10,
-              border: '1px solid var(--ed-border)',
-              background: 'var(--ed-bg-card)',
-            }}
-          >
-            <div style={{ fontSize: '0.68rem', color: 'var(--ed-text-muted)' }}>Approvals</div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>4 Pending</div>
-          </div>
-        </div>
-
         <div
           style={{
-            marginTop: 'auto',
-            paddingTop: 10,
-            borderTop: '1px solid var(--ed-border)',
-            display: 'flex',
-            justifyContent: 'space-around',
-            fontSize: '0.68rem',
-            fontWeight: 600,
-            color: 'var(--ed-text-muted)',
+            transform: active === 'campusaxis' ? 'scale(1)' : 'scale(0.92)',
+            opacity: active === 'campusaxis' ? 1 : 0.72,
+            transition: 'all 0.25s ease',
           }}
         >
-          <span style={{ color: 'var(--ed-accent)' }}>Home</span>
-          <span>Bookings</span>
-          <span>Alerts</span>
-          <span>Profile</span>
+          <IPhoneMockup
+            finish="natural"
+            imageSrc="/images/services/mobile-campusaxis.png"
+            imageAlt="CampusAxis responsive mobile interface"
+            ariaLabel="CampusAxis mobile screen inside iPhone 15 Pro Natural Titanium frame"
+          />
         </div>
       </div>
-    </IPhoneMockup>
+    </div>
   );
 }
 
 function AnalyticsDashboardMockup() {
+  const [windowKey, setWindowKey] = useState<'7d' | '30d' | '90d'>('30d');
+  const note = {
+    '7d': '7-Day Filter · Short-window acquisition & event funnel check.',
+    '30d': '30-Day Filter · CampusAxis production analytics & cohort retention.',
+    '90d': '90-Day Filter · Quarterly product engagement & channel attribution.',
+  }[windowKey];
+
   return (
-    <SafariMockup
-      url="analytics.campusaxis.pk · Cohort & Funnel Telemetry"
-      imageSrc="/projects/campusaxis-analytics-proof.webp"
-      imageAlt="CampusAxis production analytics dashboard built by Megicode"
-      badge="Live Telemetry"
-      caption="Real Megicode analytics implementation: verified event pipelines and cohort reporting."
-    />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className={styles.toggleGroup} role="tablist" aria-label="Analytics timeframe filter">
+        {(
+          [
+            ['7d', '7 Days'],
+            ['30d', '30 Days'],
+            ['90d', '90 Days'],
+          ] as const
+        ).map(([k, l]) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={windowKey === k}
+            className={`${styles.toggleBtn} ${windowKey === k ? styles.toggleActive : ''}`}
+            onClick={() => setWindowKey(k)}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+
+      <MacBookMockup
+        imageSrc="/projects/campusaxis-analytics-proof.webp"
+        imageAlt="CampusAxis production analytics dashboard built by Megicode"
+        caption={note}
+      />
+    </div>
   );
 }
 

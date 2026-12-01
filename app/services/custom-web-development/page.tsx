@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { FaArrowLeft, FaArrowRight, FaEnvelope } from 'react-icons/fa';
 
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { SITE_SOCIAL, getCopyrightText } from '@/lib/constants';
@@ -18,6 +17,7 @@ import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
 import { EditorialFaqAccordion, TechLogoStrip } from '../editorial/EditorialPrimitives';
+import { MacBookMockup } from '../editorial/MagicShowcasePrimitives';
 import { ServiceHeroVisual } from '../editorial/ServiceHeroVisuals';
 import edStyles from '../editorial/serviceEditorial.module.css';
 import servicePageCopy from '../servicePageCopy';
@@ -347,17 +347,7 @@ export default function CustomWebDevelopmentPage() {
                 </div>
               </div>
 
-              <div className={edStyles.showcaseMediaWrap}>
-                <Image
-                  src={currentProject.image}
-                  alt={currentProject.title}
-                  width={900}
-                  height={560}
-                  unoptimized
-                  priority
-                  className={edStyles.showcaseImg}
-                />
-              </div>
+              <MacBookMockup imageSrc={currentProject.image} imageAlt={currentProject.title} />
             </div>
           </div>
         </section>

@@ -70,15 +70,77 @@ export function SafariMockup({
   );
 }
 
+interface MacBookMockupProps {
+  imageSrc: string;
+  imageAlt: string;
+  caption?: string;
+}
+
+export function MacBookMockup({ imageSrc, imageAlt, caption }: MacBookMockupProps) {
+  return (
+    <div className={styles.macbookOuter}>
+      <div className={styles.macbookWrap}>
+        <div className={styles.macbookScreen}>
+          <Image
+            src={imageSrc}
+            alt={imageAlt}
+            width={1100}
+            height={700}
+            unoptimized
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
+          />
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/services/devices/macbook-pro-space-black.svg"
+          alt=""
+          aria-hidden="true"
+          className={styles.macbookFrame}
+        />
+      </div>
+      {caption ? <div className={styles.macbookCaption}>{caption}</div> : null}
+    </div>
+  );
+}
+
 interface IPhoneMockupProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  imageSrc?: string;
+  imageAlt?: string;
   ariaLabel?: string;
+  finish?: 'natural' | 'black';
 }
 
 export function IPhoneMockup({
   children,
-  ariaLabel = 'Mobile application frame',
+  imageSrc,
+  imageAlt = 'Mobile application screen',
+  ariaLabel = 'iPhone 15 Pro mobile application frame',
+  finish = 'natural',
 }: IPhoneMockupProps) {
+  if (imageSrc) {
+    const frameSrc =
+      finish === 'black'
+        ? '/images/services/devices/iphone-15-pro-black.svg'
+        : '/images/services/devices/iphone-15-pro-natural.svg';
+    return (
+      <div className={styles.iphoneHardwareWrap} aria-label={ariaLabel}>
+        <div className={styles.iphoneHardwareScreen}>
+          <Image
+            src={imageSrc}
+            alt={imageAlt}
+            width={390}
+            height={844}
+            unoptimized
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
+          />
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={frameSrc} alt="" aria-hidden="true" className={styles.iphoneHardwareFrame} />
+      </div>
+    );
+  }
+
   return (
     <div className={styles.iphoneOuter} aria-label={ariaLabel}>
       <div className={styles.iphoneScreen}>
@@ -223,9 +285,15 @@ interface CompareSliderProps {
   title: string;
   beforeContent: React.ReactNode;
   afterContent: React.ReactNode;
+  fullBleed?: boolean;
 }
 
-export function CompareSlider({ title, beforeContent, afterContent }: CompareSliderProps) {
+export function CompareSlider({
+  title,
+  beforeContent,
+  afterContent,
+  fullBleed = false,
+}: CompareSliderProps) {
   const [percent, setPercent] = useState(56);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -253,12 +321,20 @@ export function CompareSlider({ title, beforeContent, afterContent }: CompareSli
         onPointerDown={(e) => updateFromClientX(e.clientX)}
       >
         {/* Base Layer: After (Clean Redesigned UI) */}
-        <div className={`${styles.compareLayer} ${styles.compareAfterLayer}`}>{afterContent}</div>
+        <div
+          className={`${styles.compareLayer} ${styles.compareAfterLayer}`}
+          style={fullBleed ? { padding: 0 } : undefined}
+        >
+          {afterContent}
+        </div>
 
         {/* Clipped Layer: Before (Legacy / Friction UI) */}
         <div
           className={`${styles.compareLayer} ${styles.compareBeforeLayer}`}
-          style={{ clipPath: `inset(0 ${100 - percent}% 0 0)` }}
+          style={{
+            clipPath: `inset(0 ${100 - percent}% 0 0)`,
+            ...(fullBleed ? { padding: 0 } : {}),
+          }}
         >
           {beforeContent}
         </div>
