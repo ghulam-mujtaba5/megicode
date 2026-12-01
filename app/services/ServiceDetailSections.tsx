@@ -763,7 +763,8 @@ export function ServiceUsabilityBlocks({ copy, theme }: { copy: ServicePageCopy;
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+          gridTemplateColumns:
+            copy.outcomes.length === 3 ? '1fr' : 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
           gap: '1rem',
         }}
       >
@@ -1235,7 +1236,7 @@ export function ServiceFAQs({ faqs, theme }: { faqs: { q: string; a: string }[];
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))',
           gap: '0.85rem',
           alignItems: 'start',
         }}

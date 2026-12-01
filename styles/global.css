@@ -332,6 +332,8 @@ main:has(.service-hero-gradient)::before {
 main:has(.service-hero-gradient) > * {
   position: relative;
   z-index: 1;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
 }
 
 main:has(.service-hero-gradient) [class*='bgShape'],
@@ -345,6 +347,7 @@ main:has(.service-hero-gradient) [class*='ctaOverlay'] {
 
 /* Unify legacy service detail section cards & spacing */
 main:has(.service-hero-gradient) [class*='overviewSection'],
+main:has(.service-hero-gradient) [class*='whySection'],
 main:has(.service-hero-gradient) [class*='processSection'],
 main:has(.service-hero-gradient) [class*='techSection'],
 main:has(.service-hero-gradient) [class*='howSection'],
@@ -373,6 +376,7 @@ main:has(.service-hero-gradient) [class*='engagementCard'] {
 }
 
 [data-theme='dark'] main:has(.service-hero-gradient) [class*='overviewSection'],
+[data-theme='dark'] main:has(.service-hero-gradient) [class*='whySection'],
 [data-theme='dark'] main:has(.service-hero-gradient) [class*='processSection'],
 [data-theme='dark'] main:has(.service-hero-gradient) [class*='techSection'],
 [data-theme='dark'] main:has(.service-hero-gradient) [class*='howSection'],
@@ -392,6 +396,10 @@ main:has(.service-hero-gradient) [class*='engagementCard'] {
   background: #1d2127 !important;
   border: 1px solid rgba(123, 160, 255, 0.16) !important;
   box-shadow: none !important;
+}
+
+main:has(.service-hero-gradient) [class*='whySection'] > div:last-child:has(> img) {
+  display: none !important;
 }
 
 [data-theme='dark'] main:has(.service-hero-gradient) [class*='howCard'] h3,
@@ -459,8 +467,9 @@ main:has(.service-hero-gradient) [class*='engagementCard'] {
   border-radius: 20px !important;
   box-shadow: none !important;
   width: 100% !important;
-  max-width: 340px !important;
-  margin: 0 auto !important;
+  max-width: 440px !important;
+  min-height: 260px !important;
+  margin: 0 0 0 auto !important;
   padding: 1.5rem !important;
   box-sizing: border-box !important;
 }
@@ -478,6 +487,9 @@ main:has(.service-hero-gradient) [class*='engagementCard'] {
   }
   .service-hero-gradient [class*='heroTextBlock'] {
     text-align: center !important;
+  }
+  .service-hero-gradient [class*='heroImageCard'] {
+    margin: 0 auto !important;
   }
 }
 
