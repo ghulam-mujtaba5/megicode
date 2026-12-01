@@ -4,7 +4,10 @@ import React, { useRef, useState } from 'react';
 
 import Image from 'next/image';
 
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+
 import styles from './magicShowcase.module.css';
+import edStyles from './serviceEditorial.module.css';
 
 interface SafariMockupProps {
   url: string;
@@ -395,6 +398,64 @@ export function CodeComparison({
           <code>{afterCode}</code>
         </pre>
       </div>
+    </div>
+  );
+}
+
+export interface TimelineStepItem {
+  num: string;
+  title: string;
+  desc: string;
+}
+
+interface ScrollStepTimelineProps {
+  steps: TimelineStepItem[];
+  labelPrefix?: string;
+}
+
+export function ScrollStepTimeline({ steps, labelPrefix = 'STEP' }: ScrollStepTimelineProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start 72%', 'end 68%'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  return (
+    <div ref={containerRef} className={edStyles.zigZagTimeline} style={{ marginBottom: 56 }}>
+      <div className={edStyles.zigZagProgress} aria-hidden="true">
+        <motion.div
+          className={edStyles.zigZagProgressBar}
+          style={{ scaleY: prefersReducedMotion ? 1 : smoothProgress }}
+        />
+      </div>
+
+      {steps.map((step, idx) => {
+        const card = (
+          <div className={edStyles.zigZagCard}>
+            <span className={edStyles.processNum}>
+              {labelPrefix} {step.num}
+            </span>
+            <h3 className={edStyles.processTitle}>{step.title}</h3>
+            <p className={edStyles.processDesc}>{step.desc}</p>
+          </div>
+        );
+        const empty = <div className={edStyles.zigZagEmpty} aria-hidden="true" />;
+        return (
+          <div key={step.num} className={edStyles.zigZagRow}>
+            {idx % 2 === 0 ? card : empty}
+            <div className={edStyles.zigZagNode} aria-hidden="true">
+              {step.num}
+            </div>
+            {idx % 2 === 0 ? empty : card}
+          </div>
+        );
+      })}
     </div>
   );
 }

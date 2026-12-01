@@ -450,7 +450,7 @@
 .envMediaCard {
   border-radius: 14px;
   border: 1px solid var(--ed-border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--ed-bg);
   overflow: hidden;
   display: flex;
   flex-direction: column;

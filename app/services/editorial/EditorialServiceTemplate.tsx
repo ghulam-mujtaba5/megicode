@@ -20,7 +20,7 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 import wfStyles from '../custom-web-development/custom-web-editorial.module.css';
 import servicePageCopy from '../servicePageCopy';
 import { EditorialFaqAccordion, TechLogoStrip } from './EditorialPrimitives';
-import { MacBookMockup } from './MagicShowcasePrimitives';
+import { MacBookMockup, ScrollStepTimeline } from './MagicShowcasePrimitives';
 import { ServiceHeroVisual } from './ServiceHeroVisuals';
 import edStyles from './serviceEditorial.module.css';
 import type { EditorialServiceConfig } from './serviceEditorialConfigs';
@@ -234,27 +234,7 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
             </div>
 
             {variant === 'zig-zag' ? (
-              <div className={edStyles.zigZagTimeline} style={{ marginBottom: 56 }}>
-                {config.deliverySteps.map((step, idx) => {
-                  const card = (
-                    <div className={edStyles.zigZagCard}>
-                      <span className={edStyles.processNum}>STEP {step.num}</span>
-                      <h3 className={edStyles.processTitle}>{step.title}</h3>
-                      <p className={edStyles.processDesc}>{step.desc}</p>
-                    </div>
-                  );
-                  const empty = <div className={edStyles.zigZagEmpty} aria-hidden="true" />;
-                  return (
-                    <div key={step.num} className={edStyles.zigZagRow}>
-                      {idx % 2 === 0 ? card : empty}
-                      <div className={edStyles.zigZagNode} aria-hidden="true">
-                        {step.num}
-                      </div>
-                      {idx % 2 === 0 ? empty : card}
-                    </div>
-                  );
-                })}
-              </div>
+              <ScrollStepTimeline steps={config.deliverySteps} labelPrefix="STEP" />
             ) : (
               <div
                 className={

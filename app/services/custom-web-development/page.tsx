@@ -17,7 +17,7 @@ import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
 import { EditorialFaqAccordion, TechLogoStrip } from '../editorial/EditorialPrimitives';
-import { MacBookMockup } from '../editorial/MagicShowcasePrimitives';
+import { MacBookMockup, ScrollStepTimeline } from '../editorial/MagicShowcasePrimitives';
 import { ServiceHeroVisual } from '../editorial/ServiceHeroVisuals';
 import edStyles from '../editorial/serviceEditorial.module.css';
 import servicePageCopy from '../servicePageCopy';
@@ -362,27 +362,7 @@ export default function CustomWebDevelopmentPage() {
               </h2>
             </div>
 
-            <div className={edStyles.zigZagTimeline} style={{ marginBottom: 56 }}>
-              {deliverySteps.map((step, idx) => {
-                const card = (
-                  <div className={edStyles.zigZagCard}>
-                    <span className={edStyles.processNum}>STEP {step.num}</span>
-                    <h3 className={edStyles.processTitle}>{step.title}</h3>
-                    <p className={edStyles.processDesc}>{step.desc}</p>
-                  </div>
-                );
-                const empty = <div className={edStyles.zigZagEmpty} aria-hidden="true" />;
-                return (
-                  <div key={step.num} className={edStyles.zigZagRow}>
-                    {idx % 2 === 0 ? card : empty}
-                    <div className={edStyles.zigZagNode} aria-hidden="true">
-                      {step.num}
-                    </div>
-                    {idx % 2 === 0 ? empty : card}
-                  </div>
-                );
-              })}
-            </div>
+            <ScrollStepTimeline steps={deliverySteps} labelPrefix="STEP" />
 
             <div className={edStyles.pricingGrid}>
               {serviceCopy.pricingTiers.map((tier) => (

@@ -192,17 +192,18 @@
   border-bottom: 1px solid var(--ed-border);
 }
 
-/* High-contrast full-bleed dark editorial band (works in both light & dark themes) */
+/* High-contrast editorial band (theme-aware in both light & dark modes) */
 .bandDarkEditorial {
   padding: clamp(56px, 6vw, 88px) 0;
-  background: #141923;
-  color: #f1f5f9;
-  --ed-text: #f1f5f9;
-  --ed-text-soft: #cbd5e1;
-  --ed-text-muted: #94a3b8;
-  --ed-accent: #7ba0ff;
-  --ed-border: rgba(123, 160, 255, 0.18);
-  --ed-bg-alt: #1c2331;
+  background: var(--ed-bg-alt);
+  border-top: 1px solid var(--ed-border);
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.dark .bandDarkEditorial {
+  background: #161a21;
+  border-top: 1px solid var(--ed-border);
+  border-bottom: 1px solid var(--ed-border);
 }
 
 /* Centered editorial hero + wide diagram below (AI Data Services) */
@@ -342,6 +343,27 @@
   transform: translateX(-50%);
 }
 
+.zigZagProgress {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.zigZagProgressBar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--ed-primary) 0%, var(--ed-accent) 100%);
+  box-shadow: 0 0 12px rgba(69, 115, 223, 0.55);
+  transform-origin: top;
+}
+
 .zigZagRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
@@ -362,7 +384,8 @@
   justify-content: center;
   margin: 0 auto;
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  box-shadow: 0 0 0 6px var(--ed-bg);
 }
 
 .zigZagCard {
@@ -905,7 +928,8 @@
     transform: rotate(90deg);
   }
 
-  .zigZagTimeline::before {
+  .zigZagTimeline::before,
+  .zigZagProgress {
     left: 22px;
   }
 

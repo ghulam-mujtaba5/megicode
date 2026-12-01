@@ -16,6 +16,7 @@ import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
 import { EditorialFaqAccordion } from '../editorial/EditorialPrimitives';
+import { ScrollStepTimeline } from '../editorial/MagicShowcasePrimitives';
 import magicStyles from '../editorial/magicShowcase.module.css';
 import edStyles from '../editorial/serviceEditorial.module.css';
 
@@ -104,15 +105,6 @@ const clientCategories = [
     title: 'Language Service Providers',
     desc: 'Multilingual collection, transcription and validation.',
   },
-];
-
-const environments = [
-  { title: 'Residential', desc: 'Cooking, cleaning, laundry and household activities.' },
-  { title: 'Food & Hospitality', desc: 'Food preparation, packaging and kitchen workflows.' },
-  { title: 'Retail & Logistics', desc: 'Sorting, stocking, picking and packing.' },
-  { title: 'Manufacturing', desc: 'Assembly, textile work and material handling.' },
-  { title: 'Repair & Maintenance', desc: 'Tools, equipment, electronics and mechanical tasks.' },
-  { title: 'Digital Environments', desc: 'Software interactions and computer-based workflows.' },
 ];
 
 const deliveryStages = [
@@ -440,80 +432,65 @@ export default function AiDataServicesPage() {
           </div>
         </section>
 
-        {/* 4. Who We Serve & Collection Environments */}
+        {/* 4. Who We Serve & Visual Collection Environments */}
         <section className={edStyles.bandDarkEditorial} aria-labelledby="serve-env-title">
           <div className={edStyles.inner}>
-            <div className={edStyles.splitAsymmetric}>
-              <div>
-                <span className={edStyles.kicker}>WHO WE SERVE</span>
-                <h2 id="serve-env-title" className={edStyles.sectionH2}>
-                  Built for teams that need human data.
-                </h2>
-                <div className={edStyles.narrativeList} style={{ marginTop: 20 }}>
-                  {clientCategories.map((c) => (
-                    <div
-                      key={c.title}
-                      className={edStyles.narrativeRow}
-                      style={{ padding: '12px 0' }}
-                    >
-                      <h3 className={edStyles.narrativeTitle}>{c.title}</h3>
-                      <p className={edStyles.narrativeDesc}>{c.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <span className={edStyles.kicker}>COLLECTION ENVIRONMENTS</span>
-                <h2 className={edStyles.sectionH2}>Real environments. Real activities.</h2>
-                <p className={edStyles.sectionLead} style={{ marginBottom: 20 }}>
-                  Arranged per project specifications, site approval, and participant consent.
-                </p>
-
-                <div className={edStyles.narrativeList}>
-                  {environments.map((env) => (
-                    <div
-                      key={env.title}
-                      className={edStyles.narrativeRow}
-                      style={{ padding: '12px 0' }}
-                    >
-                      <h3 className={edStyles.narrativeTitle}>{env.title}</h3>
-                      <p className={edStyles.narrativeDesc}>{env.desc}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <p
-                  style={{
-                    marginTop: 16,
-                    fontSize: '0.86rem',
-                    lineHeight: 1.55,
-                    color: 'var(--ed-text-muted)',
-                  }}
-                >
-                  Collection locations, recording equipment and activity categories are subject to
-                  project approval and availability.
-                </p>
-              </div>
+            <div className={edStyles.sectionHeader}>
+              <span className={edStyles.kicker}>WHO WE SERVE</span>
+              <h2 id="serve-env-title" className={edStyles.sectionH2}>
+                Built for teams that need human data.
+              </h2>
             </div>
 
-            <div style={{ marginTop: 48 }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gap: 16,
+                marginBottom: 56,
+              }}
+            >
+              {clientCategories.map((c) => (
+                <article
+                  key={c.title}
+                  style={{
+                    padding: '20px 22px',
+                    borderRadius: 14,
+                    background: 'var(--ed-bg)',
+                    border: '1px solid var(--ed-border)',
+                  }}
+                >
+                  <h3 className={edStyles.narrativeTitle} style={{ marginBottom: 6 }}>
+                    {c.title}
+                  </h3>
+                  <p className={edStyles.narrativeDesc}>{c.desc}</p>
+                </article>
+              ))}
+            </div>
+
+            <div>
               <div
                 style={{
                   display: 'flex',
                   flexWrap: 'wrap',
                   justifyContent: 'space-between',
-                  alignItems: 'baseline',
-                  gap: 12,
-                  marginBottom: 18,
+                  alignItems: 'flex-end',
+                  gap: 16,
+                  marginBottom: 24,
                 }}
               >
-                <span className={edStyles.kicker} style={{ marginBottom: 0 }}>
-                  ILLUSTRATIVE COLLECTION ENVIRONMENTS
-                </span>
+                <div>
+                  <span className={edStyles.kicker}>COLLECTION ENVIRONMENTS</span>
+                  <h2 className={edStyles.sectionH2} style={{ marginBottom: 6 }}>
+                    Real environments. Real activities.
+                  </h2>
+                  <p className={edStyles.sectionLead} style={{ marginBottom: 0 }}>
+                    Arranged per project specifications, site approval, and participant consent.
+                  </p>
+                </div>
                 <span style={{ fontSize: '0.78rem', color: 'var(--ed-text-muted)' }}>
-                  Stock photographs (Pexels License) illustrating target environments — not Megicode
-                  proprietary datasets.
+                  Illustrative stock photographs (Pexels License) — not Megicode proprietary
+                  datasets.
                 </span>
               </div>
 
@@ -522,7 +499,7 @@ export default function AiDataServicesPage() {
                   {
                     src: '/images/services/food-prep-env.jpg',
                     title: 'Food & Hospitality Workflows',
-                    desc: 'Kitchen prep, ingredient handling, and sequential manual tasks.',
+                    desc: 'Kitchen prep, ingredient handling, packaging, and sequential manual tasks.',
                   },
                   {
                     src: '/images/services/warehouse-logistics-env.jpg',
@@ -579,27 +556,7 @@ export default function AiDataServicesPage() {
               </h2>
             </div>
 
-            <div className={edStyles.zigZagTimeline} style={{ marginBottom: 56 }}>
-              {deliveryStages.map((step, idx) => {
-                const card = (
-                  <div className={edStyles.zigZagCard}>
-                    <span className={edStyles.processNum}>STAGE {step.num}</span>
-                    <h3 className={edStyles.processTitle}>{step.title}</h3>
-                    <p className={edStyles.processDesc}>{step.desc}</p>
-                  </div>
-                );
-                const empty = <div className={edStyles.zigZagEmpty} aria-hidden="true" />;
-                return (
-                  <div key={step.num} className={edStyles.zigZagRow}>
-                    {idx % 2 === 0 ? card : empty}
-                    <div className={edStyles.zigZagNode} aria-hidden="true">
-                      {step.num}
-                    </div>
-                    {idx % 2 === 0 ? empty : card}
-                  </div>
-                );
-              })}
-            </div>
+            <ScrollStepTimeline steps={deliveryStages} labelPrefix="STAGE" />
 
             <div className={edStyles.sectionHeader}>
               <span className={edStyles.kicker}>ENGAGEMENT MODELS</span>
