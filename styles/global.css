@@ -1,11 +1,17 @@
 /* Fonts are self-hosted via next/font in app/layout.tsx:
-   --font-display (Manrope) · --font-body (Inter) · --font-mono (JetBrains Mono) */
+   --font-display (Manrope) · --font-body (Inter) · --font-mono (system monospace stack) */
 
 /* Import modern animations */
 @import './animations.css';
 
 /* Import 3D elements & morphism system */
 @import './3d-elements.css';
+
+:root {
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+}
 
 /* Skip to main content link (accessibility) */
 .skip-to-main {
