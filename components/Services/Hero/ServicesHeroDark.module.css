@@ -2,11 +2,6 @@
   background: linear-gradient(145deg, rgba(29, 33, 39, 0.95) 0%, rgba(25, 29, 35, 0.98) 100%);
 }
 
-.heroSection::before {
-  background: url('/mesh-circuit-dark.svg') center/cover no-repeat;
-  opacity: 0.15;
-}
-
 .title {
   color: #f1f5f9;
 }

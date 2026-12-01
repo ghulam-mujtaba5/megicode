@@ -410,8 +410,6 @@ export default function AiDataServicesPage() {
 
   return (
     <div className={`${styles.pageRoot} ${themeClass}`}>
-      <div className={styles.bgGrid} aria-hidden="true" />
-
       <div
         className="desktop-navbar-wrapper"
         style={{ width: '100%', position: 'sticky', top: 0, zIndex: 2100 }}
