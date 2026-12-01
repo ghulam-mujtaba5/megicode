@@ -1,9 +1,7 @@
-/* Service-specific interactive Connected Business Workflow widget */
+/* Service-specific open interactive demonstration (non-boxy, editorial) */
 .workflowWidget {
-  background: var(--ed-bg-alt);
-  border: 1px solid var(--ed-border-strong);
-  border-radius: 16px;
-  padding: 24px;
+  padding: 8px 0;
+  border-top: 2px solid var(--ed-primary);
 }
 
 .workflowHeader {
@@ -11,15 +9,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 16px;
+  padding: 14px 0;
   border-bottom: 1px solid var(--ed-border);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .workflowTitle {
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ed-accent);
 }
@@ -27,28 +25,24 @@
 .workflowBadge {
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(69, 115, 223, 0.14);
-  color: var(--ed-accent);
+  color: var(--ed-text-muted);
 }
 
 .workflowSteps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 18px;
 }
 
 .workflowStepBtn {
-  background: var(--ed-bg);
+  background: transparent;
   border: 1px solid var(--ed-border);
-  border-radius: 10px;
-  padding: 10px 8px;
-  text-align: center;
+  border-radius: 999px;
+  padding: 8px 14px;
   cursor: pointer;
   color: var(--ed-text-muted);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 650;
   transition:
     border-color 0.18s ease,
@@ -77,22 +71,20 @@
 }
 
 .workflowDetail {
-  background: var(--ed-bg);
-  border: 1px solid var(--ed-border);
-  border-radius: 12px;
-  padding: 18px 20px;
+  padding: 12px 0 18px;
+  border-bottom: 1px solid var(--ed-border);
 }
 
 .workflowDetailTitle {
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--ed-text);
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .workflowDetailDesc {
-  font-size: 0.92rem;
-  line-height: 1.55;
+  font-size: 0.96rem;
+  line-height: 1.62;
   color: var(--ed-text-soft);
   margin: 0 0 14px;
 }
@@ -111,10 +103,4 @@
   background: var(--ed-bg-alt);
   border: 1px solid var(--ed-border);
   color: var(--ed-text-soft);
-}
-
-@media (max-width: 680px) {
-  .workflowSteps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

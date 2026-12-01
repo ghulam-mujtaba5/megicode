@@ -9,6 +9,7 @@ import {
   FaEnvelope,
 } from 'react-icons/fa';
 
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -27,6 +28,10 @@ import { EditorialFaqAccordion } from '../editorial/EditorialPrimitives';
 import edStyles from '../editorial/serviceEditorial.module.css';
 import servicePageCopy from '../servicePageCopy';
 import wfStyles from './custom-web-editorial.module.css';
+
+const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlayer'), {
+  ssr: false,
+});
 
 const serviceCopy = servicePageCopy['custom-web-development'];
 
@@ -324,6 +329,14 @@ export default function CustomWebDevelopmentPage() {
                   Most growing teams outgrow spreadsheets and generic SaaS tools long before they
                   realize how many hours are lost to manual workarounds.
                 </p>
+                <div style={{ marginTop: 28, maxWidth: 260 }} aria-hidden="true">
+                  <LottiePlayer
+                    src="/lottie/web-coding.json"
+                    loop
+                    style={{ width: '100%', height: 190 }}
+                    ariaLabel="Custom web development workflow animation"
+                  />
+                </div>
               </div>
 
               <div className={edStyles.narrativeList}>

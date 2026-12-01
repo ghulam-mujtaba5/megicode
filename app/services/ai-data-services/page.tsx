@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { FaCheckCircle, FaChevronRight, FaEnvelope } from 'react-icons/fa';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
 import { SITE_SOCIAL, getCopyrightText } from '@/lib/constants';
@@ -18,6 +19,10 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 import wfStyles from '../custom-web-development/custom-web-editorial.module.css';
 import { EditorialFaqAccordion } from '../editorial/EditorialPrimitives';
 import edStyles from '../editorial/serviceEditorial.module.css';
+
+const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlayer'), {
+  ssr: false,
+});
 
 const modalities = [
   {
@@ -429,6 +434,14 @@ export default function AiDataServicesPage() {
                   Megicode supports AI companies, research teams and data service providers with
                   project-specific data collection, annotation and human evaluation.
                 </p>
+                <div style={{ marginTop: 28, maxWidth: 260 }} aria-hidden="true">
+                  <LottiePlayer
+                    src="/lottie/07_data_analytics_growth.json"
+                    loop
+                    style={{ width: '100%', height: 190 }}
+                    ariaLabel="Structured AI data workflow animation"
+                  />
+                </div>
               </div>
 
               <div className={edStyles.narrativeList}>
