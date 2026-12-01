@@ -3,6 +3,7 @@
 import React from 'react';
 import { FaEnvelope } from 'react-icons/fa';
 
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -22,6 +23,10 @@ import { EditorialFaqAccordion, TechLogoStrip } from '../editorial/EditorialPrim
 import { ServiceHeroVisual } from '../editorial/ServiceHeroVisuals';
 import edStyles from '../editorial/serviceEditorial.module.css';
 import servicePageCopy from '../servicePageCopy';
+
+const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlayer'), {
+  ssr: false,
+});
 
 const serviceCopy = servicePageCopy['ui-ux-design'];
 
@@ -383,6 +388,14 @@ export default function UiUxDesignPage() {
               </div>
 
               <div className={edStyles.actionRow}>
+                <div style={{ width: 110, height: 90, flexShrink: 0 }} aria-hidden="true">
+                  <LottiePlayer
+                    src="/lottie/design-ux.json"
+                    loop
+                    style={{ width: '100%', height: '100%' }}
+                    ariaLabel="UI/UX product design animation"
+                  />
+                </div>
                 <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
                   Book Free Consultation →
                 </button>

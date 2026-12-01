@@ -3,6 +3,7 @@
 import React from 'react';
 import { FaEnvelope } from 'react-icons/fa';
 
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -23,6 +24,10 @@ import { EditorialFaqAccordion, TechLogoStrip } from './EditorialPrimitives';
 import { ServiceHeroVisual } from './ServiceHeroVisuals';
 import edStyles from './serviceEditorial.module.css';
 import type { EditorialServiceConfig } from './serviceEditorialConfigs';
+
+const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlayer'), {
+  ssr: false,
+});
 
 export default function EditorialServiceTemplate({ config }: { config: EditorialServiceConfig }) {
   const { theme } = useTheme();
@@ -162,10 +167,7 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
               </h2>
             </div>
 
-            <div
-              className={edStyles.showcaseStage}
-              style={!config.exampleImage ? { gridTemplateColumns: '1fr' } : undefined}
-            >
+            <div className={edStyles.showcaseStage}>
               <div>
                 <span className={edStyles.stageTag}>{config.exampleCategory}</span>
                 <h3 className={edStyles.stageTitle}>{config.exampleTitle}</h3>
@@ -184,7 +186,7 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
                 )}
               </div>
 
-              {config.exampleImage && (
+              {config.exampleImage ? (
                 <div className={edStyles.showcaseMediaWrap}>
                   <Image
                     src={config.exampleImage}
@@ -194,6 +196,18 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
                     unoptimized
                     priority
                     className={edStyles.showcaseImg}
+                  />
+                </div>
+              ) : (
+                <div
+                  style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+                  aria-hidden="true"
+                >
+                  <LottiePlayer
+                    src={config.lottieSrc}
+                    loop
+                    style={{ width: '100%', maxWidth: 340, height: 260 }}
+                    ariaLabel={config.lottieLabel}
                   />
                 </div>
               )}
@@ -290,6 +304,16 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
               </div>
 
               <div className={edStyles.actionRow}>
+                {config.exampleImage && (
+                  <div style={{ width: 110, height: 90, flexShrink: 0 }} aria-hidden="true">
+                    <LottiePlayer
+                      src={config.lottieSrc}
+                      loop
+                      style={{ width: '100%', height: '100%' }}
+                      ariaLabel={config.lottieLabel}
+                    />
+                  </div>
+                )}
                 <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
                   Book Free Consultation →
                 </button>

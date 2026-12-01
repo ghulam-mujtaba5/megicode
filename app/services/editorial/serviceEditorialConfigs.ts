@@ -19,6 +19,8 @@ export interface EditorialServiceConfig {
   heroLead: string;
   primaryCtaLabel: string;
   heroVisual: HeroVisualVariant;
+  lottieSrc: string;
+  lottieLabel: string;
   techs: string[];
   problemKicker: string;
   problemHeading: string;
@@ -51,6 +53,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Connect inquiry capture, lead qualification, CRM updates, booking, and team follow-ups with deterministic workflows and controlled AI triage.',
     primaryCtaLabel: 'Discuss Your Workflow',
     heroVisual: 'ai-automation',
+    lottieSrc: '/lottie/automation-gears.json',
+    lottieLabel: 'Workflow automation gears animation',
     techs: ['Python', 'OpenAI', 'Node.js', 'Zapier'],
     problemKicker: 'WHERE TEAMS LOSE TIME',
     problemHeading: 'Manual handoffs silently tax every department.',
@@ -184,6 +188,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Launch a focused SaaS product with authentication, relational databases, billing, admin controls, and optional AI capabilities—scoped to ship without bloat.',
     primaryCtaLabel: 'Discuss Your MVP',
     heroVisual: 'ai-saas',
+    lottieSrc: '/lottie/ai-brain.json',
+    lottieLabel: 'SaaS product intelligence animation',
     techs: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe', 'OpenAI'],
     problemKicker: 'WHY MVPS STALL',
     problemHeading: 'Most founders lose months before reaching their first user.',
@@ -300,6 +306,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Automated CI/CD pipelines, containerized builds, staging parity, and monitoring on AWS, Vercel, and Docker.',
     primaryCtaLabel: 'Review Your Infrastructure',
     heroVisual: 'cloud-devops',
+    lottieSrc: '/lottie/cloud-devops.json',
+    lottieLabel: 'Cloud infrastructure and DevOps animation',
     techs: ['AWS', 'Docker', 'Terraform', 'PostgreSQL'],
     problemKicker: 'INFRASTRUCTURE FRICTION',
     problemHeading: 'Manual deployments and fragile servers slow every release.',
@@ -424,6 +432,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Unified data pipelines, clean SQL models, and custom dashboards that replace scattered spreadsheets with one reliable view.',
     primaryCtaLabel: 'Discuss Your Reporting Needs',
     heroVisual: 'data-analytics',
+    lottieSrc: '/lottie/analytics-data.json',
+    lottieLabel: 'Data analytics and reporting animation',
     techs: ['Python', 'PostgreSQL', 'Google Analytics', 'React'],
     problemKicker: 'DATA FRAGMENTATION',
     problemHeading: 'Decisions slow down when spreadsheets disagree.',
@@ -560,6 +570,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'iOS and Android applications engineered with React Native or Flutter for responsive layouts, offline resilience, push alerts, and App Store release.',
     primaryCtaLabel: 'Discuss Your Mobile App',
     heroVisual: 'mobile-app',
+    lottieSrc: '/lottie/mobile-app.json',
+    lottieLabel: 'Mobile application interface animation',
     techs: ['React Native', 'TypeScript', 'Node.js', 'PostgreSQL'],
     problemKicker: 'MOBILE EXPERIENCE GAPS',
     problemHeading: 'Desktop web apps break down when customers are on the move.',
@@ -684,6 +696,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Architecture assessments, codebase audits, build-vs-buy guidance, and clear implementation roadmaps before you commit full engineering budget.',
     primaryCtaLabel: 'Get a Technical Second Opinion',
     heroVisual: 'technical-consulting',
+    lottieSrc: '/lottie/security-it.json',
+    lottieLabel: 'Technical architecture and security review animation',
     techs: ['Next.js', 'TypeScript', 'PostgreSQL', 'AWS', 'Docker'],
     problemKicker: 'COSTLY TECHNICAL UNCERTAINTY',
     problemHeading: 'One rushed architecture decision creates months of rework.',
@@ -818,6 +832,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       'Technical SEO fixes, Core Web Vitals optimization, structured data, and clear landing-page conversion flows implemented directly in your codebase.',
     primaryCtaLabel: 'Discuss Your Website',
     heroVisual: 'seo-audit',
+    lottieSrc: '/lottie/growth-seo.json',
+    lottieLabel: 'Technical SEO and growth animation',
     techs: ['Next.js', 'Google Analytics', 'React', 'TypeScript'],
     problemKicker: 'WHY GOOD SITES UNDERPERFORM',
     problemHeading: 'Indexing errors and unclear pages waste existing demand.',

@@ -3,6 +3,7 @@
 import React from 'react';
 import { FaEnvelope } from 'react-icons/fa';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
 import { SITE_SOCIAL, getCopyrightText } from '@/lib/constants';
@@ -18,6 +19,10 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 import { EditorialFaqAccordion } from '../editorial/EditorialPrimitives';
 import { ServiceHeroVisual } from '../editorial/ServiceHeroVisuals';
 import edStyles from '../editorial/serviceEditorial.module.css';
+
+const LottiePlayer = dynamic(() => import('@/components/LottiePlayer/LottiePlayer'), {
+  ssr: false,
+});
 
 const modalities = [
   {
@@ -514,6 +519,14 @@ export default function AiDataServicesPage() {
               </div>
 
               <div className={edStyles.actionRow}>
+                <div style={{ width: 110, height: 90, flexShrink: 0 }} aria-hidden="true">
+                  <LottiePlayer
+                    src="/lottie/ai-brain.json"
+                    loop
+                    style={{ width: '100%', height: '100%' }}
+                    ariaLabel="AI training data intelligence animation"
+                  />
+                </div>
                 <Link href="/contact?service=ai-data-services" className={edStyles.primaryBtn}>
                   Discuss a Data Project →
                 </Link>
