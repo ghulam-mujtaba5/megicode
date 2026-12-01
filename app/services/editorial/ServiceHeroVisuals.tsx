@@ -333,8 +333,8 @@ function MobileScreensMockup() {
         >
           <IPhoneMockup
             finish="black"
-            imageSrc="/images/services/mobile-aesthetics.png"
-            imageAlt="Aesthetics Place responsive mobile interface"
+            imageSrc="/images/services/mobile-aesthetics.webp"
+            imageAlt="Aesthetics Place responsive mobile interface (iPhone 16 Pro Max)"
             ariaLabel="Aesthetics Place mobile screen inside iPhone 15 Pro Black Titanium frame"
           />
         </div>
@@ -348,8 +348,8 @@ function MobileScreensMockup() {
         >
           <IPhoneMockup
             finish="natural"
-            imageSrc="/images/services/mobile-campusaxis.png"
-            imageAlt="CampusAxis responsive mobile interface"
+            imageSrc="/images/services/mobile-campusaxis.webp"
+            imageAlt="CampusAxis responsive mobile interface (iPhone 16 Pro Max)"
             ariaLabel="CampusAxis mobile screen inside iPhone 15 Pro Natural Titanium frame"
           />
         </div>
