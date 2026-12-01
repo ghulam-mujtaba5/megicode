@@ -1,7 +1,7 @@
 /* Megicode Quantum Core — hero animation container.
    Desktop: absolute on the right of the welcome text, vertically centered.
    Tablet/Mobile: flows in-document at a contained scale.
-   viewBox is 720×480 (1.5:1) — keep the container aspect-ratio in sync to avoid letterboxing. */
+   viewBox is 760×510 (~1.49:1) — keep container aspect-ratio in sync. */
 
 .heroIllustration {
   position: absolute;
@@ -11,18 +11,121 @@
   width: 50vw;
   min-width: 520px;
   max-width: 760px;
-  aspect-ratio: 1.5 / 1;
+  aspect-ratio: 760 / 510;
   pointer-events: auto;
   will-change: transform;
   z-index: 1;
   overflow: visible;
   user-select: none;
-  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(69, 115, 223, 0.05) 0%, transparent 70%);
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    rgba(69, 115, 223, 0.05) 0%,
+    transparent 70%
+  );
 }
 
 .heroIllustration > svg {
   width: 100%;
   height: 100%;
+}
+
+/* GPU-composited continuous animations (zero React re-renders) */
+@keyframes sweepRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes corePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes breathRing {
+  0% {
+    transform: scale(0.32);
+    opacity: 0.34;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes nodeFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes auroraDrift {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(14px, -10px);
+  }
+}
+
+.sweepRing {
+  transform-origin: 0px 0px;
+  animation: sweepRotate 26s linear infinite;
+  will-change: transform;
+}
+
+.coreDiscGroup {
+  transform-origin: 0px 0px;
+  animation: corePulse 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.breathRing {
+  transform-origin: 0px 0px;
+  animation: breathRing 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.auroraGroup {
+  animation: auroraDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.nodeFloatGroup {
+  animation: nodeFloat 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.nodeButton {
+  cursor: pointer;
+  outline: none;
+}
+
+.nodeButton:hover .nodeFloatGroup,
+.nodeButton:focus-visible .nodeFloatGroup {
+  animation-play-state: paused;
+}
+
+.focusRing {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.nodeButton:focus-visible .focusRing {
+  opacity: 1;
 }
 
 /* Tablet — pull in slightly */
@@ -43,16 +146,16 @@
     transform: none;
     width: 100%;
     min-width: 0;
-    max-width: 560px;
+    max-width: 580px;
     margin: 12px auto 24px;
-    aspect-ratio: 1.5 / 1;
+    aspect-ratio: 760 / 510;
   }
 }
 
 @media (max-width: 768px) {
   .heroIllustration {
-    width: 96%;
-    max-width: 480px;
+    width: 98%;
+    max-width: 500px;
     margin: 8px auto 20px;
   }
 }
@@ -60,7 +163,7 @@
 @media (max-width: 480px) {
   .heroIllustration {
     width: 100%;
-    max-width: 380px;
+    max-width: 400px;
     margin: 0 auto 14px;
   }
 }
@@ -68,5 +171,13 @@
 @media (prefers-reduced-motion: reduce) {
   .heroIllustration > svg {
     transition: none;
+  }
+  .sweepRing,
+  .coreDiscGroup,
+  .breathRing,
+  .auroraGroup,
+  .nodeFloatGroup {
+    animation: none !important;
+    transform: none !important;
   }
 }

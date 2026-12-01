@@ -1,140 +1,140 @@
 'use client';
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
+import { useRouter } from 'next/navigation';
+
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 import { useTheme } from '../../context/ThemeContext';
 import styles from './MegicodeHeroAnimation.module.css';
 
-type Node = {
+type NodeItem = {
   id: string;
   label: string;
+  shortLabel: string;
+  href: string;
   src: string;
   darkSrc?: string;
   x: number;
   y: number;
   ring: 'inner' | 'outer';
-  /** visual icon size override — different SVG sources have different intrinsic padding */
+  /** Visual icon size override — different SVG sources have different intrinsic padding */
   iconScale: number;
 };
 
-// Hand-tuned constellation. Vertical extent kept tight (max |y| ≤ 170)
-// so the SVG never bleeds into the navbar above. Inner ring is closer & larger.
-// iconScale compensates for differing source SVG padding (AI icon viewBox is 31×28; the rest are 48×48 with internal padding).
-const NODES: Node[] = [
+// Hand-tuned constellation. Keep vertical extent balanced inside viewBox (-380 -245 760 510)
+// so outer nodes, halos, and always-visible labels never clip.
+const NODES: NodeItem[] = [
   {
     id: 'ai',
     label: 'AI / Machine Learning',
+    shortLabel: 'AI / ML',
+    href: '/services/ai-saas-mvp-development',
     src: '/Ai%20icon.svg',
     x: 0,
-    y: -150,
+    y: -155,
     ring: 'inner',
     iconScale: 0.95,
   },
   {
     id: 'web',
     label: 'Web Applications',
+    shortLabel: 'Web Apps',
+    href: '/services/custom-web-development',
     src: '/web%20app%20icon.svg',
-    x: 170,
+    x: 175,
     y: -30,
     ring: 'inner',
-    iconScale: 1.25,
+    iconScale: 1.22,
   },
   {
     id: 'mobile',
     label: 'Mobile Apps',
+    shortLabel: 'Mobile Apps',
+    href: '/services/mobile-app-development',
     src: '/mobile%20app%20icon.svg',
     darkSrc: '/Mobile%20App%20Dark.svg',
-    x: 90,
-    y: 150,
+    x: 92,
+    y: 148,
     ring: 'inner',
-    iconScale: 1.2,
+    iconScale: 1.18,
   },
   {
     id: 'uiux',
     label: 'UI / UX Design',
+    shortLabel: 'UI / UX',
+    href: '/services/ui-ux-design',
     src: '/Ui&Ux-icon.svg',
-    x: -155,
-    y: 55,
+    x: -160,
+    y: 52,
     ring: 'inner',
-    iconScale: 1.25,
+    iconScale: 1.22,
   },
   {
     id: 'data',
     label: 'Data Visualization',
+    shortLabel: 'Data Viz',
+    href: '/services/data-analytics',
     src: '/data%20visualization%20icon.svg',
-    x: 255,
-    y: 150,
+    x: 262,
+    y: 148,
     ring: 'outer',
-    iconScale: 1.3,
+    iconScale: 1.26,
   },
   {
     id: 'bigdata',
     label: 'Big Data Analytics',
+    shortLabel: 'Big Data',
+    href: '/services/ai-data-services',
     src: '/Big%20Data%20Analytics.svg',
-    x: 240,
-    y: -160,
+    x: 248,
+    y: -155,
     ring: 'outer',
-    iconScale: 1.3,
+    iconScale: 1.26,
   },
   {
     id: 'dev',
     label: 'Custom Development',
+    shortLabel: 'Custom Dev',
+    href: '/services/custom-web-development',
     src: '/devlopment-icon.svg',
     x: -255,
-    y: -160,
+    y: -155,
     ring: 'outer',
-    iconScale: 1.25,
+    iconScale: 1.22,
   },
   {
     id: 'desktop',
     label: 'Desktop Apps',
+    shortLabel: 'Desktop Apps',
+    href: '/services/custom-web-development',
     src: '/Desktop-App-icon.svg',
     darkSrc: '/Desktop App Dark.svg',
-    x: -250,
-    y: 170,
+    x: -255,
+    y: 162,
     ring: 'outer',
-    iconScale: 1.25,
+    iconScale: 1.22,
   },
 ];
 
-// ─── Organic blob variants — [top, right, bottom, left] radius multipliers ───
-// Each node gets a unique asymmetric blob shape instead of a generic circle.
-const BLOB_VARIANTS: [number, number, number, number][] = [
-  [1.14, 0.88, 1.08, 1.06], // ai      — taller, narrower
-  [0.93, 1.16, 0.9, 0.98], // web     — wider, shorter
-  [1.06, 0.94, 1.16, 0.9], // mobile  — taller bottom
-  [0.9, 1.1, 1.06, 1.14], // uiux    — wider left
-  [1.12, 0.86, 1.06, 1.1], // data    — tall, narrow
-  [0.9, 1.12, 0.94, 1.06], // bigdata — wider right
-  [1.08, 0.96, 1.14, 0.88], // dev     — tall bottom, narrow left
-  [0.94, 1.1, 0.88, 1.12], // desktop — shorter, wide left
-];
-
-const BC = 0.552; // Bezier circle approximation factor
-
-/** Returns an organic 4-anchor blob path centered at (0, 0). */
-function blobPath(r: number, v: [number, number, number, number]): string {
-  const T = +(r * v[0]).toFixed(2);
-  const R = +(r * v[1]).toFixed(2);
-  const B = +(r * v[2]).toFixed(2);
-  const L = +(r * v[3]).toFixed(2);
-  return [
-    `M 0,${-T}`,
-    `C ${+(T * BC).toFixed(2)},${-T} ${R},${+(-R * BC).toFixed(2)} ${R},0`,
-    `C ${R},${+(R * BC).toFixed(2)} ${+(B * BC).toFixed(2)},${B} 0,${B}`,
-    `C ${+(-B * BC).toFixed(2)},${B} ${-L},${+(L * BC).toFixed(2)} ${-L},0`,
-    `C ${-L},${+(-L * BC).toFixed(2)} ${+(-T * BC).toFixed(2)},${-T} 0,${-T} Z`,
-  ].join(' ');
-}
-
 const CORE_RADIUS = 46;
 const PACKET_PHASES = NODES.map((_, i) => (i * 0.731) % 1);
-const PACKET_PERIOD = 4.0;
-const THINK_INTERVAL = 2.4; // seconds between "thinking" pulses
-const CLICK_RIPPLE_DURATION = 1.1; // seconds
+const PACKET_PERIOD = 4.2;
+const COMET_TAIL_COUNT = 4;
 
-type Ripple = { id: number; x: number; y: number; t0: number };
+// Precompute spoke geometry once so RAF never allocates
+const SPOKES = NODES.map((n) => {
+  const dist = Math.hypot(n.x, n.y);
+  const ux = n.x / dist;
+  const uy = n.y / dist;
+  const nodeR = n.ring === 'inner' ? 31 : 26;
+  const startX = ux * CORE_RADIUS;
+  const startY = uy * CORE_RADIUS;
+  const endX = n.x - ux * nodeR;
+  const endY = n.y - uy * nodeR;
+  const lineLen = Math.hypot(endX - startX, endY - startY);
+  return { nodeR, startX, startY, endX, endY, lineLen };
+});
 
 // Deterministic ambient particles so SSR and client hydration always match
 function seededUnit(seed: number): number {
@@ -142,16 +142,15 @@ function seededUnit(seed: number): number {
   return x - Math.floor(x);
 }
 
-const AMBIENT_PARTICLES = Array.from({ length: 24 }, (_, i) => ({
-  baseX: +((seededUnit(i * 6 + 1) - 0.5) * 700).toFixed(2),
-  baseY: +((seededUnit(i * 6 + 2) - 0.5) * 460).toFixed(2),
-  phase: +(seededUnit(i * 6 + 3) * Math.PI * 2).toFixed(4),
-  speed: +(0.22 + seededUnit(i * 6 + 4) * 0.4).toFixed(4),
-  radius: +(0.7 + seededUnit(i * 6 + 5) * 1.6).toFixed(3),
-  drift: +(14 + seededUnit(i * 6 + 6) * 26).toFixed(2),
+const AMBIENT_PARTICLES = Array.from({ length: 16 }, (_, i) => ({
+  baseX: +((seededUnit(i * 6 + 1) - 0.5) * 680).toFixed(2),
+  baseY: +((seededUnit(i * 6 + 2) - 0.5) * 440).toFixed(2),
+  radius: +(0.8 + seededUnit(i * 6 + 5) * 1.4).toFixed(3),
+  opacity: +(0.18 + seededUnit(i * 6 + 3) * 0.24).toFixed(2),
 }));
 
 const MegicodeHeroAnimationAdvanced: React.FC = () => {
+  const router = useRouter();
   const themeValue = useTheme()?.theme || 'light';
   const isDark = themeValue === 'dark';
   const prefersReducedMotion = useReducedMotion();
@@ -159,128 +158,210 @@ const MegicodeHeroAnimationAdvanced: React.FC = () => {
 
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [focusedId, setFocusedId] = useState<string | null>(null);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 }); // normalized [-1,1]
-  const [t, setT] = useState(0);
-  const [thinkingId, setThinkingId] = useState<string | null>(null);
-  const [ripples, setRipples] = useState<Ripple[]>([]);
+
+  const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const rippleIdRef = useRef(0);
 
-  // viewBox spans 720 × 480 → mouse [-1,1] maps to ±360 / ±240 SVG units
-  const mouseSvgX = mouse.x * 360;
-  const mouseSvgY = mouse.y * 240;
+  // Refs for zero-rerender 60fps imperative DOM updates
+  const activeIdRef = useRef<string | null>(null);
+  const mouseTargetRef = useRef({ x: 0, y: 0, active: false });
+  const mouseCurrentRef = useRef({ x: 0, y: 0 });
+  const isVisibleRef = useRef(true);
 
-  // Single RAF loop drives ambient motion + ripple cleanup
+  const auroraParallaxRef = useRef<SVGGElement>(null);
+  const gridParallaxRef = useRef<SVGGElement>(null);
+  const particlesParallaxRef = useRef<SVGGElement>(null);
+  const spokesParallaxRef = useRef<SVGGElement>(null);
+  const nodesParallaxRef = useRef<SVGGElement>(null);
+  const cursorLightRef = useRef<SVGCircleElement>(null);
+
+  const cometRefs = useRef<(SVGCircleElement | null)[][]>(
+    NODES.map(() => Array(COMET_TAIL_COUNT).fill(null))
+  );
+  const satRefs = useRef<(SVGCircleElement | null)[]>([null, null, null]);
+
+  const activeId = hoveredId || focusedId;
+  useEffect(() => {
+    activeIdRef.current = activeId;
+  }, [activeId]);
+
+  // Pause RAF when scrolled off-screen
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  // Single lightweight RAF loop mutating SVG attributes directly (0 React re-renders)
   useEffect(() => {
     if (prefersReducedMotion) return;
-    let frame: number;
+    let frameId = 0;
     const start = performance.now();
+
     const tick = (now: number) => {
-      const elapsed = (now - start) / 1000;
-      setT(elapsed);
-      // Drop ripples older than the duration
-      setRipples((prev) => prev.filter((r) => elapsed - r.t0 < CLICK_RIPPLE_DURATION));
-      frame = requestAnimationFrame(tick);
+      frameId = requestAnimationFrame(tick);
+      if (!isVisibleRef.current || document.hidden) return;
+
+      const t = (now - start) / 1000;
+      const curActive = activeIdRef.current;
+
+      // 1. Smoothly lerp mouse parallax & cursor spotlight
+      const mt = mouseTargetRef.current;
+      const mc = mouseCurrentRef.current;
+      mc.x += (mt.x - mc.x) * 0.12;
+      mc.y += (mt.y - mc.y) * 0.12;
+
+      if (auroraParallaxRef.current) {
+        auroraParallaxRef.current.style.transform = `translate(${(mc.x * 3).toFixed(2)}px, ${(mc.y * 3).toFixed(2)}px)`;
+      }
+      if (gridParallaxRef.current) {
+        gridParallaxRef.current.style.transform = `translate(${(mc.x * 4).toFixed(2)}px, ${(mc.y * 4).toFixed(2)}px)`;
+      }
+      if (particlesParallaxRef.current) {
+        particlesParallaxRef.current.style.transform = `translate(${(mc.x * 5).toFixed(2)}px, ${(mc.y * 5).toFixed(2)}px)`;
+      }
+      if (spokesParallaxRef.current) {
+        spokesParallaxRef.current.style.transform = `translate(${(mc.x * 7).toFixed(2)}px, ${(mc.y * 7).toFixed(2)}px)`;
+      }
+      if (nodesParallaxRef.current) {
+        nodesParallaxRef.current.style.transform = `translate(${(mc.x * 9).toFixed(2)}px, ${(mc.y * 9).toFixed(2)}px)`;
+      }
+      if (cursorLightRef.current) {
+        cursorLightRef.current.setAttribute('cx', (mc.x * 380).toFixed(2));
+        cursorLightRef.current.setAttribute('cy', (mc.y * 255).toFixed(2));
+        cursorLightRef.current.setAttribute('opacity', mt.active ? '1' : '0');
+      }
+
+      // 2. Comets along spokes (subtle, synchronized data flow)
+      for (let i = 0; i < NODES.length; i++) {
+        const spoke = SPOKES[i];
+        const isNodeActive = curActive === NODES[i].id;
+        const period = isNodeActive ? PACKET_PERIOD * 0.55 : PACKET_PERIOD;
+        // Ease-in-out progress for organic packet travel
+        const rawPhase = (t / period + PACKET_PHASES[i]) % 1;
+        const row = cometRefs.current[i];
+
+        for (let j = 0; j < COMET_TAIL_COUNT; j++) {
+          const el = row?.[j];
+          if (!el) continue;
+          const p = rawPhase - j * 0.032;
+          if (p <= 0 || p >= 1) {
+            el.setAttribute('opacity', '0');
+            continue;
+          }
+          const x = spoke.endX + (spoke.startX - spoke.endX) * p;
+          const y = spoke.endY + (spoke.startY - spoke.endY) * p;
+          const op = Math.sin(p * Math.PI) * (1 - j * 0.22) * (isNodeActive ? 0.95 : 0.72);
+          el.setAttribute('cx', x.toFixed(2));
+          el.setAttribute('cy', y.toFixed(2));
+          el.setAttribute('opacity', Math.max(0, op).toFixed(3));
+        }
+      }
+
+      // 3. 3 micro-satellites on depth-aware core orbit
+      for (let i = 0; i < 3; i++) {
+        const el = satRefs.current[i];
+        if (!el) continue;
+        const a = t * 0.55 + (i * Math.PI * 2) / 3;
+        const sr = CORE_RADIUS + 14;
+        const sx = Math.cos(a) * sr;
+        const sy = Math.sin(a) * sr * 0.36;
+        const z = Math.sin(a);
+        el.setAttribute('cx', sx.toFixed(2));
+        el.setAttribute('cy', sy.toFixed(2));
+        el.setAttribute('r', (2.2 + z * 0.5).toFixed(2));
+        el.setAttribute('opacity', (0.55 + z * 0.3).toFixed(2));
+      }
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
   }, [prefersReducedMotion]);
 
-  // "Thinking" pulse — pick a random node periodically
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const pick = () => {
-      const others = NODES.filter((n) => n.id !== thinkingId);
-      const next = others[Math.floor(Math.random() * others.length)];
-      setThinkingId(next.id);
-    };
-    pick();
-    const handle = window.setInterval(pick, THINK_INTERVAL * 1000);
-    return () => window.clearInterval(handle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prefersReducedMotion]);
-
-  // Aurora blobs — brand colors only (#4573df primary, #2d4fa2 dark variant)
+  // Aurora blobs — brand colors only
   const aurora = useMemo(
     () => [
-      { x: -180, y: -90, r: 280, hueShift: 0, speed: 0.18, color: '#4573df' },
-      { x: 170, y: 100, r: 250, hueShift: 0, speed: 0.13, color: '#2d4fa2' },
-      { x: 220, y: -130, r: 200, hueShift: 0, speed: 0.2, color: '#4573df' },
+      { x: -180, y: -90, r: 270, color: '#4573df' },
+      { x: 170, y: 100, r: 240, color: '#2d4fa2' },
+      { x: 220, y: -130, r: 190, color: '#4573df' },
     ],
     []
   );
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (prefersReducedMotion) return;
-    const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setMouse({
-      x: ((e.clientX - rect.left) / rect.width - 0.5) * 2,
-      y: ((e.clientY - rect.top) / rect.height - 0.5) * 2,
-    });
-  };
-  const handleMouseLeave = () => setMouse({ x: 0, y: 0 });
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent) => {
+      if (prefersReducedMotion) return;
+      const rect = svgRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      mouseTargetRef.current = {
+        x: ((e.clientX - rect.left) / rect.width - 0.5) * 2,
+        y: ((e.clientY - rect.top) / rect.height - 0.5) * 2,
+        active: true,
+      };
+    },
+    [prefersReducedMotion]
+  );
 
-  // Map a client point → SVG-space coords
-  const clientToSvg = useCallback((clientX: number, clientY: number) => {
-    const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) return { x: 0, y: 0 };
-    const nx = (clientX - rect.left) / rect.width;
-    const ny = (clientY - rect.top) / rect.height;
-    return { x: -360 + nx * 720, y: -240 + ny * 480 };
+  const handleMouseLeave = useCallback(() => {
+    mouseTargetRef.current = { x: 0, y: 0, active: false };
   }, []);
 
-  const handleClick = (e: React.MouseEvent) => {
-    if (prefersReducedMotion) return;
-    const { x, y } = clientToSvg(e.clientX, e.clientY);
-    rippleIdRef.current += 1;
-    setRipples((prev) => [...prev.slice(-3), { id: rippleIdRef.current, x, y, t0: t }]);
-  };
+  const handleNodeActivate = useCallback(
+    (href: string) => {
+      router.push(href);
+    },
+    [router]
+  );
 
   // Theme palette
   const palette = isDark
     ? {
         accent: '#6ea8ff',
         accentDeep: '#4573df',
-        line: 'rgba(110,168,255,0.45)',
-        gridDot: 'rgba(148,180,230,0.18)',
+        line: 'rgba(110,168,255,0.4)',
+        gridDot: 'rgba(148,180,230,0.16)',
         coreInner: '#1e3a8a',
         coreOuter: '#0b1226',
-        coreGlow: 'rgba(110,168,255,0.6)',
-        nodeHalo: 'rgba(110,168,255,0.65)',
-        nodeFill: 'rgba(18,25,44,0.92)',
+        nodeHalo: 'rgba(110,168,255,0.5)',
         nodeStroke: 'rgba(110,168,255,0.38)',
+        labelBg: 'rgba(14,20,36,0.9)',
+        labelBorder: 'rgba(110,168,255,0.32)',
+        labelText: '#dbeafe',
         tooltipBg: 'rgba(14,20,36,0.96)',
         tooltipText: '#eaf6ff',
-        tooltipBorder: 'rgba(110,168,255,0.5)',
-        packet: '#cfe2ff',
+        tooltipBorder: 'rgba(110,168,255,0.55)',
+        packet: '#dbeafe',
         ringSweep: '#8dbcff',
-        shockwave: 'rgba(110,168,255,0.55)',
-        thinkGlow: '#a8c8ff',
       }
     : {
         accent: '#4573df',
         accentDeep: '#2d4fa2',
-        line: 'rgba(45,79,162,0.42)',
-        gridDot: 'rgba(45,79,162,0.18)',
+        line: 'rgba(45,79,162,0.35)',
+        gridDot: 'rgba(45,79,162,0.16)',
         coreInner: '#2d4fa2',
         coreOuter: '#0f2052',
-        coreGlow: 'rgba(69,115,223,0.65)',
-        nodeHalo: 'rgba(69,115,223,0.6)',
-        nodeFill: 'rgba(255,255,255,0.97)',
-        nodeStroke: 'rgba(69,115,223,0.36)',
-        tooltipBg: 'rgba(255,255,255,0.97)',
+        nodeHalo: 'rgba(69,115,223,0.45)',
+        nodeStroke: 'rgba(69,115,223,0.34)',
+        labelBg: 'rgba(255,255,255,0.92)',
+        labelBorder: 'rgba(69,115,223,0.26)',
+        labelText: '#1e293b',
+        tooltipBg: 'rgba(255,255,255,0.98)',
         tooltipText: '#0f2052',
-        tooltipBorder: 'rgba(69,115,223,0.45)',
+        tooltipBorder: 'rgba(69,115,223,0.5)',
         packet: '#ffffff',
         ringSweep: '#4573df',
-        shockwave: 'rgba(69,115,223,0.5)',
-        thinkGlow: '#6e9eff',
       };
 
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
+    visible: { opacity: 1, transition: { staggerChildren: 0.06, delayChildren: 0.04 } },
   };
   const fadeUp = {
     hidden: { opacity: 0, y: 6, scale: 0.97 },
@@ -288,45 +369,35 @@ const MegicodeHeroAnimationAdvanced: React.FC = () => {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as const },
+      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
     },
   };
 
-  // Periodic intelligence shockwave
-  const shockPhase = prefersReducedMotion ? -1 : (t % 7) / 7;
-  const shockR = shockPhase * 380;
-  const shockOpacity = shockPhase < 0 ? 0 : (1 - shockPhase) * 0.55;
-
-  const ringRotation = (t * 14) % 360;
-
-  // Are we showing any focused state? Used to dim non-active nodes
-  const activeId = hoveredId || focusedId;
-
   return (
     <div
+      ref={containerRef}
       className={styles.heroIllustration}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      onClick={handleClick}
     >
       <motion.svg
         ref={svgRef}
-        viewBox="-360 -240 720 480"
+        viewBox="-380 -245 760 510"
         width="100%"
         height="100%"
         xmlns="http://www.w3.org/2000/svg"
         style={{ display: 'block', overflow: 'visible' }}
-        aria-label="Megicode quantum intelligence core with connected service nodes"
+        aria-label="Megicode technology ecosystem with interactive service nodes"
         role="img"
         variants={containerVariants}
-        initial={false}
+        initial={prefersReducedMotion ? 'visible' : 'hidden'}
         animate="visible"
       >
         <defs>
           {aurora.map((b, i) => (
             <radialGradient key={`aur-${i}`} id={`aur-${uid}-${i}`} cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor={b.color} stopOpacity={isDark ? 0.34 : 0.2} />
-              <stop offset="60%" stopColor={b.color} stopOpacity={isDark ? 0.08 : 0.05} />
+              <stop offset="0%" stopColor={b.color} stopOpacity={isDark ? 0.3 : 0.16} />
+              <stop offset="60%" stopColor={b.color} stopOpacity={isDark ? 0.07 : 0.04} />
               <stop offset="100%" stopColor={b.color} stopOpacity="0" />
             </radialGradient>
           ))}
@@ -337,52 +408,32 @@ const MegicodeHeroAnimationAdvanced: React.FC = () => {
           </radialGradient>
 
           <radialGradient id={`coreGlow-${uid}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={palette.accent} stopOpacity="0.6" />
-            <stop offset="55%" stopColor={palette.accentDeep} stopOpacity="0.18" />
+            <stop offset="0%" stopColor={palette.accent} stopOpacity="0.52" />
+            <stop offset="55%" stopColor={palette.accentDeep} stopOpacity="0.16" />
             <stop offset="100%" stopColor={palette.accentDeep} stopOpacity="0" />
           </radialGradient>
 
           <linearGradient id={`sweep-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor={palette.ringSweep} stopOpacity="0" />
-            <stop offset="50%" stopColor={palette.ringSweep} stopOpacity="0.95" />
+            <stop offset="50%" stopColor={palette.ringSweep} stopOpacity="0.92" />
             <stop offset="100%" stopColor={palette.ringSweep} stopOpacity="0" />
           </linearGradient>
 
           <radialGradient id={`nodeHalo-${uid}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={palette.nodeHalo} stopOpacity="0.6" />
+            <stop offset="0%" stopColor={palette.nodeHalo} stopOpacity="0.55" />
             <stop offset="100%" stopColor={palette.nodeHalo} stopOpacity="0" />
           </radialGradient>
 
           <radialGradient id={`cursorLight-${uid}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={palette.accent} stopOpacity={isDark ? 0.22 : 0.14} />
+            <stop offset="0%" stopColor={palette.accent} stopOpacity={isDark ? 0.18 : 0.11} />
             <stop offset="100%" stopColor={palette.accent} stopOpacity="0" />
           </radialGradient>
 
-          <radialGradient id={`thinkPulse-${uid}`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={palette.thinkGlow} stopOpacity="0.85" />
-            <stop offset="60%" stopColor={palette.thinkGlow} stopOpacity="0.35" />
-            <stop offset="100%" stopColor={palette.thinkGlow} stopOpacity="0" />
-          </radialGradient>
-
-          {/* Node blob fill — radial glass gradient (top-left bright → bottom-right tinted) */}
-          <radialGradient id={`nd-${uid}`} cx="32%" cy="22%" r="80%">
+          {/* Precision glass gradient for circular service nodes */}
+          <radialGradient id={`nd-${uid}`} cx="32%" cy="24%" r="78%">
             <stop offset="0%" stopColor={isDark ? '#1c3d70' : '#ffffff'} stopOpacity="1" />
-            <stop offset="100%" stopColor={isDark ? '#0c1828' : '#e6ecff'} stopOpacity="1" />
+            <stop offset="100%" stopColor={isDark ? '#0c1828' : '#e8eeff'} stopOpacity="1" />
           </radialGradient>
-
-          <filter id={`coreGlowFilter-${uid}`} x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation="6" result="blur" />
-            <feColorMatrix
-              in="blur"
-              type="matrix"
-              values="0 0 0 0 0.27   0 0 0 0 0.45   0 0 0 0 0.87   0 0 0 1 0"
-              result="tinted"
-            />
-            <feMerge>
-              <feMergeNode in="tinted" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
 
           <pattern
             id={`gridDots-${uid}`}
@@ -397,227 +448,132 @@ const MegicodeHeroAnimationAdvanced: React.FC = () => {
         </defs>
 
         {/* Layer 1 — Aurora */}
-        <motion.g
-          variants={fadeUp}
-          style={{ transform: `translate(${mouse.x * 3}px, ${mouse.y * 3}px)` }}
-        >
-          {aurora.map((b, i) => {
-            const dx = prefersReducedMotion ? 0 : Math.sin(t * b.speed + b.hueShift) * 26;
-            const dy = prefersReducedMotion ? 0 : Math.cos(t * b.speed * 0.7 + b.hueShift) * 22;
-            return (
+        <motion.g variants={fadeUp} ref={auroraParallaxRef}>
+          <g className={styles.auroraGroup}>
+            {aurora.map((b, i) => (
               <circle
                 key={`aurora-${i}`}
-                cx={b.x + dx}
-                cy={b.y + dy}
+                cx={b.x}
+                cy={b.y}
                 r={b.r}
                 fill={`url(#aur-${uid}-${i})`}
                 opacity={0.85}
               />
-            );
-          })}
+            ))}
+          </g>
         </motion.g>
 
         {/* Layer 2 — Dot grid */}
-        <motion.g
-          variants={fadeUp}
-          style={{ transform: `translate(${mouse.x * 4}px, ${mouse.y * 4}px)` }}
-        >
+        <motion.g variants={fadeUp} ref={gridParallaxRef}>
           <rect
             x="-700"
             y="-500"
             width="1400"
             height="1000"
             fill={`url(#gridDots-${uid})`}
-            opacity={0.6}
+            opacity={0.55}
           />
         </motion.g>
 
-        {/* Layer 3 — Cursor follow light */}
-        {!prefersReducedMotion && (mouse.x !== 0 || mouse.y !== 0) && (
+        {/* Layer 3 — Cursor follow light (updated smoothly via ref) */}
+        {!prefersReducedMotion && (
           <circle
-            cx={mouseSvgX}
-            cy={mouseSvgY}
-            r={170}
-            fill={`url(#cursorLight-${uid})`}
-            style={{ pointerEvents: 'none', transition: 'cx 0.4s ease-out, cy 0.4s ease-out' }}
-          />
-        )}
-
-        {/* Layer 4 — Click ripples */}
-        {ripples.map((r) => {
-          const age = (t - r.t0) / CLICK_RIPPLE_DURATION;
-          if (age < 0 || age > 1) return null;
-          return (
-            <circle
-              key={r.id}
-              cx={r.x}
-              cy={r.y}
-              r={age * 220}
-              fill="none"
-              stroke={palette.accent}
-              strokeWidth={1.6}
-              opacity={(1 - age) * 0.7}
-              style={{ pointerEvents: 'none' }}
-            />
-          );
-        })}
-
-        {/* Layer 5 — Ambient particles */}
-        <motion.g
-          variants={fadeUp}
-          style={{ transform: `translate(${mouse.x * 6}px, ${mouse.y * 6}px)` }}
-        >
-          {AMBIENT_PARTICLES.map((p, i) => {
-            const dx = prefersReducedMotion ? 0 : Math.sin(t * p.speed + p.phase) * p.drift;
-            const dy = prefersReducedMotion
-              ? 0
-              : Math.cos(t * p.speed * 0.8 + p.phase) * p.drift * 0.6;
-            const op = 0.22 + (Math.sin(t * 0.8 + p.phase) + 1) * 0.18;
-            return (
-              <circle
-                key={`p-${i}`}
-                cx={p.baseX + dx}
-                cy={p.baseY + dy}
-                r={p.radius}
-                fill={palette.accent}
-                opacity={prefersReducedMotion ? 0.32 : op}
-              />
-            );
-          })}
-        </motion.g>
-
-        {/* Layer 6 — Periodic shockwave */}
-        {!prefersReducedMotion && shockPhase >= 0 && (
-          <circle
+            ref={cursorLightRef}
             cx={0}
             cy={0}
-            r={shockR}
-            fill="none"
-            stroke={palette.shockwave}
-            strokeWidth={1.4}
-            opacity={shockOpacity}
+            r={165}
+            fill={`url(#cursorLight-${uid})`}
+            opacity={0}
+            style={{ pointerEvents: 'none' }}
           />
         )}
 
-        {/* Layer 7 — Core breathing rings */}
-        <motion.g
-          variants={fadeUp}
-          style={{ transform: `translate(${mouse.x * 2}px, ${mouse.y * 2}px)` }}
-        >
-          {[0, 1, 2].map((i) => {
-            const phase = (t / 4 + i / 3) % 1;
-            return (
-              <circle
-                key={`pulse-${i}`}
-                cx={0}
-                cy={0}
-                r={CORE_RADIUS + phase * 130}
-                fill="none"
-                stroke={palette.accent}
-                strokeWidth={1.2}
-                opacity={prefersReducedMotion ? 0.1 : (1 - phase) * 0.34}
-              />
-            );
-          })}
-          <circle cx={0} cy={0} r={CORE_RADIUS * 2.6} fill={`url(#coreGlow-${uid})`} />
+        {/* Layer 4 — Subtle static ambient stars (no jittery 60fps loop) */}
+        <motion.g variants={fadeUp} ref={particlesParallaxRef}>
+          {AMBIENT_PARTICLES.map((p, i) => (
+            <circle
+              key={`p-${i}`}
+              cx={p.baseX}
+              cy={p.baseY}
+              r={p.radius}
+              fill={palette.accent}
+              opacity={p.opacity}
+            />
+          ))}
         </motion.g>
 
-        {/* Layer 8 — Connections + comet packets (with hover boost & thinking burst) */}
-        <motion.g
-          variants={fadeUp}
-          style={{ transform: `translate(${mouse.x * 8}px, ${mouse.y * 8}px)` }}
-        >
+        {/* Layer 5 — Core breathing rings (GPU-composited CSS animations) */}
+        <motion.g variants={fadeUp}>
+          {!prefersReducedMotion &&
+            [0, 1, 2].map((i) => (
+              <circle
+                key={`pulse-${i}`}
+                className={styles.breathRing}
+                cx={0}
+                cy={0}
+                r={CORE_RADIUS + 125}
+                fill="none"
+                stroke={palette.accent}
+                strokeWidth={1.1}
+                style={{ animationDelay: `${-(i * 1.4)}s` }}
+              />
+            ))}
+          <circle cx={0} cy={0} r={CORE_RADIUS * 2.5} fill={`url(#coreGlow-${uid})`} />
+        </motion.g>
+
+        {/* Layer 6 — Connections + synchronized comet packets */}
+        <motion.g variants={fadeUp} ref={spokesParallaxRef}>
           {NODES.map((n, i) => {
-            const dx = n.x;
-            const dy = n.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            const ux = dx / dist;
-            const uy = dy / dist;
-            const startX = ux * CORE_RADIUS;
-            const startY = uy * CORE_RADIUS;
-            const nodeR = n.ring === 'inner' ? 32 : 26;
-            const endX = n.x - ux * nodeR;
-            const endY = n.y - uy * nodeR;
-            const isActive = hoveredId === n.id || focusedId === n.id;
-            const isThinking = thinkingId === n.id;
-
-            // Active line gets faster packet stream
-            const period = isActive ? PACKET_PERIOD * 0.45 : PACKET_PERIOD;
-            const phase = prefersReducedMotion ? 0.5 : (t / period + PACKET_PHASES[i]) % 1;
-            const cometCount = isActive ? 6 : 4;
-
-            // Comet head + fading tail
-            const cometPositions = Array.from({ length: cometCount }, (_, j) => {
-              const tail = j * 0.035;
-              const p = phase - tail;
-              if (p < 0) return null;
-              return {
-                x: endX + (startX - endX) * p,
-                y: endY + (startY - endY) * p,
-                opacity: Math.sin(p * Math.PI) * (1 - tail * 5),
-                radius: Math.max(0.4, 2.7 - tail * 4),
-              };
-            });
-
-            // Line draw-in entrance via stroke-dashoffset (one-shot)
-            const lineLen = Math.sqrt((endX - startX) ** 2 + (endY - startY) ** 2);
-            const drawDelay = 0.4 + i * 0.07;
+            const spoke = SPOKES[i];
+            const isActive = activeId === n.id;
+            const drawDelay = 0.25 + i * 0.06;
 
             return (
               <g key={`conn-${n.id}`}>
                 <motion.line
-                  x1={startX}
-                  y1={startY}
-                  x2={endX}
-                  y2={endY}
+                  x1={spoke.startX}
+                  y1={spoke.startY}
+                  x2={spoke.endX}
+                  y2={spoke.endY}
                   stroke={isActive ? palette.accent : palette.line}
                   strokeWidth={isActive ? 2.2 : 1.1}
-                  opacity={isActive ? 0.95 : activeId ? 0.38 : 0.62}
+                  opacity={isActive ? 0.95 : activeId ? 0.34 : 0.6}
                   strokeLinecap="round"
-                  strokeDasharray={lineLen}
-                  initial={{ strokeDashoffset: lineLen }}
+                  strokeDasharray={spoke.lineLen}
+                  initial={
+                    prefersReducedMotion
+                      ? { strokeDashoffset: 0 }
+                      : { strokeDashoffset: spoke.lineLen }
+                  }
                   animate={{ strokeDashoffset: 0 }}
-                  transition={{ duration: 0.7, delay: drawDelay, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.65, delay: drawDelay, ease: [0.16, 1, 0.3, 1] }}
                 />
                 {!prefersReducedMotion &&
-                  cometPositions.map((c, j) =>
-                    c && c.opacity > 0.05 ? (
-                      <circle
-                        key={`comet-${i}-${j}`}
-                        cx={c.x}
-                        cy={c.y}
-                        r={c.radius}
-                        fill={palette.packet}
-                        opacity={c.opacity * (isActive ? 1 : 0.85)}
-                        style={{
-                          filter: j === 0 ? `drop-shadow(0 0 6px ${palette.accent})` : undefined,
-                        }}
-                      />
-                    ) : null
-                  )}
-                {/* Thinking burst — extra bright comet on the active "thinking" line */}
-                {isThinking && !prefersReducedMotion && (
-                  <circle
-                    cx={endX + (startX - endX) * ((t * 1.5) % 1)}
-                    cy={endY + (startY - endY) * ((t * 1.5) % 1)}
-                    r={4}
-                    fill={palette.thinkGlow}
-                    opacity={0.95}
-                    style={{ filter: `drop-shadow(0 0 10px ${palette.thinkGlow})` }}
-                  />
-                )}
+                  Array.from({ length: COMET_TAIL_COUNT }, (_, j) => (
+                    <circle
+                      key={`comet-${i}-${j}`}
+                      ref={(el) => {
+                        if (cometRefs.current[i]) {
+                          cometRefs.current[i][j] = el;
+                        }
+                      }}
+                      cx={spoke.endX}
+                      cy={spoke.endY}
+                      r={Math.max(0.8, 2.5 - j * 0.45)}
+                      fill={palette.packet}
+                      opacity={0}
+                      style={{ pointerEvents: 'none' }}
+                    />
+                  ))}
               </g>
             );
           })}
         </motion.g>
 
-        {/* Layer 9 — Core: rotating sweep ring + glass disc + REAL Megicode logo + satellites */}
-        <motion.g
-          variants={fadeUp}
-          style={{ transform: `translate(${mouse.x * 3}px, ${mouse.y * 3}px)` }}
-        >
+        {/* Layer 7 — Core: rotating sweep ring + glass disc + crisp vector Megicode logo + satellites */}
+        <motion.g variants={fadeUp}>
           {!prefersReducedMotion && (
-            <g transform={`rotate(${ringRotation})`}>
+            <g className={styles.sweepRing}>
               <circle
                 cx={0}
                 cy={0}
@@ -642,16 +598,7 @@ const MegicodeHeroAnimationAdvanced: React.FC = () => {
             opacity={0.22}
           />
 
-          <motion.g
-            animate={prefersReducedMotion ? undefined : { scale: [1, 1.05, 1] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            style={
-              {
-                transformOrigin: 'center',
-                transformBox: 'fill-box' as React.CSSProperties['transformBox'],
-              } as React.CSSProperties
-            }
-          >
+          <g className={styles.coreDiscGroup}>
             <circle
               cx={0}
               cy={0}
@@ -659,7 +606,6 @@ const MegicodeHeroAnimationAdvanced: React.FC = () => {
               fill={`url(#coreDisc-${uid})`}
               stroke={palette.accent}
               strokeWidth={1.5}
-              filter={`url(#coreGlowFilter-${uid})`}
             />
             <image
               href="/logo-navbar-dark.png"
@@ -670,201 +616,203 @@ const MegicodeHeroAnimationAdvanced: React.FC = () => {
               preserveAspectRatio="xMidYMid meet"
               style={{ pointerEvents: 'none' }}
             />
-          </motion.g>
+          </g>
 
           {/* 3 micro-satellites on a depth-aware orbit */}
           {!prefersReducedMotion &&
-            [0, 1, 2].map((i) => {
-              const a = t * 0.6 + (i * Math.PI * 2) / 3;
-              const sr = CORE_RADIUS + 14;
-              const sx = Math.cos(a) * sr;
-              const sy = Math.sin(a) * sr * 0.36;
-              const z = Math.sin(a);
-              return (
-                <circle
-                  key={`sat-${i}`}
-                  cx={sx}
-                  cy={sy}
-                  r={2.4 + z * 0.6}
-                  fill={palette.accent}
-                  opacity={0.6 + z * 0.3}
-                  style={{ filter: `drop-shadow(0 0 4px ${palette.accent})` }}
-                />
-              );
-            })}
+            [0, 1, 2].map((i) => (
+              <circle
+                key={`sat-${i}`}
+                ref={(el) => {
+                  satRefs.current[i] = el;
+                }}
+                cx={0}
+                cy={0}
+                r={2.2}
+                fill={palette.accent}
+                opacity={0.6}
+                style={{ pointerEvents: 'none' }}
+              />
+            ))}
         </motion.g>
 
-        {/* Layer 10 — Service nodes (organic floating blobs) */}
-        <motion.g style={{ transform: `translate(${mouse.x * 12}px, ${mouse.y * 12}px)` }}>
+        {/* Layer 8 — Service nodes (precision circular glass nodes + always-scannable labels) */}
+        <motion.g variants={fadeUp} ref={nodesParallaxRef}>
           {NODES.map((n, i) => {
-            // Magnetic attraction toward cursor
-            const dxm = mouseSvgX - n.x;
-            const dym = mouseSvgY - n.y;
-            const distM = Math.hypot(dxm, dym);
-            const threshold = 140;
-            let mx = 0,
-              my = 0;
-            if (!prefersReducedMotion && distM < threshold && (mouse.x !== 0 || mouse.y !== 0)) {
-              const pull = (1 - distM / threshold) * 14;
-              mx = (dxm / Math.max(distM, 1)) * pull;
-              my = (dym / Math.max(distM, 1)) * pull;
-            }
-
-            const float = prefersReducedMotion ? 0 : Math.sin(t * 0.85 + i * 0.7) * 3.5;
-            const cx = n.x + mx;
-            const cy = n.y + float + my;
-            const isActive = hoveredId === n.id || focusedId === n.id;
-            const isThinking = thinkingId === n.id;
+            const isActive = activeId === n.id;
             const dimmed = !!activeId && !isActive;
-
-            const nodeR = n.ring === 'inner' ? 32 : 26;
-            const baseSize = n.ring === 'inner' ? 36 : 30;
+            const nodeR = SPOKES[i].nodeR;
+            const baseSize = n.ring === 'inner' ? 34 : 28;
             const iconSize = baseSize * n.iconScale;
             const iconSrc = isDark && n.darkSrc ? n.darkSrc : n.src;
-            const bv = BLOB_VARIANTS[i];
+
+            // Always-visible compact label pill width (generous padding to fit proportional text)
+            const pillW = Math.max(66, n.shortLabel.length * 6.8 + 20);
+            const labelY = nodeR + 14;
 
             return (
               <motion.g
                 key={n.id}
+                className={styles.nodeButton}
                 variants={fadeUp}
                 tabIndex={0}
                 role="button"
-                aria-label={n.label}
+                aria-label={`${n.label} — click to explore service`}
                 onMouseEnter={() => setHoveredId(n.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 onFocus={() => setFocusedId(n.id)}
                 onBlur={() => setFocusedId(null)}
-                style={{ cursor: 'pointer', outline: 'none' }}
-                animate={{ opacity: dimmed ? 0.5 : 1 }}
-                transition={{ duration: 0.25 }}
+                onClick={() => handleNodeActivate(n.href)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleNodeActivate(n.href);
+                  }
+                }}
+                animate={{ opacity: dimmed ? 0.45 : 1 }}
+                transition={{ duration: 0.2 }}
               >
-                {/* All node elements are positioned relative to (cx, cy) */}
-                <g transform={`translate(${cx},${cy})`}>
-                  {/* Thinking glow — blob-shaped halo */}
-                  {isThinking && !prefersReducedMotion && (
-                    <motion.path
-                      d={blobPath(nodeR + 18, bv)}
-                      fill={`url(#thinkPulse-${uid})`}
-                      initial={{ opacity: 0, scale: 0.7 }}
-                      animate={{ opacity: [0, 0.9, 0], scale: [0.7, 1.15, 1.3] }}
-                      transition={{ duration: 1.6, ease: 'easeOut' }}
-                      style={
-                        {
-                          transformOrigin: 'center',
-                          transformBox: 'fill-box',
-                        } as React.CSSProperties
-                      }
+                <g transform={`translate(${n.x},${n.y})`}>
+                  <g
+                    className={styles.nodeFloatGroup}
+                    style={{ animationDelay: `${-(i * 0.65)}s` }}
+                  >
+                    {/* Generous >=44px equivalent touch hit area */}
+                    <circle cx={0} cy={0} r={Math.max(nodeR + 12, 38)} fill="transparent" />
+
+                    {/* Keyboard focus ring (WCAG 2.4.7) */}
+                    <circle
+                      className={styles.focusRing}
+                      cx={0}
+                      cy={0}
+                      r={nodeR + 6}
+                      fill="none"
+                      stroke={palette.accent}
+                      strokeWidth={2.5}
                     />
-                  )}
 
-                  {/* Hover halo — larger blob */}
-                  <AnimatePresence>
-                    {isActive && (
-                      <motion.path
-                        d={blobPath(nodeR + 22, bv)}
-                        fill={`url(#nodeHalo-${uid})`}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.8 }}
-                        transition={{ duration: 0.25 }}
-                        style={
-                          {
-                            transformOrigin: 'center',
-                            transformBox: 'fill-box',
-                          } as React.CSSProperties
-                        }
-                      />
-                    )}
-                  </AnimatePresence>
-
-                  {/* Organic blob body — glass gradient fill */}
-                  <motion.path
-                    d={blobPath(nodeR, bv)}
-                    fill={`url(#nd-${uid})`}
-                    stroke={
-                      isActive
-                        ? palette.accent
-                        : isThinking
-                          ? palette.thinkGlow
-                          : palette.nodeStroke
-                    }
-                    strokeWidth={isActive ? 2 : isThinking ? 1.6 : 1.2}
-                    animate={{ scale: isActive ? 1.14 : isThinking ? 1.06 : 1 }}
-                    transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                    style={
-                      {
-                        transformOrigin: 'center',
-                        transformBox: 'fill-box',
-                        filter: isActive
-                          ? `drop-shadow(0 8px 22px ${palette.coreGlow})`
-                          : isThinking
-                            ? `drop-shadow(0 0 12px ${palette.thinkGlow})`
-                            : `drop-shadow(0 2px 8px rgba(0,0,0,${isDark ? 0.42 : 0.09}))`,
-                      } as React.CSSProperties
-                    }
-                  />
-
-                  {/* Glass specular — top-left highlight (simulates 3D depth) */}
-                  <ellipse
-                    cx={nodeR * -0.16}
-                    cy={nodeR * -0.28}
-                    rx={nodeR * 0.42}
-                    ry={nodeR * 0.2}
-                    fill={isDark ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.72)'}
-                    style={{ pointerEvents: 'none' }}
-                  />
-
-                  {/* Icon — centered at (0,0) within the translated group */}
-                  <image
-                    href={iconSrc}
-                    x={-iconSize / 2}
-                    y={-iconSize / 2}
-                    width={iconSize}
-                    height={iconSize}
-                    style={{
-                      pointerEvents: 'none',
-                      filter: isDark && !n.darkSrc ? 'brightness(1.18)' : undefined,
-                    }}
-                    preserveAspectRatio="xMidYMid meet"
-                  />
-
-                  {/* Tooltip — above the blob */}
-                  <AnimatePresence>
-                    {isActive && (
-                      <motion.g
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 6 }}
-                        transition={{ duration: 0.18 }}
-                        style={{ pointerEvents: 'none' }}
-                      >
-                        <rect
-                          x={-n.label.length * 3.7 - 14}
-                          y={-nodeR - 38}
-                          width={n.label.length * 7.4 + 28}
-                          height={26}
-                          rx={13}
-                          fill={palette.tooltipBg}
-                          stroke={palette.tooltipBorder}
-                          strokeWidth={1}
-                          style={{
-                            filter: `drop-shadow(0 6px 18px rgba(0,0,0,${isDark ? 0.5 : 0.12}))`,
-                          }}
+                    {/* Hover/focus radial halo (GPU-friendly gradient, no drop-shadow filter) */}
+                    <AnimatePresence>
+                      {isActive && (
+                        <motion.circle
+                          cx={0}
+                          cy={0}
+                          r={nodeR + 22}
+                          fill={`url(#nodeHalo-${uid})`}
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.8 }}
+                          transition={{ duration: 0.2 }}
+                          style={{ pointerEvents: 'none' }}
                         />
-                        <text
-                          x={0}
-                          y={-nodeR - 20}
-                          textAnchor="middle"
-                          fontSize="12"
-                          fontWeight={600}
-                          fill={palette.tooltipText}
-                          style={{ userSelect: 'none', letterSpacing: 0.15 }}
+                      )}
+                    </AnimatePresence>
+
+                    {/* Precision circular glass node body */}
+                    <motion.circle
+                      cx={0}
+                      cy={0}
+                      r={nodeR}
+                      fill={`url(#nd-${uid})`}
+                      stroke={isActive ? palette.accent : palette.nodeStroke}
+                      strokeWidth={isActive ? 2 : 1.2}
+                      animate={{ scale: isActive ? 1.12 : 1 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                      style={{ transformOrigin: '0px 0px' }}
+                    />
+
+                    {/* Subtle top-left glass specular highlight */}
+                    <ellipse
+                      cx={nodeR * -0.18}
+                      cy={nodeR * -0.3}
+                      rx={nodeR * 0.4}
+                      ry={nodeR * 0.18}
+                      fill={isDark ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.72)'}
+                      style={{ pointerEvents: 'none' }}
+                    />
+
+                    {/* Service icon */}
+                    <image
+                      href={iconSrc}
+                      x={-iconSize / 2}
+                      y={-iconSize / 2}
+                      width={iconSize}
+                      height={iconSize}
+                      style={{
+                        pointerEvents: 'none',
+                        filter: isDark && !n.darkSrc ? 'brightness(1.18)' : undefined,
+                      }}
+                      preserveAspectRatio="xMidYMid meet"
+                    />
+
+                    {/* Always-visible scannable pill label below node */}
+                    <g style={{ pointerEvents: 'none' }}>
+                      <rect
+                        x={-pillW / 2}
+                        y={labelY - 9}
+                        width={pillW}
+                        height={18}
+                        rx={9}
+                        fill={isActive ? palette.tooltipBg : palette.labelBg}
+                        stroke={isActive ? palette.accent : palette.labelBorder}
+                        strokeWidth={isActive ? 1.2 : 0.8}
+                      />
+                      <text
+                        x={0}
+                        y={labelY + 3.5}
+                        textAnchor="middle"
+                        fontSize="10.5"
+                        fontWeight={isActive ? 700 : 600}
+                        fill={isActive ? palette.tooltipText : palette.labelText}
+                        style={{ userSelect: 'none', letterSpacing: 0.1 }}
+                      >
+                        {n.shortLabel}
+                      </text>
+                    </g>
+
+                    {/* Active full-title + action tooltip above node */}
+                    <AnimatePresence>
+                      {isActive && (
+                        <motion.g
+                          initial={{ opacity: 0, y: 5 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 5 }}
+                          transition={{ duration: 0.16 }}
+                          style={{ pointerEvents: 'none' }}
                         >
-                          {n.label}
-                        </text>
-                      </motion.g>
-                    )}
-                  </AnimatePresence>
+                          {(() => {
+                            const tipText = `${n.label} →`;
+                            const tipW = Math.max(120, tipText.length * 6.8 + 26);
+                            return (
+                              <>
+                                <rect
+                                  x={-tipW / 2}
+                                  y={-nodeR - 36}
+                                  width={tipW}
+                                  height={24}
+                                  rx={12}
+                                  fill={palette.tooltipBg}
+                                  stroke={palette.tooltipBorder}
+                                  strokeWidth={1}
+                                />
+                                <text
+                                  x={0}
+                                  y={-nodeR - 20}
+                                  textAnchor="middle"
+                                  fontSize="11.5"
+                                  fontWeight={600}
+                                  fill={palette.tooltipText}
+                                  style={{ userSelect: 'none', letterSpacing: 0.1 }}
+                                >
+                                  {tipText}
+                                </text>
+                              </>
+                            );
+                          })()}
+                        </motion.g>
+                      )}
+                    </AnimatePresence>
+                  </g>
                 </g>
               </motion.g>
             );

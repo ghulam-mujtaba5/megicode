@@ -51,6 +51,7 @@
 .visualWrap {
   position: relative;
   min-width: 0;
+  overflow: visible;
 }
 
 .visualWrap > div {
@@ -60,7 +61,7 @@
   transform: none;
   width: 100%;
   min-width: 0;
-  max-width: 580px;
+  max-width: 620px;
   margin: 0 auto;
 }
 
