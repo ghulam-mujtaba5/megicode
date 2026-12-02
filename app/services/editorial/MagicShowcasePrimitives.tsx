@@ -208,10 +208,12 @@ export function AnimatedBeamWorkflow({
     <div className={styles.beamStage} aria-label={headerLabel}>
       <div className={styles.beamHeader}>
         <span className={styles.beamTitle}>{headerLabel}</span>
-        <span className={styles.beamStatusPill}>
-          <span className={styles.beamStatusDot} aria-hidden="true" />
-          {statusText}
-        </span>
+        {statusText && (
+          <span className={styles.beamStatusPill}>
+            <span className={styles.beamStatusDot} aria-hidden="true" />
+            {statusText}
+          </span>
+        )}
       </div>
 
       <div className={styles.beamGrid}>

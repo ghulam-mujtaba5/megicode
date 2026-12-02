@@ -77,8 +77,8 @@ function CustomSoftwareMockup() {
 function AutomationNodeFlow() {
   return (
     <AnimatedBeamWorkflow
-      headerLabel="AI Workflow Orchestration · Interactive"
-      statusText="Click an input to trace"
+      headerLabel="Workflow Orchestration · Interactive"
+      statusText=""
       inputs={[
         {
           id: 'whatsapp',
@@ -100,10 +100,10 @@ function AutomationNodeFlow() {
         },
       ]}
       hubIcon={
-        <Image src="/logo-icon.svg" alt="Megicode logo" width={22} height={22} unoptimized />
+        <Image src="/logo-main-dark.svg" alt="Megicode logo" width={120} height={30} unoptimized />
       }
-      hubTitle="Megicode AI Agent"
-      hubSubtitle="Triage · RAG · Approval Guardrails"
+      hubTitle="Megicode Orchestration"
+      hubSubtitle="Triage · Validation · Guardrails"
       outputs={[
         {
           id: 'hubspot',
@@ -133,13 +133,13 @@ function AutomationNodeFlow() {
         },
         gmail: {
           event: '"Requesting quote for 12-seat custom portal + billing sync"',
-          agentAction: 'RAG lookup: Scope checklist · Confidence: High',
+          agentAction: 'Scope lookup: Checklist · Confidence: High',
           outputIds: ['hubspot', 'openai'],
           result: 'Structured brief drafted + CRM deal created',
         },
         stripe: {
           event: 'invoice.paid · $2,400 milestone cleared',
-          agentAction: 'Schema validated · Approval rule: Auto-notify ops',
+          agentAction: 'Schema validated · Rule: Auto-notify ops',
           outputIds: ['hubspot', 'openai'],
           result: 'Account status updated + summary logged',
         },
