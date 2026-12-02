@@ -302,7 +302,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
           'Custom ERP/CRM integrations & legacy sync',
           'High-throughput caching & database optimization',
           'Automated CI/CD deployment pipeline',
-          'Full security hardening & SOC2 compliance prep',
+          'Access controls, security configuration & audit logging',
           '60-day SLA warranty & team onboarding',
         ],
         isPopular: false,
@@ -407,7 +407,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         price: '$11,000+',
         timeline: '6–10 Weeks',
         description:
-          'Multi-tenant enterprise AI platform with custom model fine-tuning, SOC2 security controls, and high-concurrency architecture.',
+          'Multi-tenant AI platform with custom model workflows, role-based access controls, and scalable architecture.',
         deliverables: [
           'Multi-tenant enterprise architecture & team workspaces',
           'Custom model fine-tuning & prompt evaluation pipeline',
@@ -464,18 +464,18 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
       ],
     },
     definitionBlock:
-      'Megicode builds custom business intelligence platforms, real-time analytics dashboards, and automated data pipelines for data-driven companies. We deliver unified data warehouse connections, interactive executive reporting interfaces, predictive modeling, and automated KPI tracking in 2 to 6 weeks, cutting manual reporting labor by 80% and delivering instant executive decision clarity.',
+      'Megicode builds custom business intelligence dashboards, product & conversion tracking, and automated data pipelines for growing businesses. We deliver unified reporting connections, SQL metric definitions, and interactive executive dashboards with transparent scope and full code ownership.',
     answerCapsule: {
       definition:
-        'Megicode builds custom business intelligence platforms, real-time analytics dashboards, and automated data pipelines for data-driven companies. We deliver unified data warehouse connections, interactive executive reporting interfaces, predictive modeling, and automated KPI tracking in 2 to 6 weeks, cutting manual reporting labor by 80% and delivering instant executive decision clarity.',
+        'Megicode builds custom business intelligence dashboards, product & conversion tracking, and automated data pipelines for growing businesses. We deliver unified reporting connections, SQL metric definitions, and interactive executive dashboards with transparent scope and full code ownership.',
       targetAudience:
-        'Executives, finance leaders, and operational managers wanting automated KPI tracking and unified dashboards.',
+        'Founders, finance leaders, and operational managers wanting consistent reporting and unified dashboards.',
       deliveryScope:
-        'Data warehouse modeling (PostgreSQL/BigQuery/Snowflake), ETL pipeline integration, interactive dashboards, and automated email alerts.',
+        'Data modeling (PostgreSQL/BigQuery), ETL pipeline integration, event & funnel tracking, interactive dashboards, and scheduled alerts.',
       roiBenchmark:
-        '80% reduction in manual report preparation hours, real-time decision visibility across 100% of core business metrics.',
+        'Unified reporting across sales, product, and marketing sources with documented SQL metric definitions.',
       turnaround: '2–6 Weeks',
-      ownership: '100% Source Code & Data Warehouse Schema Ownership',
+      ownership: '100% Source Code & Data Schema Ownership',
     },
     pricingTiers: [
       {
@@ -511,20 +511,20 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         ctaText: 'Build Full BI Pipeline',
       },
       {
-        name: 'Enterprise Data Intelligence',
+        name: 'Custom Analytics & Reporting Platform',
         price: '$6,500+',
         timeline: '4–8 Weeks',
         description:
-          'Warehouse-scale analytics platform with Snowflake/BigQuery, predictive analytics, automated anomaly detection, and custom dashboards.',
+          'Multi-source reporting platform with PostgreSQL/BigQuery modeling, role-based portals, event instrumentation, and custom dashboards.',
         deliverables: [
-          'Enterprise data warehouse modeling & schema design',
-          'Real-time streaming ingestion & event processing',
-          'Predictive modeling & churn/revenue forecasting',
-          'Automated anomaly detection alerts',
-          'Comprehensive SLA & ongoing pipeline monitoring',
+          'Multi-source data modeling & schema design',
+          'Automated ingestion & event tracking pipelines',
+          'Role-based executive & client reporting portals',
+          'Scheduled threshold & KPI alert workflows',
+          'Documentation & ongoing monitoring options',
         ],
         isPopular: false,
-        ctaText: 'Consult Data Architect',
+        ctaText: 'Discuss Custom Scope',
       },
     ],
     comparisonMetrics: defaultComparisonMetrics,
@@ -571,16 +571,16 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
       ],
     },
     definitionBlock:
-      'Megicode builds cross-platform iOS and Android mobile applications for consumer brands and B2B platforms using React Native and Flutter. We deliver native device integrations, offline data synchronization, push notifications, and App Store submission readiness in 4 to 8 weeks, achieving sub-2-second startup speeds and 99.8% crash-free user sessions.',
+      'Megicode builds cross-platform iOS and Android mobile applications using React Native (JavaScript/TypeScript) or Flutter (Dart). We deliver device integrations, offline data synchronization, push notifications, and App Store submission readiness.',
     answerCapsule: {
       definition:
-        'Megicode builds cross-platform iOS and Android mobile applications for consumer brands and B2B platforms using React Native and Flutter. We deliver native device integrations, offline data synchronization, push notifications, and App Store submission readiness in 4 to 8 weeks, achieving sub-2-second startup speeds and 99.8% crash-free user sessions.',
+        'Megicode builds cross-platform iOS and Android mobile applications using React Native (JavaScript/TypeScript) or Flutter (Dart). We deliver device integrations, offline data synchronization, push notifications, and App Store submission readiness.',
       targetAudience:
-        'Consumer brands, B2B services, and startups seeking high-performance iOS and Android mobile applications.',
+        'Consumer brands, B2B services, and startups seeking cross-platform iOS and Android mobile applications.',
       deliveryScope:
-        'Cross-platform mobile codebase (React Native / Flutter), REST API sync, biometric auth, push notifications, and App Store/Play Store deployment.',
+        'Cross-platform mobile codebase (React Native / TypeScript or Flutter / Dart), REST API sync, biometric auth, push notifications, and App Store/Play Store deployment.',
       roiBenchmark:
-        '<2s launch speed, 99.8% crash-free sessions, 50% cost savings with unified single codebase.',
+        'Shared cross-platform codebase for iOS and Android with offline caching and push notification support.',
       turnaround: '4–8 Weeks',
       ownership: '100% Mobile Codebase & App Store Developer Account Ownership',
     },
@@ -608,7 +608,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         description:
           'Complete commercial mobile application with in-app purchases, offline caching, biometric security, and store release.',
         deliverables: [
-          'Full iOS & Android native app build',
+          'Cross-platform iOS & Android app build',
           'In-app subscriptions & purchases (RevenueCat / Stripe)',
           'Offline data caching & optimistic sync',
           'Biometric authentication (FaceID / TouchID)',
@@ -682,16 +682,16 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
       ],
     },
     definitionBlock:
-      'Megicode engineers resilient cloud infrastructure, automated CI/CD deployment pipelines, and Kubernetes container architectures for modern SaaS and enterprise applications. We deliver secure AWS/GCP cloud environments, automated zero-downtime releases, infrastructure-as-code, and 24/7 telemetry monitoring in 2 to 4 weeks, reducing cloud hosting overhead by 30% and eliminating release outages.',
+      'Megicode engineers cloud infrastructure, automated CI/CD deployment pipelines, and containerized hosting for modern web and SaaS applications. We deliver AWS/Vercel environments, deployment planning to minimize disruption, infrastructure-as-code, monitoring, and cloud cost reviews.',
     answerCapsule: {
       definition:
-        'Megicode engineers resilient cloud infrastructure, automated CI/CD deployment pipelines, and Kubernetes container architectures for modern SaaS and enterprise applications. We deliver secure AWS/GCP cloud environments, automated zero-downtime releases, infrastructure-as-code, and 24/7 telemetry monitoring in 2 to 4 weeks, reducing cloud hosting overhead by 30% and eliminating release outages.',
+        'Megicode engineers cloud infrastructure, automated CI/CD deployment pipelines, and containerized hosting for modern web and SaaS applications. We deliver AWS/Vercel environments, deployment planning to minimize disruption, infrastructure-as-code, monitoring, and cloud cost reviews.',
       targetAudience:
-        'SaaS companies, engineering teams, and CTOs needing automated CI/CD, cloud migration, and 99.99% uptime.',
+        'SaaS companies and engineering teams needing automated CI/CD, cloud migration planning, and reliable monitoring.',
       deliveryScope:
-        'AWS/GCP/Vercel cloud setup, Terraform IaC, GitHub Actions CI/CD, Docker/Kubernetes containerization, and monitoring.',
+        'AWS/GCP/Vercel cloud setup, Terraform IaC, GitHub Actions CI/CD, Docker containerization, backup drills, and monitoring.',
       roiBenchmark:
-        '30% reduction in cloud monthly spend, 0 release downtime, sub-10-minute automated deployments.',
+        'Repeatable automated deployments, tested backup recovery, and structured cloud cost review.',
       turnaround: '2–4 Weeks',
       ownership: '100% Terraform Scripts, CI/CD Pipeline & Cloud Account Ownership',
     },
@@ -701,7 +701,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         price: '$950',
         timeline: '1–2 Weeks',
         description:
-          'Dockerization, GitHub Actions CI/CD automation, environment variables management, and zero-downtime deployment to AWS/Vercel.',
+          'Dockerization, GitHub Actions CI/CD automation, environment variables management, and deployment planning to minimize disruption on AWS/Vercel.',
         deliverables: [
           'Docker containerization of services',
           'Automated GitHub Actions CI/CD pipeline',
@@ -717,29 +717,29 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         price: '$2,600',
         timeline: '2–4 Weeks',
         description:
-          'Terraform Infrastructure-as-Code, auto-scaling ECS/Kubernetes cluster, secret management, and Datadog monitoring.',
+          'Terraform Infrastructure-as-Code, containerized hosting, secret management, access controls, and monitoring alerts.',
         deliverables: [
           'Terraform Infrastructure-as-Code codebase',
-          'Auto-scaling container cluster (AWS ECS / EKS)',
-          'Automated database backups & disaster recovery',
-          'Telemetry, log aggregation & Prometheus/Datadog alerts',
-          'Security vulnerability scan & IAM hardening',
+          'Containerized hosting & scaling configuration (AWS ECS)',
+          'Automated database backups & restore verification',
+          'Health checks, log aggregation & error alerts',
+          'Access controls, security configuration & documented procedures',
         ],
         isPopular: true,
         ctaText: 'Harden Infrastructure',
       },
       {
-        name: 'Enterprise Cloud Migration',
+        name: 'Cloud Migration & Reliability',
         price: '$6,000+',
         timeline: '4–8 Weeks',
         description:
-          'Full legacy server-to-cloud migration, multi-region high availability, SOC2 compliance security posture, and cloud cost audit.',
+          'Server-to-cloud migration with agreed migration and downtime requirements, availability planning, security configuration, and cloud cost review.',
         deliverables: [
-          'Zero-downtime database & asset migration plan',
-          'Multi-region high availability & failover',
-          'SOC2 / ISO 27001 cloud security hardening',
-          'Comprehensive cloud cost optimization (-30% guarantee)',
-          'Dedicated DevOps on-call support for migration window',
+          'Agreed migration, cutover & downtime plan',
+          'Availability and failover planning based on requirements',
+          'Access controls, security configuration & documented procedures',
+          'Cloud cost assessment and optimization',
+          'Dedicated DevOps support during migration window',
         ],
         isPopular: false,
         ctaText: 'Plan Cloud Migration',
@@ -870,8 +870,8 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
       'Use this when business goals need a clear technical path before heavy spending.',
     useCases: [
       'You are non-technical and need help turning an idea into a buildable product plan.',
-      'You need stack, architecture, MVP scope, or hiring decisions before spending heavily.',
-      'You want technical leadership without committing to a full-time CTO.',
+      'You need stack, architecture, MVP scope, or vendor proposal reviews before spending heavily.',
+      'You have an existing or stalled codebase that needs an independent engineering assessment.',
     ],
     outcomes: [
       {
@@ -903,24 +903,24 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
       ],
     },
     definitionBlock:
-      'Megicode provides fractional CTO leadership, technical architecture audits, and MVP roadmap advisory for startup founders and non-technical executives. We deliver actionable software scoping documents, technology stack evaluations, vendor code quality audits, and cost optimization plans in 1 to 3 weeks, preventing six-figure development mistakes and accelerating investor readiness.',
+      'Megicode provides software and technical consulting, architecture assessments, codebase audits, and recovery roadmaps for founders and businesses. We deliver actionable scoping documents, technology & proposal reviews, code & risk assessments, and stabilization plans before you commit full engineering budget.',
     answerCapsule: {
       definition:
-        'Megicode provides fractional CTO leadership, technical architecture audits, and MVP roadmap advisory for startup founders and non-technical executives. We deliver actionable software scoping documents, technology stack evaluations, vendor code quality audits, and cost optimization plans in 1 to 3 weeks, preventing six-figure development mistakes and accelerating investor readiness.',
+        'Megicode provides software and technical consulting, architecture assessments, codebase audits, and recovery roadmaps for founders and businesses. We deliver actionable scoping documents, technology & proposal reviews, code & risk assessments, and stabilization plans before you commit full engineering budget.',
       targetAudience:
-        'Non-technical founders, executive teams, and investors evaluating technical scope, feasibility, or vendor quality.',
+        'Founders, business leaders, and product teams evaluating technical scope, existing codebases, or vendor proposals.',
       deliveryScope:
-        'Technical architecture blueprints, MVP scope definition, tech stack selection, vendor code audits, and fractional CTO advisory.',
+        'Product & architecture planning, code & risk reviews, unfinished project recovery, and technology & proposal reviews.',
       roiBenchmark:
-        'Prevent $50k+ in vendor rework and bad stack choices; accelerate investor pitch technical readiness.',
+        'Clear technical scope, prioritized P0/P1/P2 findings, and reduced risk of costly rework.',
       turnaround: '1–3 Weeks',
       ownership: '100% Written Architecture Blueprints & Scoping Deliverables',
     },
     pricingTiers: [
       {
-        name: 'Free Introductory Call',
+        name: 'Introductory Consultation',
         price: 'Free',
-        timeline: '20–30 Min',
+        timeline: '20–30 minutes · No obligation',
         description:
           'Complimentary 1-on-1 introductory discovery call to review your goals, technical feasibility, scope options, and recommended next steps.',
         deliverables: [
@@ -1009,16 +1009,16 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
       ],
     },
     definitionBlock:
-      'Megicode engineers programmatic SEO engines, conversion rate optimization architectures, and B2B growth funnels for scaling software and service companies. We deliver technical site audits, automated landing page generation, semantic JSON-LD graphs, and analytics tracking in 2 to 6 weeks, driving 2x to 5x organic qualified pipeline growth and sustainable search authority.',
+      'Megicode implements technical SEO fixes, Core Web Vitals optimization, structured data, and clear landing-page conversion flows directly in your codebase. We deliver crawlability and indexing fixes, JSON-LD schema, useful demand-aligned pages, and accurate GA4/Search Console tracking.',
     answerCapsule: {
       definition:
-        'Megicode engineers programmatic SEO engines, conversion rate optimization architectures, and B2B growth funnels for scaling software and service companies. We deliver technical site audits, automated landing page generation, semantic JSON-LD graphs, and analytics tracking in 2 to 6 weeks, driving 2x to 5x organic qualified pipeline growth and sustainable search authority.',
+        'Megicode implements technical SEO fixes, Core Web Vitals optimization, structured data, and clear landing-page conversion flows directly in your codebase. We deliver crawlability and indexing fixes, JSON-LD schema, useful demand-aligned pages, and accurate GA4/Search Console tracking.',
       targetAudience:
-        'B2B SaaS companies, professional agencies, and eCommerce platforms looking to dominate organic search and AI citations.',
+        'SaaS companies, service businesses, and web teams looking to improve organic discoverability and website conversion clarity.',
       deliveryScope:
-        'Technical SEO audits, semantic JSON-LD graphs, programmatic landing page generation, GEO optimization, and conversion tracking.',
+        'Technical SEO audits, JSON-LD structured data, Core Web Vitals optimization, useful landing pages according to demand, and conversion tracking.',
       roiBenchmark:
-        '2x to 5x increase in organic qualified leads, 100% technical audit health score, AI engine citations.',
+        'Resolved crawl & indexing blockers, faster Core Web Vitals, and accurate inquiry conversion tracking.',
       turnaround: '2–6 Weeks',
       ownership: '100% Full Content, Code & Analytics Property Transfer',
     },
@@ -1028,45 +1028,45 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         price: '$650',
         timeline: '1–2 Weeks',
         description:
-          'Deep technical audit, JSON-LD schema implementation, canonical URL normalization, and Core Web Vitals speed optimization.',
+          'Technical audit, JSON-LD schema implementation, canonical tag and redirect fixes, and Core Web Vitals speed optimization.',
         deliverables: [
           'Complete technical crawler & indexability audit',
           'JSON-LD schema graph implementation (Organization, Service, FAQ)',
-          'Canonicalization & redirect chain resolution (100% health)',
+          'Canonical tag, redirect chain & metadata fixes',
           'Core Web Vitals & page speed performance tuneup',
-          'GEO keyword positioning report for AI Overviews',
+          'Search Console & structured data validation report',
         ],
         isPopular: false,
         ctaText: 'Fix Technical SEO',
       },
       {
-        name: 'Programmatic Growth Engine',
+        name: 'Structured Growth & Landing Pages',
         price: '$2,200',
         timeline: '2–5 Weeks',
         description:
-          'Scalable programmatic SEO architecture generating 50+ high-ranking landing pages, internal reverse-silo links, and CRO triggers.',
+          'Structured Next.js landing pages created according to real search demand, clean internal linking, and conversion-focused page hierarchy.',
         deliverables: [
-          'Programmatic Next.js page generation system',
-          'Structured database-driven keyword page templates',
-          'Deterministic reverse-silo internal linking engine',
-          'Conversion rate optimized on-page strategy bars & CTAs',
+          'Useful service & topic landing pages aligned with demand',
+          'Structured Next.js metadata & page templates',
+          'Clean internal linking architecture',
+          'Conversion-focused page hierarchy & accessible forms',
           'Google Search Console & analytics tracking setup',
         ],
         isPopular: true,
         ctaText: 'Build Growth Engine',
       },
       {
-        name: 'Full Organic CRO Acceleration',
+        name: 'Full Technical SEO & CRO',
         price: '$4,800+',
         timeline: '4–8 Weeks',
         description:
-          'End-to-end GEO & SEO search domination, conversion rate optimization, automated lead enrichment, and Looker Studio dashboards.',
+          'End-to-end technical SEO implementation, conversion rate optimization, lead tracking, and Looker Studio reporting dashboards.',
         deliverables: [
-          'Comprehensive programmatic SEO & GEO AI answer strategy',
-          'A/B testing CRO framework with lead capture forms',
+          'Comprehensive technical SEO & content architecture',
+          'Conversion rate optimization & lead capture forms',
           'Automated Looker Studio executive reporting dashboard',
-          'Competitor keyword conquesting & backlink funnel',
-          '90-day ongoing technical rank tracking & optimization',
+          'Search Console performance & query analysis',
+          'Ongoing technical monitoring & optimization',
         ],
         isPopular: false,
         ctaText: 'Accelerate Growth',

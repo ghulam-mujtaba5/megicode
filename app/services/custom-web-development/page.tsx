@@ -43,8 +43,8 @@ const painPoints = [
 const capabilities = [
   {
     iconImg: '/icons/icon-code-editor.png',
-    title: 'Custom Operations & Admin Portals',
-    desc: 'Centralize multi-team workflows, approvals, records, and role-based permissions in a single web application built around your operating rules.',
+    title: 'Business Management Systems',
+    desc: 'Manage customers, staff, records and daily operations.',
     deliverables: [
       'Role-based access (RBAC)',
       'Custom approval queues',
@@ -54,14 +54,14 @@ const capabilities = [
   },
   {
     iconImg: '/icons/icon-global-web.png',
-    title: 'Booking, Intake & Client Portals',
-    desc: 'Give customers a branded self-service experience for scheduling, onboarding, status tracking, and payments—connected to your back office.',
+    title: 'Customer Portals',
+    desc: 'Give customers a place to book, track requests and manage their accounts.',
     deliverables: ['Client dashboards', 'Scheduling flows', 'Secure login', 'Mobile-responsive UI'],
   },
   {
     iconImg: '/icons/icon-database.png',
-    title: 'Tailored CRMs & Business Databases',
-    desc: 'Replace bloated spreadsheets with relational PostgreSQL schemas, fast search, and custom reporting without per-seat licensing lock-in.',
+    title: 'Custom CRMs & Dashboards',
+    desc: 'Organize leads, business data and reports.',
     deliverables: [
       'PostgreSQL schema',
       'Advanced filtering',
@@ -71,8 +71,8 @@ const capabilities = [
   },
   {
     iconImg: '/icons/icon-api-plug.png',
-    title: 'Third-Party APIs & System Sync',
-    desc: 'Connect payment gateways, accounting tools, messaging providers, and legacy databases into one reliable source of truth.',
+    title: 'Software Integrations',
+    desc: 'Connect the tools your business already uses.',
     deliverables: [
       'Stripe & payment APIs',
       'REST & webhooks',
@@ -136,7 +136,7 @@ const deliverySteps = [
 const faqs = [
   {
     q: 'Can you migrate or modernize our legacy app or spreadsheets?',
-    a: 'Yes. We audit your existing data, design a clean relational database schema, migrate historical records safely, and ship the new platform without disrupting daily operations.',
+    a: 'Yes. We audit your existing data, design a clean relational database schema, and execute an agreed migration and continuity plan.',
   },
   {
     q: 'Who owns the source code and intellectual property?',
@@ -193,16 +193,16 @@ export default function CustomWebDevelopmentPage() {
               <div>
                 <span className={edStyles.kicker}>CUSTOM SOFTWARE DEVELOPMENT</span>
                 <h1 id="custom-sw-hero-title" className={edStyles.heroH1}>
-                  Your business shouldn&apos;t have to{' '}
-                  <span className={edStyles.heroHighlight}>work around its software.</span>
+                  Software that fits{' '}
+                  <span className={edStyles.heroHighlight}>the way you work.</span>
                 </h1>
                 <p className={edStyles.heroLead}>
-                  We build custom portals, internal operations platforms, CRMs, and booking systems
-                  around your real workflows—with Next.js, TypeScript, and PostgreSQL.
+                  Replace scattered spreadsheets and disconnected tools with software built around
+                  your business.
                 </p>
                 <div className={edStyles.actionRow}>
                   <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
-                    Discuss Your Business Requirements <span aria-hidden="true">→</span>
+                    Discuss Your Project <span aria-hidden="true">→</span>
                   </button>
                   <a href="#capabilities-grid" className={edStyles.secondaryBtn}>
                     Explore Capabilities <span aria-hidden="true">↓</span>
@@ -222,12 +222,9 @@ export default function CustomWebDevelopmentPage() {
               <div>
                 <span className={edStyles.kicker}>THE OPERATIONAL BOTTLENECK</span>
                 <h2 id="problem-heading" className={edStyles.sectionH2}>
-                  Why off-the-shelf tools break down as you scale.
+                  Your business isn&apos;t one-size-fits-all.
                 </h2>
-                <p className={edStyles.sectionLead}>
-                  Most growing teams outgrow spreadsheets and generic SaaS tools long before they
-                  realize how many hours are lost to manual workarounds.
-                </p>
+                <p className={edStyles.sectionLead}>Why should your software be?</p>
               </div>
 
               <div className={edStyles.narrativeList}>
@@ -250,7 +247,7 @@ export default function CustomWebDevelopmentPage() {
         >
           <div className={edStyles.inner}>
             <div className={edStyles.sectionHeader}>
-              <span className={edStyles.kicker}>CAPABILITIES</span>
+              <span className={edStyles.kicker}>WHAT WE BUILD</span>
               <h2 id="explorer-heading" className={edStyles.sectionH2}>
                 Built around your daily operations.
               </h2>
@@ -297,7 +294,7 @@ export default function CustomWebDevelopmentPage() {
             <div className={edStyles.sectionHeader}>
               <span className={edStyles.kicker}>SHIPPED PLATFORMS</span>
               <h2 id="projects-showcase-heading" className={edStyles.sectionH2}>
-                Real systems we have designed and delivered.
+                From paperwork to a digital clinic.
               </h2>
             </div>
 
@@ -358,8 +355,11 @@ export default function CustomWebDevelopmentPage() {
             <div className={edStyles.sectionHeader}>
               <span className={edStyles.kicker}>HOW WE DELIVER</span>
               <h2 id="delivery-engagement-heading" className={edStyles.sectionH2}>
-                Transparent scope, weekly builds, clean handover.
+                Built around your requirements.
               </h2>
+              <p className={edStyles.sectionLead}>
+                Clear scope. Working software. Documented handover.
+              </p>
             </div>
 
             <ScrollStepTimeline steps={deliverySteps} labelPrefix="STEP" />
@@ -373,9 +373,15 @@ export default function CustomWebDevelopmentPage() {
                   }`}
                 >
                   <div>
-                    <span className={edStyles.stageTag}>{tier.timeline} (Scope-dependent)</span>
+                    <span className={edStyles.stageTag}>
+                      {tier.price.toLowerCase() === 'free'
+                        ? tier.timeline
+                        : `${tier.timeline} (Scope-dependent)`}
+                    </span>
                     <h3 className={edStyles.pricingTitle}>{tier.name}</h3>
-                    <div className={edStyles.pricingAmount}>From {tier.price}</div>
+                    <div className={edStyles.pricingAmount}>
+                      {tier.price.toLowerCase() === 'free' ? tier.price : `From ${tier.price}`}
+                    </div>
                     <p className={edStyles.pricingDesc}>{tier.description}</p>
 
                     <ul className={edStyles.pricingList}>
@@ -418,11 +424,10 @@ export default function CustomWebDevelopmentPage() {
               <div style={{ maxWidth: 640 }}>
                 <span className={edStyles.kicker}>START YOUR BUILD</span>
                 <h2 id="custom-sw-cta-heading" className={edStyles.sectionH2}>
-                  Ready to replace manual workarounds with software that fits?
+                  What does your business need?
                 </h2>
                 <p className={edStyles.sectionLead}>
-                  Book a 30-minute architecture call or send your requirements for a scoped
-                  milestone proposal.
+                  Tell us how you work today. We&apos;ll discuss what could work better.
                 </p>
                 <a href="mailto:contact@megicode.com" className={edStyles.directEmail}>
                   <FaEnvelope size={15} aria-hidden="true" />

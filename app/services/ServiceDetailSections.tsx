@@ -1208,8 +1208,8 @@ export function MethodologyAndCommunication({ theme }: { theme?: string } = {}) 
                 marginTop: 2,
               }}
             >
-              Proactive risk identification, regulatory compliance (GDPR, ISO 27001), and executive
-              reporting for enterprise assurance.
+              Proactive risk identification, access controls, audit logging, and executive reporting
+              for operational assurance.
             </div>
           </div>
         </div>
@@ -1858,7 +1858,7 @@ export function ServicePricingBenchmarks({
               Industry-Specific Package · Healthcare &amp; Clinics
             </div>
             <h3 style={{ margin: '0 0 0.4rem', color: headingColor, fontSize: '1.15rem' }}>
-              Clinic AI Receptionist &amp; Booking Automation — From $1,250 setup + $150/mo
+              Clinic AI Receptionist &amp; Booking Automation
             </h3>
             <p style={{ margin: 0, color: textColor, fontSize: '0.9rem', lineHeight: 1.55 }}>
               2–3 week setup covering WhatsApp &amp; web inquiry capture, patient intake scripts,

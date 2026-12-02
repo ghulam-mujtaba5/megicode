@@ -158,6 +158,14 @@ export interface BeamNodeItem {
   id: string;
   label: string;
   icon: React.ReactNode;
+  brandColor?: string;
+}
+
+export interface BeamTrace {
+  event: string;
+  agentAction: string;
+  outputIds: string[];
+  result: string;
 }
 
 interface AnimatedBeamWorkflowProps {
@@ -166,7 +174,9 @@ interface AnimatedBeamWorkflowProps {
   inputs: BeamNodeItem[];
   hubTitle: string;
   hubSubtitle: string;
+  hubIcon?: React.ReactNode;
   outputs: BeamNodeItem[];
+  traces?: Record<string, BeamTrace>;
 }
 
 export function AnimatedBeamWorkflow({
@@ -175,111 +185,161 @@ export function AnimatedBeamWorkflow({
   inputs,
   hubTitle,
   hubSubtitle,
+  hubIcon,
   outputs,
+  traces,
 }: AnimatedBeamWorkflowProps) {
   const [selectedId, setSelectedId] = useState<string>(inputs[0]?.id ?? '');
+  const activeIdx = Math.max(
+    0,
+    inputs.findIndex((item) => item.id === selectedId)
+  );
+  const activeTrace = traces?.[selectedId];
+  const activeOutputIds = activeTrace?.outputIds ?? [];
+
+  const inputPaths = ['M0 24 C24 24, 24 70, 48 70', 'M0 70 L48 70', 'M0 116 C24 116, 24 70, 48 70'];
+  const outputPaths = [
+    'M0 70 C24 70, 24 24, 48 24',
+    'M0 70 L48 70',
+    'M0 70 C24 70, 24 116, 48 116',
+  ];
 
   return (
     <div className={styles.beamStage} aria-label={headerLabel}>
       <div className={styles.beamHeader}>
         <span className={styles.beamTitle}>{headerLabel}</span>
-        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--ed-accent)' }}>
+        <span className={styles.beamStatusPill}>
+          <span className={styles.beamStatusDot} aria-hidden="true" />
           {statusText}
         </span>
       </div>
 
       <div className={styles.beamGrid}>
         <div className={styles.beamCol}>
-          {inputs.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSelectedId(item.id)}
-              className={`${styles.beamNode} ${
-                selectedId === item.id ? styles.beamNodeActive : ''
-              }`}
-              style={{ cursor: 'pointer', textAlign: 'left', width: '100%' }}
-            >
-              <span className={styles.beamIconWrap} aria-hidden="true">
-                {item.icon}
-              </span>
-              <span>{item.label}</span>
-            </button>
-          ))}
+          {inputs.map((item) => {
+            const isActive = selectedId === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedId(item.id)}
+                aria-pressed={isActive}
+                className={`${styles.beamNode} ${isActive ? styles.beamNodeActive : ''}`}
+                style={{ cursor: 'pointer', textAlign: 'left', width: '100%' }}
+              >
+                <span
+                  className={styles.beamIconWrap}
+                  aria-hidden="true"
+                  style={
+                    item.brandColor
+                      ? {
+                          color: item.brandColor,
+                          borderColor: `${item.brandColor}40`,
+                          background: `${item.brandColor}14`,
+                        }
+                      : undefined
+                  }
+                >
+                  {item.icon}
+                </span>
+                <span className={styles.beamNodeLabel}>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className={styles.beamConnector} aria-hidden="true">
           <svg className={styles.beamSvg} viewBox="0 0 48 140" fill="none">
-            <path
-              d="M0 24 C24 24, 24 70, 48 70"
-              stroke="var(--ed-border-strong)"
-              strokeWidth="1.5"
-            />
-            <path d="M0 70 L48 70" stroke="var(--ed-border-strong)" strokeWidth="1.5" />
-            <path
-              d="M0 116 C24 116, 24 70, 48 70"
-              stroke="var(--ed-border-strong)"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M0 24 C24 24, 24 70, 48 70"
-              stroke="var(--ed-primary)"
-              strokeWidth="2"
-              className={styles.beamPulsePath}
-            />
-            <path
-              d="M0 70 L48 70"
-              stroke="var(--ed-primary)"
-              strokeWidth="2"
-              className={styles.beamPulsePath}
-            />
+            {inputPaths.map((d) => (
+              <path key={d} d={d} stroke="var(--ed-border-strong)" strokeWidth="1.5" />
+            ))}
+            {inputPaths[activeIdx] ? (
+              <path
+                d={inputPaths[activeIdx]}
+                stroke={inputs[activeIdx]?.brandColor || 'var(--ed-primary)'}
+                strokeWidth="2.2"
+                className={styles.beamPulsePath}
+              />
+            ) : null}
           </svg>
         </div>
 
         <div className={styles.beamHub}>
+          {hubIcon ? (
+            <div className={styles.beamHubIcon} aria-hidden="true">
+              {hubIcon}
+            </div>
+          ) : null}
           <strong className={styles.beamHubTitle}>{hubTitle}</strong>
           <span className={styles.beamHubSub}>{hubSubtitle}</span>
         </div>
 
         <div className={styles.beamConnector} aria-hidden="true">
           <svg className={styles.beamSvg} viewBox="0 0 48 140" fill="none">
-            <path
-              d="M0 70 C24 70, 24 24, 48 24"
-              stroke="var(--ed-border-strong)"
-              strokeWidth="1.5"
-            />
-            <path d="M0 70 L48 70" stroke="var(--ed-border-strong)" strokeWidth="1.5" />
-            <path
-              d="M0 70 C24 70, 24 116, 48 116"
-              stroke="var(--ed-border-strong)"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M0 70 C24 70, 24 24, 48 24"
-              stroke="var(--ed-accent)"
-              strokeWidth="2"
-              className={styles.beamPulsePath}
-            />
-            <path
-              d="M0 70 C24 70, 24 116, 48 116"
-              stroke="var(--ed-accent)"
-              strokeWidth="2"
-              className={styles.beamPulsePath}
-            />
+            {outputPaths.map((d) => (
+              <path key={d} d={d} stroke="var(--ed-border-strong)" strokeWidth="1.5" />
+            ))}
+            {outputs.map((out, idx) => {
+              const isOutActive =
+                activeOutputIds.length === 0 ? idx !== 1 : activeOutputIds.includes(out.id);
+              if (!isOutActive || !outputPaths[idx]) return null;
+              return (
+                <path
+                  key={out.id}
+                  d={outputPaths[idx]}
+                  stroke={out.brandColor || 'var(--ed-accent)'}
+                  strokeWidth="2.2"
+                  className={styles.beamPulsePath}
+                />
+              );
+            })}
           </svg>
         </div>
 
         <div className={styles.beamCol}>
-          {outputs.map((item) => (
-            <div key={item.id} className={styles.beamNode}>
-              <span className={styles.beamIconWrap} aria-hidden="true">
-                {item.icon}
-              </span>
-              <span>{item.label}</span>
-            </div>
-          ))}
+          {outputs.map((item) => {
+            const isOutActive = activeOutputIds.includes(item.id);
+            return (
+              <div
+                key={item.id}
+                className={`${styles.beamNode} ${isOutActive ? styles.beamNodeOutputActive : ''}`}
+              >
+                <span
+                  className={styles.beamIconWrap}
+                  aria-hidden="true"
+                  style={
+                    item.brandColor
+                      ? {
+                          color: item.brandColor,
+                          borderColor: `${item.brandColor}40`,
+                          background: `${item.brandColor}14`,
+                        }
+                      : undefined
+                  }
+                >
+                  {item.icon}
+                </span>
+                <span className={styles.beamNodeLabel}>{item.label}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
+
+      {activeTrace ? (
+        <div className={styles.beamTraceBar} aria-live="polite">
+          <div className={styles.beamTraceRow}>
+            <span className={styles.beamTraceTag}>EVENT</span>
+            <span className={styles.beamTraceText}>{activeTrace.event}</span>
+          </div>
+          <div className={styles.beamTraceRow}>
+            <span className={styles.beamTraceTag}>ACTION</span>
+            <span className={styles.beamTraceText}>
+              {activeTrace.agentAction} → <strong>{activeTrace.result}</strong>
+            </span>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -77,20 +77,73 @@ function CustomSoftwareMockup() {
 function AutomationNodeFlow() {
   return (
     <AnimatedBeamWorkflow
-      headerLabel="AI Workflow Orchestration · Illustrative"
-      statusText="Connected Integrations"
+      headerLabel="AI Workflow Orchestration · Interactive"
+      statusText="Click an input to trace"
       inputs={[
-        { id: 'whatsapp', label: 'WhatsApp Intake', icon: <SiWhatsapp size={14} /> },
-        { id: 'gmail', label: 'Gmail Inquiries', icon: <SiGmail size={14} /> },
-        { id: 'stripe', label: 'Stripe Webhooks', icon: <SiStripe size={14} /> },
+        {
+          id: 'whatsapp',
+          label: 'WhatsApp Intake',
+          icon: <SiWhatsapp size={15} />,
+          brandColor: '#25D366',
+        },
+        {
+          id: 'gmail',
+          label: 'Gmail Inquiries',
+          icon: <SiGmail size={15} />,
+          brandColor: '#EA4335',
+        },
+        {
+          id: 'stripe',
+          label: 'Stripe Webhooks',
+          icon: <SiStripe size={15} />,
+          brandColor: '#635BFF',
+        },
       ]}
+      hubIcon={
+        <Image src="/logo-icon.svg" alt="Megicode logo" width={22} height={22} unoptimized />
+      }
       hubTitle="Megicode AI Agent"
       hubSubtitle="Triage · RAG · Approval Guardrails"
       outputs={[
-        { id: 'hubspot', label: 'CRM Lead Sync', icon: <SiHubspot size={14} /> },
-        { id: 'calendar', label: 'Calendar Booking', icon: <SiGooglecalendar size={14} /> },
-        { id: 'openai', label: 'Structured Summary', icon: <SiOpenai size={14} /> },
+        {
+          id: 'hubspot',
+          label: 'CRM Lead Sync',
+          icon: <SiHubspot size={15} />,
+          brandColor: '#FF7A59',
+        },
+        {
+          id: 'calendar',
+          label: 'Calendar Booking',
+          icon: <SiGooglecalendar size={15} />,
+          brandColor: '#4285F4',
+        },
+        {
+          id: 'openai',
+          label: 'Structured Summary',
+          icon: <SiOpenai size={15} />,
+          brandColor: '#10A37F',
+        },
       ]}
+      traces={{
+        whatsapp: {
+          event: '"Hi, can we book a clinic consultation for Thursday 3 PM?"',
+          agentAction: 'Intent: Booking · Guardrail: Slot availability checked',
+          outputIds: ['hubspot', 'calendar'],
+          result: 'Calendar hold + HubSpot contact updated',
+        },
+        gmail: {
+          event: '"Requesting quote for 12-seat custom portal + billing sync"',
+          agentAction: 'RAG lookup: Scope checklist · Confidence: High',
+          outputIds: ['hubspot', 'openai'],
+          result: 'Structured brief drafted + CRM deal created',
+        },
+        stripe: {
+          event: 'invoice.paid · $2,400 milestone cleared',
+          agentAction: 'Schema validated · Approval rule: Auto-notify ops',
+          outputIds: ['hubspot', 'openai'],
+          result: 'Account status updated + summary logged',
+        },
+      }}
     />
   );
 }
@@ -235,20 +288,68 @@ function DevOpsPipelineSim() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <AnimatedBeamWorkflow
-        headerLabel="CI/CD & Cloud Delivery · Illustrative"
+        headerLabel="CI/CD & Cloud Delivery · Interactive"
         statusText={stages[step]}
         inputs={[
-          { id: 'github', label: 'GitHub PR Merge', icon: <SiGithub size={14} /> },
-          { id: 'docker', label: 'Docker Image Build', icon: <SiDocker size={14} /> },
-          { id: 'terraform', label: 'Terraform IaC Plan', icon: <SiTerraform size={14} /> },
+          {
+            id: 'github',
+            label: 'GitHub PR Merge',
+            icon: <SiGithub size={15} />,
+            brandColor: '#6E7681',
+          },
+          {
+            id: 'docker',
+            label: 'Docker Image Build',
+            icon: <SiDocker size={15} />,
+            brandColor: '#2496ED',
+          },
+          {
+            id: 'terraform',
+            label: 'Terraform IaC Plan',
+            icon: <SiTerraform size={15} />,
+            brandColor: '#7B42BC',
+          },
         ]}
+        hubIcon={
+          <Image src="/logo-icon.svg" alt="Megicode logo" width={22} height={22} unoptimized />
+        }
         hubTitle="Release Gate"
         hubSubtitle="Tests · Security · Health Probes"
         outputs={[
-          { id: 'aws', label: 'AWS Production', icon: <FaAws size={14} /> },
-          { id: 'k8s', label: 'Kubernetes Rollout', icon: <SiKubernetes size={14} /> },
-          { id: 'grafana', label: 'Grafana Telemetry', icon: <SiGrafana size={14} /> },
+          { id: 'aws', label: 'AWS Production', icon: <FaAws size={15} />, brandColor: '#FF9900' },
+          {
+            id: 'k8s',
+            label: 'Kubernetes Rollout',
+            icon: <SiKubernetes size={15} />,
+            brandColor: '#326CE5',
+          },
+          {
+            id: 'grafana',
+            label: 'Grafana Telemetry',
+            icon: <SiGrafana size={15} />,
+            brandColor: '#F46800',
+          },
         ]}
+        traces={{
+          github: {
+            event: 'PR #142 merged to main · Typecheck & lint passed',
+            agentAction: 'CI gate: Automated tests + preview verification',
+            outputIds: ['aws', 'grafana'],
+            result: 'Staging promoted + release logged',
+          },
+          docker: {
+            event: 'Multi-stage image built · SBOM & env check',
+            agentAction: 'Registry push verified · Health probe ready',
+            outputIds: ['k8s', 'grafana'],
+            result: 'Container rolled out + metrics active',
+          },
+          terraform: {
+            event: 'terraform plan · 2 resources updated, 0 destroyed',
+            agentAction: 'Manual approval gate · State locked',
+            outputIds: ['aws', 'k8s'],
+            result: 'Infrastructure synced cleanly',
+          },
+        }}
       />
 
       <div
@@ -300,7 +401,7 @@ function MobileScreensMockup() {
           className={`${styles.toggleBtn} ${active === 'aesthetics' ? styles.toggleActive : ''}`}
           onClick={() => setActive('aesthetics')}
         >
-          Clinic Portal Mobile
+          Clinic Portal (Responsive Web)
         </button>
         <button
           type="button"
@@ -309,7 +410,7 @@ function MobileScreensMockup() {
           className={`${styles.toggleBtn} ${active === 'campusaxis' ? styles.toggleActive : ''}`}
           onClick={() => setActive('campusaxis')}
         >
-          CampusAxis Mobile
+          CampusAxis (Responsive Web)
         </button>
       </div>
 
@@ -459,16 +560,16 @@ function SeoAuditMockup() {
 function ArchitectureReviewMockup() {
   return (
     <CodeComparison
-      beforeLabel="Before · N+1 & Untyped Route"
-      afterLabel="After · Indexed & Validated"
-      beforeCode={`// Unindexed loop + raw body
+      beforeLabel="Before · Repeated queries and unvalidated input"
+      afterLabel="After · Validated input and batched query"
+      beforeCode={`// Repeated loop queries + unvalidated input
 for (const id of ids) {
   const row = await db.query(
     'SELECT * FROM orders WHERE id=' + id
   );
   results.push(row);
 }`}
-      afterCode={`// Validated + single indexed batch
+      afterCode={`// Validated input + batched query
 const parsed = BatchSchema.parse(body);
 const rows = await db
   .select()

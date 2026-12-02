@@ -3,25 +3,22 @@ import type { Metadata } from 'next';
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/metadata';
 
 export const metadata: Metadata = {
-  title: 'SaaS MVP Development Company | Build AI SaaS in 4-6 Weeks | Megicode',
+  title: 'SaaS & MVP Development Company | Build & Launch Your Product | Megicode',
   description:
-    'Launch your AI SaaS MVP fast with production-ready Next.js architecture, Stripe billing, multi-tenancy, and LLM integrations. Fixed-timeline delivery for startup founders.',
+    'Turn your idea or unfinished prototype into a working SaaS product with Next.js, PostgreSQL, Stripe billing, user permissions, and targeted AI features.',
   keywords: [
     'SaaS MVP development company',
     'build SaaS product',
     'MVP development agency',
     'SaaS tech stack',
     'AI SaaS development company',
-    'AI SaaS MVP builder',
     'Next.js SaaS development',
-    'hire developers for SaaS MVP',
     'custom SaaS software development',
-    'technical cofounder for startups',
   ],
   openGraph: {
-    title: 'SaaS MVP Development Company | Build AI SaaS in 4-6 Weeks | Megicode',
+    title: 'SaaS & MVP Development Company | Build & Launch Your Product | Megicode',
     description:
-      'Launch your AI SaaS MVP fast with production-ready architecture, Stripe billing, multi-tenancy, and LLM integrations.',
+      'Turn your idea or unfinished prototype into a working SaaS product with production architecture, Stripe billing, user permissions, and AI features.',
     url: 'https://www.megicode.com/services/ai-saas-mvp-development',
     images: [
       {
@@ -34,9 +31,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SaaS MVP Development Company | Build AI SaaS in 4-6 Weeks | Megicode',
+    title: 'SaaS & MVP Development Company | Build & Launch Your Product | Megicode',
     description:
-      'Launch your AI SaaS MVP fast with production-ready architecture, Stripe billing, multi-tenancy, and LLM integrations.',
+      'Turn your idea or unfinished prototype into a working SaaS product with production architecture, Stripe billing, user permissions, and AI features.',
     images: ['/meta/services-og.png'],
   },
   alternates: {

@@ -67,15 +67,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {
         name: 'Full Scale Mobile Application',
         description:
-          'Feature-rich native performance app with AI features, real-time sync, payments, and admin backend.',
+          'Cross-platform iOS and Android application with AI features, real-time sync, payments, and admin backend.',
         price: '8500',
         priceCurrency: 'USD',
         deliveryTime: '8-14 weeks',
       },
       {
         name: 'Mobile App Support & Retainer',
-        description:
-          'OS updates, bug fixing, performance monitoring, and app store maintenance.',
+        description: 'OS updates, bug fixing, performance monitoring, and app store maintenance.',
         price: '800',
         priceCurrency: 'USD',
         deliveryTime: 'Monthly',
@@ -85,7 +84,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const faqs = faqJsonLd([
     {
       q: 'Do you build both iOS and Android apps?',
-      a: 'Yes, we develop native apps for both iOS and Android platforms, as well as cross-platform solutions using frameworks like React Native and Flutter to maximize efficiency and reach.',
+      a: 'Yes. We build cross-platform iOS and Android applications using React Native (JavaScript/TypeScript) or Flutter (Dart), choosing the stack that fits your product requirements.',
     },
     {
       q: 'Can you help with app store submission?',

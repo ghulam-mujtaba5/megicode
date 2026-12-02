@@ -24,7 +24,7 @@ const modalities = [
   {
     iconImg: '/service-icons/ai-automation.png',
     title: 'Egocentric & Physical AI Data',
-    desc: 'First-person recordings of real-world activities for robotics, embodied AI and human activity understanding.',
+    desc: 'First-person recordings of real-world activities for robotics training.',
     items: [
       'Residential & household activities',
       'Commercial & industrial environments',
@@ -34,8 +34,8 @@ const modalities = [
   },
   {
     iconImg: '/icons/icon-analytics-dashboard.png',
-    title: 'Data Annotation & Labeling',
-    desc: 'Structured human annotation for computer vision, natural language processing and multimodal AI.',
+    title: 'Data Annotation',
+    desc: 'Image, video and text labeling, classification and validation.',
     items: [
       'Image & video annotation',
       'Bounding boxes & segmentation',
@@ -45,8 +45,8 @@ const modalities = [
   },
   {
     iconImg: '/service-icons/ai-saas-mvp.png',
-    title: 'LLM Training & Evaluation',
-    desc: 'Human feedback and structured evaluation to assess the accuracy, relevance and reliability of AI responses.',
+    title: 'LLM Evaluation',
+    desc: 'Response ranking, reasoning assessment and human feedback.',
     items: [
       'Response ranking & preference eval',
       'Prompt & question generation',
@@ -57,7 +57,7 @@ const modalities = [
   {
     iconImg: '/icons/icon-support-agent.png',
     title: 'Speech & Language Data',
-    desc: 'Language-specific datasets for speech recognition, conversational AI, translation and localization.',
+    desc: 'Multilingual speech collection, transcription and audio validation.',
     items: [
       'Scripted & spontaneous speech',
       'Conversational audio recordings',
@@ -67,8 +67,8 @@ const modalities = [
   },
   {
     iconImg: '/icons/icon-database.png',
-    title: 'Multimodal Data Collection',
-    desc: 'Project-specific collection of consented data across devices, environments and participant groups.',
+    title: 'Multimodal Collection',
+    desc: 'Project-specific image, audio, video and document datasets.',
     items: [
       'Image & photography datasets',
       'Video & human activity recordings',
@@ -78,32 +78,14 @@ const modalities = [
   },
   {
     iconImg: '/icons/icon-code-editor.png',
-    title: 'Technical & AI Agent Evaluation',
-    desc: 'Engineering-focused evaluation for coding models, autonomous agents and computer-use systems.',
+    title: 'Technical AI Evaluation',
+    desc: 'Coding, software engineering, agent and tool-use evaluation.',
     items: [
       'Code generation correctness',
       'Software engineering tasks',
       'Function calling & tool-use eval',
       'Browser & computer-use demos',
     ],
-  },
-];
-
-const clientCategories = [
-  {
-    title: 'AI Labs & Model Developers',
-    desc: 'Training data, human feedback and model evaluation.',
-  },
-  {
-    title: 'Robotics & Physical AI Companies',
-    desc: 'Real-world demonstrations and egocentric datasets.',
-  },
-  { title: 'AI Data Service Providers', desc: 'Regional subcontracting and project delivery.' },
-  { title: 'Research & Academic Teams', desc: 'Structured, project-specific research datasets.' },
-  { title: 'Enterprise AI Teams', desc: 'Domain-specific evaluation and data preparation.' },
-  {
-    title: 'Language Service Providers',
-    desc: 'Multilingual collection, transcription and validation.',
   },
 ];
 
@@ -238,8 +220,8 @@ export default function AiDataServicesPage() {
             <div className={edStyles.centeredHero}>
               <span className={edStyles.kicker}>AI DATA SERVICES</span>
               <h1 id="ai-data-hero-title" className={edStyles.heroH1}>
-                Real-world data for the{' '}
-                <span className={edStyles.heroHighlight}>next generation of AI.</span>
+                Your AI training data{' '}
+                <span className={edStyles.heroHighlight}>partner in Pakistan.</span>
               </h1>
               <p className={edStyles.heroLead}>
                 Project-specific data collection, annotation, and model evaluation for AI labs,
@@ -345,7 +327,7 @@ export default function AiDataServicesPage() {
               <div>
                 <span className={edStyles.kicker}>REGIONAL PARTNER · PAKISTAN</span>
                 <h2 id="regional-overview-title" className={edStyles.sectionH2}>
-                  Local access. Pilot-first delivery.
+                  Local recruitment. Project-specific delivery.
                 </h2>
                 <p className={edStyles.sectionLead}>
                   Based in Lahore, Punjab, Megicode combines software engineering expertise with
@@ -355,30 +337,23 @@ export default function AiDataServicesPage() {
 
               <div className={edStyles.narrativeList}>
                 <div className={edStyles.narrativeRow}>
-                  <h3 className={edStyles.narrativeTitle}>
-                    Pakistan Operations &amp; Remote Delivery
-                  </h3>
+                  <h3 className={edStyles.narrativeTitle}>Regional Coverage</h3>
                   <p className={edStyles.narrativeDesc}>
-                    Coordinated on-ground recruitment in Pakistan with remote collaboration for
-                    international AI labs and data service providers.
+                    Contributor recruitment coordinated from Pakistan.
                   </p>
                 </div>
                 <div className={edStyles.narrativeRow}>
-                  <h3 className={edStyles.narrativeTitle}>
-                    Urdu (اردو), Punjabi (پنجابی) &amp; English
-                  </h3>
+                  <h3 className={edStyles.narrativeTitle}>Languages &amp; Expertise</h3>
                   <p className={edStyles.narrativeDesc}>
-                    Native language coverage plus STEM and technical contributors; additional
-                    dialects and demographics evaluated per project scope.
+                    Urdu, Punjabi, English and technical contributors, subject to project
+                    qualifications.
                   </p>
                 </div>
                 <div className={edStyles.narrativeRow}>
-                  <h3 className={edStyles.narrativeTitle}>
-                    Consent, Rights &amp; Quality Governance
-                  </h3>
+                  <h3 className={edStyles.narrativeTitle}>Quality &amp; Consent</h3>
                   <p className={edStyles.narrativeDesc}>
-                    Participant consent, recording permissions, NDAs, and clear acceptance criteria
-                    established before production begins.
+                    Agreed acceptance criteria, participant consent and recording permissions before
+                    collection.
                   </p>
                 </div>
               </div>
@@ -435,37 +410,11 @@ export default function AiDataServicesPage() {
         {/* 4. Who We Serve & Visual Collection Environments */}
         <section className={edStyles.bandDarkEditorial} aria-labelledby="serve-env-title">
           <div className={edStyles.inner}>
-            <div className={edStyles.sectionHeader}>
+            <div className={edStyles.sectionHeader} style={{ marginBottom: 40 }}>
               <span className={edStyles.kicker}>WHO WE SERVE</span>
               <h2 id="serve-env-title" className={edStyles.sectionH2}>
-                Built for teams that need human data.
+                For AI labs, robotics companies, research teams and data service providers.
               </h2>
-            </div>
-
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                gap: 16,
-                marginBottom: 56,
-              }}
-            >
-              {clientCategories.map((c) => (
-                <article
-                  key={c.title}
-                  style={{
-                    padding: '20px 22px',
-                    borderRadius: 14,
-                    background: 'var(--ed-bg)',
-                    border: '1px solid var(--ed-border)',
-                  }}
-                >
-                  <h3 className={edStyles.narrativeTitle} style={{ marginBottom: 6 }}>
-                    {c.title}
-                  </h3>
-                  <p className={edStyles.narrativeDesc}>{c.desc}</p>
-                </article>
-              ))}
             </div>
 
             <div>

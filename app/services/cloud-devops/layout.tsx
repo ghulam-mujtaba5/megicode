@@ -68,7 +68,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {
         name: 'CI/CD & Automation Pipeline',
         description:
-          'Automated GitHub Actions deployment pipelines, testing automation, and zero-downtime releases.',
+          'Automated GitHub Actions deployment pipelines, testing automation, and deployment planning to minimize disruption.',
         price: '2500',
         priceCurrency: 'USD',
         deliveryTime: '2-4 weeks',
@@ -94,7 +94,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     },
     {
       q: 'How do you ensure uptime and security?',
-      a: 'We implement robust monitoring, automated failover, and industry best practices for security and compliance.',
+      a: 'We implement health checks, automated backups, access controls, and documented security and recovery procedures.',
     },
     {
       q: 'Do you offer managed services?',

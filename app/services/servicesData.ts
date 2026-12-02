@@ -118,7 +118,7 @@ const servicesData = [
       {
         title: '4. Launch & Go Live',
         description:
-          'Production deployment on scalable cloud infrastructure with CI/CD, monitoring, and zero-downtime deploys.',
+          'Production deployment on scalable cloud infrastructure with CI/CD, monitoring, and an agreed deployment and continuity plan.',
       },
       {
         title: '5. Growth & Iteration',
@@ -384,46 +384,45 @@ const servicesData = [
   },
   {
     icon: '/technical-consulting-icon.svg',
-    title: 'Technical Co-Founder as a Service',
+    title: 'Software & Technical Consulting',
     slug: 'technical-consulting',
     description:
-      'Your dedicated tech partner — from idea to scale. For non-technical founders who need CTO-level guidance without hiring a full-time CTO. We handle architecture, team building, tech strategy, and investor-ready due diligence.',
+      'Practical engineering advice on your idea, existing software, or development proposal before committing your budget. We deliver product & architecture planning, code & risk reviews, and unfinished project recovery.',
     features: [
-      'CTO-Level Tech Strategy',
-      'Architecture & Stack Selection',
-      'Development Team Building',
-      'Product Roadmap Planning',
-      'Investor-Ready Tech Due Diligence',
+      'Product & Architecture Planning',
+      'Code & Risk Review',
+      'Unfinished Project Recovery',
+      'Technology & Proposal Review',
+      'Scoped Implementation Roadmaps',
     ],
-    techs: ['Architecture', 'Agile', 'Team Management', 'Due Diligence', 'Roadmapping'],
+    techs: ['Architecture', 'Code Audit', 'System Design', 'Security Review', 'Roadmapping'],
     keywords: [
-      'technical co-founder for startups',
-      'fractional CTO service',
-      'CTO as a service',
-      'tech partner for non-technical founders',
-      'startup technical advisor',
-      'outsourced CTO for startup',
-      'tech strategy consulting for founders',
+      'software technical consulting',
+      'architecture assessment',
+      'codebase audit',
+      'unfinished project recovery',
+      'vendor proposal review',
+      'technical second opinion',
     ],
     openGraph: {
-      title: 'Technical Co-Founder as a Service | Megicode',
+      title: 'Software & Technical Consulting | Megicode',
       description:
-        'CTO-level guidance for non-technical founders. Architecture, team building, tech strategy, and investor-ready due diligence — without hiring a full-time CTO.',
+        'Practical engineering assessments, codebase audits, vendor proposal reviews, and recovery roadmaps before you commit full budget.',
       url: 'https://www.megicode.com/services/technical-consulting',
       images: [
         {
           url: '/meta/services-og.png',
           width: 1200,
           height: 630,
-          alt: 'Technical Co-Founder as a Service | Megicode',
+          alt: 'Software & Technical Consulting | Megicode',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image' as const,
-      title: 'Technical Co-Founder as a Service | Megicode',
+      title: 'Software & Technical Consulting | Megicode',
       description:
-        'CTO-level guidance for non-technical founders. Architecture, strategy, and investor-ready tech due diligence.',
+        'Practical engineering assessments, codebase audits, and recovery roadmaps before you commit full budget.',
       images: ['/meta/services-og.png'],
     },
     canonical: 'https://www.megicode.com/services/technical-consulting',

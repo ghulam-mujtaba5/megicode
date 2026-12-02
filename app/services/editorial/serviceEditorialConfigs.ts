@@ -54,7 +54,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
     heroTitlePrefix: 'Stop doing work your ',
     heroTitleHighlight: 'software could handle.',
     heroLead:
-      'Connect inquiry capture, lead qualification, CRM updates, booking, and team follow-ups with deterministic workflows and controlled AI triage.',
+      'Automate customer inquiries, bookings, follow-ups and data entry. Connect your existing tools and give your team more time.',
     primaryCtaLabel: 'Discuss Your Workflow',
     heroVisual: 'ai-automation',
     lottieSrc: '/lottie/automation-gears.json',
@@ -86,8 +86,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'WhatsApp & Web Intake',
         tag: 'Lead Capture',
         iconImg: '/icons/icon-support-agent.png',
-        title: 'Conversational Intake & Booking Flows',
-        desc: 'Handle FAQs, qualify inquiries, collect intake details, and route bookings with clear escalation to staff.',
+        title: 'AI Chatbots & Booking',
+        desc: 'Answer questions, qualify inquiries and schedule appointments.',
         deliverables: [
           'WhatsApp & web intake',
           'Qualification rules',
@@ -100,8 +100,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'CRM & Pipeline Sync',
         tag: 'Revenue Ops',
         iconImg: '/icons/icon-automation-gear.png',
-        title: 'End-to-End Lead & Follow-Up Pipelines',
-        desc: 'Route leads, update deal stages, send reminders, and generate structured team notifications automatically.',
+        title: 'Lead & CRM Automation',
+        desc: 'Capture leads, update records and send follow-up reminders.',
         deliverables: [
           'CRM synchronization',
           'Automated reminders',
@@ -114,8 +114,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'APIs & Middleware',
         tag: 'System Sync',
         iconImg: '/icons/icon-api-plug.png',
-        title: 'Reliable Cross-App Integration',
-        desc: 'Connect legacy software, spreadsheets, webhooks, and third-party APIs with logging and error retries.',
+        title: 'Software Integrations',
+        desc: 'Connect your existing applications and automate data exchange.',
         deliverables: [
           'Python & Node.js workers',
           'Webhook orchestration',
@@ -128,8 +128,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Document & Ops Routing',
         tag: 'Back Office',
         iconImg: '/icons/icon-analytics-dashboard.png',
-        title: 'Structured Extraction & Reporting',
-        desc: 'Parse incoming forms, PDFs, or order updates into clean database records without manual re-typing.',
+        title: 'Document & Data Automation',
+        desc: 'Extract information from forms, PDFs and orders.',
         deliverables: [
           'Schema validation',
           'Structured exports',
@@ -191,31 +191,31 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
     heroTitlePrefix: 'From your first idea to ',
     heroTitleHighlight: 'your first users.',
     heroLead:
-      'Launch a focused SaaS product with authentication, relational databases, billing, admin controls, and optional AI capabilities—scoped to ship without bloat.',
-    primaryCtaLabel: 'Discuss Your MVP',
+      'Turn your idea or unfinished prototype into a working product. Start with what matters, launch, and improve with real user feedback.',
+    primaryCtaLabel: 'Discuss Your Product',
     heroVisual: 'ai-saas',
     lottieSrc: '/lottie/ai-brain.json',
     lottieLabel: 'SaaS product intelligence animation',
     techs: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe', 'OpenAI'],
-    problemKicker: 'WHY MVPS STALL',
-    problemHeading: 'Most founders lose months before reaching their first user.',
+    problemKicker: 'BUILD WHAT MATTERS FIRST',
+    problemHeading: 'Build what matters first.',
     problemLead:
-      'Over-engineered architectures and unprioritized feature wishlists delay real market validation.',
+      "You don't need every feature to launch. You need a product that solves a real problem.",
     painPoints: [
       {
-        title: 'Building features users never asked for',
-        desc: 'Without strict MVP scoping, budgets disappear into edge cases before the core product loop is tested.',
+        title: 'Too many features',
+        desc: 'Start with the features your first users actually need.',
       },
       {
-        title: 'Forcing AI where simple software works better',
-        desc: 'Great SaaS products solve a clear workflow first—adding AI only where it genuinely saves time or improves accuracy.',
+        title: 'Unfinished prototypes',
+        desc: 'Turn a promising demo into a working, maintainable product.',
       },
       {
-        title: 'Missing SaaS fundamentals',
-        desc: 'Auth, multi-tenant permissions, billing webhooks, and admin visibility are often bolted on too late.',
+        title: 'Unnecessary complexity',
+        desc: 'Use AI only where it solves a real product problem.',
       },
     ],
-    capabilitiesHeading: 'Everything required to launch and charge users.',
+    capabilitiesHeading: 'What we build',
     capabilitiesLead: 'Core SaaS layers engineered for clean iteration after launch.',
     capabilities: [
       {
@@ -223,8 +223,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Auth & Workspaces',
         tag: 'SaaS Foundation',
         iconImg: '/icons/icon-security-badge.png',
-        title: 'Authentication & Multi-Tenant Roles',
-        desc: 'User onboarding, organization workspaces, and role-based permissions built cleanly from day one.',
+        title: 'User Accounts & Permissions',
+        desc: 'Authentication, organization workspaces, and role-based permissions built cleanly from day one.',
         deliverables: ['OAuth & email login', 'Workspace roles', 'Session security', 'Email flows'],
       },
       {
@@ -232,8 +232,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Billing & Subscriptions',
         tag: 'Monetization',
         iconImg: '/icons/icon-database.png',
-        title: 'Stripe Subscriptions & Usage Controls',
-        desc: 'Reliable checkout, webhook handling, plan upgrades, and customer billing portals.',
+        title: 'Payments & Subscriptions',
+        desc: 'Stripe checkout, webhook handling, plan upgrades, and customer billing portals.',
         deliverables: ['Stripe checkout', 'Webhook sync', 'Plan gating', 'Invoice history'],
       },
       {
@@ -241,8 +241,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Optional AI Modules',
         tag: 'Applied AI',
         iconImg: '/service-icons/ai-saas-mvp.png',
-        title: 'Targeted AI & RAG Features (When Needed)',
-        desc: 'Add streaming assistants, document extraction, or semantic search with token and cost controls.',
+        title: 'AI Features',
+        desc: 'Add streaming assistants, document processing, or semantic RAG search with token and cost controls.',
         deliverables: ['LLM API integration', 'Document RAG', 'Usage quotas', 'Structured outputs'],
       },
       {
@@ -250,34 +250,39 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Admin Console',
         tag: 'Operator Control',
         iconImg: '/icons/icon-analytics-dashboard.png',
-        title: 'Founder & Support Visibility',
-        desc: 'Monitor active accounts, subscription status, and support flags from one internal dashboard.',
+        title: 'Admin Dashboard',
+        desc: 'Founder and support visibility to monitor active accounts, subscription status, and support flags.',
         deliverables: ['User management', 'Activity logs', 'Feature flags', 'CI/CD deployment'],
       },
     ],
-    exampleKicker: 'SHIPPED PRODUCT EXAMPLE',
-    exampleHeading: 'Production web platform serving active student users.',
+    exampleKicker: "WE'VE BUILT OUR OWN PRODUCT, TOO",
+    exampleHeading: 'CampusAxis — Built and operated by Megicode.',
     exampleCategory: 'In-House Product · Web Platform',
     exampleTitle: 'CampusAxis — University Student Portal',
     exampleSummary:
-      'Architected and launched a multi-module student platform with structured academic tools, content moderation, and real-time analytics.',
+      'A student platform bringing academic resources, calculators and community tools together. Built and operated by Megicode.',
     exampleTags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Admin Console'],
     exampleImage: '/images/campusaxis.png',
     exampleHref: '/projects/campusaxis-university-portal',
     deliverySteps: [
       {
         num: '01',
-        title: 'MVP Scoping',
+        title: 'Define',
         desc: 'Define the core user journey, database schema, and launch milestone.',
       },
       {
         num: '02',
-        title: 'Weekly Staging Builds',
-        desc: 'Test working software every week as auth, core features, and billing come together.',
+        title: 'Design',
+        desc: 'Map key screens and flows before engineering begins.',
       },
       {
         num: '03',
-        title: 'Launch & Handover',
+        title: 'Build',
+        desc: 'Test working software on staging as auth, core features, and billing come together.',
+      },
+      {
+        num: '04',
+        title: 'Launch',
         desc: 'Deploy to production with documentation and source code transfer per agreement.',
       },
     ],
@@ -299,8 +304,8 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         a: 'Yes. We build on Next.js, TypeScript, and PostgreSQL so you can iterate cleanly without rebuilding.',
       },
     ],
-    ctaHeading: 'Ready to ship your first product version?',
-    ctaLead: 'Discuss your scope and get a clear milestone plan.',
+    ctaHeading: 'Ready to build your product?',
+    ctaLead: "Let's discuss your idea, users and budget.",
   },
 
   'cloud-devops': {
@@ -310,14 +315,14 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
     heroTitlePrefix: 'Less deployment stress. ',
     heroTitleHighlight: 'More reliable releases.',
     heroLead:
-      'Automated CI/CD pipelines, containerized builds, staging parity, and monitoring on AWS, Vercel, and Docker.',
-    primaryCtaLabel: 'Review Your Infrastructure',
+      'Automate deployments, improve monitoring and keep your application easier to maintain.',
+    primaryCtaLabel: 'Discuss Your Infrastructure',
     heroVisual: 'cloud-devops',
     lottieSrc: '/lottie/cloud-devops.json',
     lottieLabel: 'Cloud infrastructure and DevOps animation',
     techs: ['AWS', 'Docker', 'Terraform', 'PostgreSQL'],
     problemKicker: 'INFRASTRUCTURE FRICTION',
-    problemHeading: 'Manual deployments and fragile servers slow every release.',
+    problemHeading: 'What slows down your releases?',
     problemLead:
       'When deployments depend on manual server steps, every release carries unnecessary operational risk.',
     painPoints: [
@@ -342,7 +347,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'CI/CD Pipelines',
         tag: 'Automation',
         iconImg: '/icons/icon-rocket-launch.png',
-        title: 'Automated Build, Test & Release',
+        title: 'Automated Deployments',
         desc: 'GitHub Actions workflows with preview environments, type/lint gates, and repeatable deployments.',
         deliverables: ['GitHub Actions', 'PR preview links', 'Staging parity', 'Rollback scripts'],
       },
@@ -351,7 +356,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'AWS & Docker',
         tag: 'Cloud Hosting',
         iconImg: '/icons/icon-cloud-server.png',
-        title: 'Containerized & Repeatable Hosting',
+        title: 'Cloud Hosting & Setup',
         desc: 'Clean AWS, Docker, and Vercel setups defined in code so environments are predictable and documented.',
         deliverables: [
           'Docker multi-stage',
@@ -365,7 +370,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Backups & Recovery',
         tag: 'Data Safety',
         iconImg: '/icons/icon-database.png',
-        title: 'Automated Backups & Restore Drills',
+        title: 'Backups & Recovery',
         desc: 'Scheduled database snapshots and tested recovery procedures before you ever need them.',
         deliverables: [
           'Automated snapshots',
@@ -379,7 +384,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Observability',
         tag: 'Visibility',
         iconImg: '/icons/icon-shield-check.png',
-        title: 'Health Checks, Logs & Alerts',
+        title: 'Monitoring & Error Alerts',
         desc: 'Structured error tracking and uptime notifications routed to your engineering team.',
         deliverables: ['Uptime checks', 'Error alerting', 'Log aggregation', 'Operator runbooks'],
       },
@@ -426,7 +431,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         a: 'Always. Everything is deployed inside your own cloud and GitHub accounts.',
       },
     ],
-    ctaHeading: 'Need calmer, more reliable deployments?',
+    ctaHeading: 'Make your next deployment easier.',
     ctaLead: 'Book an infrastructure review to streamline your CI/CD and cloud setup.',
   },
 
@@ -437,7 +442,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
     heroTitlePrefix: "See what's happening ",
     heroTitleHighlight: 'across your business.',
     heroLead:
-      'Unified data pipelines, clean SQL models, and custom dashboards that replace scattered spreadsheets with one reliable view.',
+      'Connect your business data and bring sales, customers, operations and reports into one clear dashboard.',
     primaryCtaLabel: 'Discuss Your Reporting Needs',
     heroVisual: 'data-analytics',
     lottieSrc: '/lottie/analytics-data.json',
@@ -458,7 +463,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       },
       {
         title: 'Dashboards nobody uses',
-        desc: 'Overcrowded BI screens bury the 5–6 operational metrics decision-makers actually need.',
+        desc: 'Overcrowded BI screens bury the operational metrics decision-makers actually need.',
       },
     ],
     capabilitiesHeading: 'From raw sources to clear reporting.',
@@ -469,7 +474,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Data Ingestion',
         tag: 'Pipelines',
         iconImg: '/icons/icon-database.png',
-        title: 'Automated ETL & Data Cleaning',
+        title: 'Data Integration',
         desc: 'Pull records from CRMs, Stripe, GA4, and product databases into clean, tested PostgreSQL or BigQuery tables.',
         deliverables: [
           'Python / SQL pipelines',
@@ -483,7 +488,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Custom Dashboards',
         tag: 'Decision Support',
         iconImg: '/icons/icon-analytics-dashboard.png',
-        title: 'Role-Specific BI & Reporting Portals',
+        title: 'Business Dashboards',
         desc: 'Clean, filterable dashboards built in React/Next.js or Power BI / Looker Studio for internal or client use.',
         deliverables: [
           'Interactive filters',
@@ -497,7 +502,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Product Analytics',
         tag: 'Measurement',
         iconImg: '/icons/icon-growth-chart.png',
-        title: 'Event & Funnel Instrumentation',
+        title: 'Product & Conversion Tracking',
         desc: 'Consistent event tracking across web apps and marketing sites so conversion data stays trustworthy.',
         deliverables: [
           'GA4 & server events',
@@ -511,7 +516,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'SQL Modeling',
         tag: 'Governance',
         iconImg: '/icons/icon-code-editor.png',
-        title: 'Shared Metric Definitions',
+        title: 'Consistent Reporting',
         desc: 'Documented SQL transformations so every department works from identical numbers.',
         deliverables: [
           'Documented SQL views',
@@ -522,7 +527,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
       },
     ],
     exampleKicker: 'AUTHENTIC ANALYTICS PROOF',
-    exampleHeading: 'Live platform traffic & engagement analytics.',
+    exampleHeading: 'Understanding how students use CampusAxis.',
     exampleCategory: 'In-House Product · CampusAxis',
     exampleTitle: 'CampusAxis — Platform Analytics Evidence',
     exampleSummary:
@@ -565,7 +570,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         a: 'Custom scripts, SQL models, and dashboard configurations transfer to you per project agreement.',
       },
     ],
-    ctaHeading: 'Ready for one reliable view of your numbers?',
+    ctaHeading: 'What would you like to measure?',
     ctaLead: 'Tell us what data sources you use and what decisions you need to make faster.',
   },
 
@@ -576,28 +581,28 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
     heroTitlePrefix: 'Your product, wherever ',
     heroTitleHighlight: 'your customers go.',
     heroLead:
-      'iOS and Android applications engineered with React Native or Flutter for responsive layouts, offline resilience, push alerts, and App Store release.',
+      'Build iOS and Android apps that connect customers and staff to your services, wherever they need them.',
     primaryCtaLabel: 'Discuss Your Mobile App',
     heroVisual: 'mobile-app',
     lottieSrc: '/lottie/mobile-app.json',
     lottieLabel: 'Mobile application interface animation',
-    techs: ['React Native', 'TypeScript', 'Node.js', 'PostgreSQL'],
+    techs: ['React Native', 'TypeScript', 'Flutter', 'Node.js'],
     problemKicker: 'MOBILE EXPERIENCE GAPS',
-    problemHeading: 'Desktop web apps break down when customers are on the move.',
+    problemHeading: 'Built for everyday mobile use.',
     problemLead:
-      'Mobile users expect fast gesture navigation, offline resilience, and timely push notifications—not a cramped web wrapper.',
+      'Mobile users expect responsive interactions, reliable behavior when connections change, and clear navigation.',
     painPoints: [
       {
-        title: 'Sluggish web-view wrappers',
-        desc: 'Thin mobile wrappers feel unresponsive, miss native gestures, and struggle with store review guidelines.',
+        title: 'Slow interactions',
+        desc: 'Users need applications that respond quickly.',
       },
       {
-        title: 'Lost data on weak connections',
-        desc: 'Users in transit or on-site lose form progress when mobile apps lack local caching and sync queues.',
+        title: 'Unreliable connections',
+        desc: "Important information shouldn't be lost when connectivity changes.",
       },
       {
-        title: 'Store submission delays',
-        desc: 'Missing privacy disclosures, permission prompts, or build signing setups stall iOS and Android launches.',
+        title: 'Difficult navigation',
+        desc: 'Mobile layouts should make common tasks easy to complete.',
       },
     ],
     capabilitiesHeading: 'Mobile engineering built for daily use.',
@@ -608,11 +613,11 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Cross-Platform Apps',
         tag: 'iOS & Android',
         iconImg: '/service-icons/mobile-app.png',
-        title: 'React Native & Flutter Applications',
-        desc: 'Platform-appropriate navigation, responsive layouts, and shared TypeScript business logic.',
+        title: 'React Native (TypeScript) & Flutter (Dart)',
+        desc: 'Cross-platform iOS and Android applications built with React Native (JavaScript/TypeScript) or Flutter (Dart) and platform-appropriate navigation.',
         deliverables: [
-          'React Native / Flutter',
-          'Typed API client',
+          'React Native / TypeScript',
+          'Flutter / Dart',
           'Deep linking',
           'Light & dark themes',
         ],
@@ -693,7 +698,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         a: 'Custom app code and build configs transfer to you per project agreement and third-party licenses.',
       },
     ],
-    ctaHeading: 'Ready to launch on iOS and Android?',
+    ctaHeading: 'Have a mobile app in mind?',
     ctaLead: 'Share your mobile app scope and target platforms.',
   },
 
@@ -704,7 +709,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
     heroTitlePrefix: 'Know what to build ',
     heroTitleHighlight: 'before you pay to build it.',
     heroLead:
-      'Architecture assessments, codebase audits, build-vs-buy guidance, and clear implementation roadmaps before you commit full engineering budget.',
+      'Get practical engineering advice on your idea, existing software or development proposal before committing your budget.',
     primaryCtaLabel: 'Get a Technical Second Opinion',
     heroVisual: 'technical-consulting',
     lottieSrc: '/lottie/security-it.json',
@@ -736,7 +741,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Architecture Blueprint',
         tag: 'Pre-Build Clarity',
         iconImg: '/icons/icon-lightbulb.png',
-        title: 'System Design & Scope Blueprint',
+        title: 'Product & Architecture Planning',
         desc: 'Written system diagram, database plan, API breakdown, and realistic milestone estimates.',
         deliverables: [
           'System diagram',
@@ -750,7 +755,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Codebase Audit',
         tag: 'Code Review',
         iconImg: '/icons/icon-security-badge.png',
-        title: 'Independent Code & Risk Assessment',
+        title: 'Code & Risk Review',
         desc: 'Inspect an existing repository for query bottlenecks, auth/security gaps, and maintainability issues.',
         deliverables: [
           'Repo & dependency review',
@@ -764,7 +769,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Stabilization Plan',
         tag: 'Recovery',
         iconImg: '/icons/icon-shield-check.png',
-        title: 'Stalled Project Recovery Roadmap',
+        title: 'Unfinished Project Recovery',
         desc: 'Evaluate what is salvageable in an inherited project and lay out a phased stabilization plan.',
         deliverables: [
           'Keep-vs-rewrite audit',
@@ -778,7 +783,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
         label: 'Implementation Support',
         tag: 'Guidance',
         iconImg: '/service-icons/consulting.png',
-        title: 'Architecture & Vendor Reviews',
+        title: 'Technology & Proposal Review',
         desc: 'Structured technical reviews for key stack decisions, PR standards, and vendor proposals.',
         deliverables: [
           'Written review notes',
@@ -815,7 +820,7 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
     faqs: [
       {
         q: 'Can we start with a standalone audit or roadmap before committing to a build?',
-        a: 'Yes. Many clients start with a focused 1–2 week assessment and use the roadmap with either Megicode or their internal team.',
+        a: 'Yes. Clients can begin with a focused 1–2 week assessment and use the roadmap with either Megicode or their internal team.',
       },
       {
         q: 'Do you sign an NDA before reviewing our repository or documents?',

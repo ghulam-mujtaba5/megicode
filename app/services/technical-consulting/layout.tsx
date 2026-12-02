@@ -3,38 +3,37 @@ import type { Metadata } from 'next';
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/metadata';
 
 export const metadata: Metadata = {
-  title: 'Technical Co-Founder as a Service | CTO-Level Guidance for Startups | Megicode',
+  title: 'Software & Technical Consulting | Megicode',
   description:
-    'Get a technical co-founder without giving up equity. Megicode provides CTO-level tech strategy, architecture decisions, team building, product roadmapping, and investor-ready technical due diligence for non-technical founders.',
+    'Get practical engineering advice on your idea, existing software, or development proposal before committing your budget. Architecture planning, code & risk reviews, and project recovery.',
   keywords: [
-    'technical co-founder service',
-    'CTO as a service',
-    'fractional CTO for startups',
-    'startup tech strategy',
-    'non-technical founder tech partner',
-    'startup architecture advice',
-    'tech due diligence',
-    'startup CTO advisory',
+    'software technical consulting',
+    'architecture assessment',
+    'codebase audit',
+    'technical second opinion',
+    'unfinished project recovery',
+    'vendor proposal review',
+    'software scoping blueprint',
   ],
   openGraph: {
-    title: 'Technical Co-Founder as a Service | CTO for Startups | Megicode',
+    title: 'Software & Technical Consulting | Megicode',
     description:
-      'CTO-level tech strategy, architecture decisions, team building & investor-ready due diligence for non-technical founders.',
+      'Practical engineering assessments, codebase audits, vendor proposal reviews, and recovery roadmaps before you commit full budget.',
     url: 'https://www.megicode.com/services/technical-consulting',
     images: [
       {
         url: '/meta/services-og.png',
         width: 1200,
         height: 630,
-        alt: 'Technical Co-Founder as a Service | Megicode',
+        alt: 'Software & Technical Consulting | Megicode',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Technical Co-Founder as a Service | CTO for Startups | Megicode',
+    title: 'Software & Technical Consulting | Megicode',
     description:
-      'CTO-level tech strategy, architecture decisions, team building & investor-ready due diligence for non-technical founders.',
+      'Practical engineering assessments, codebase audits, vendor proposal reviews, and recovery roadmaps before you commit full budget.',
     images: ['/meta/services-og.png'],
   },
   alternates: {
@@ -46,57 +45,57 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const breadcrumb = breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
-    { name: 'Technical Co-Founder as a Service', path: '/services/technical-consulting' },
+    { name: 'Software & Technical Consulting', path: '/services/technical-consulting' },
   ]);
   const service = serviceJsonLd({
-    name: 'Technical Co-Founder as a Service',
+    name: 'Software & Technical Consulting',
     description:
-      'CTO-level tech strategy, architecture decisions, team building, and investor-ready due diligence for startups.',
+      'Practical engineering assessments, product & architecture planning, code & risk reviews, and unfinished project recovery.',
     path: '/services/technical-consulting',
-    category: 'Technical Advisory',
+    category: 'Technical Consulting',
     offers: [
       {
-        name: 'Free Introductory Call',
+        name: 'Introductory Consultation',
         description:
-          'Complimentary 20-30 minute discovery call to review project goals, technical feasibility, scope options, and recommended next steps.',
+          'Complimentary 20-30 minute introductory call to review project goals, technical feasibility, scope options, and recommended next steps.',
         price: '0',
         priceCurrency: 'USD',
         deliveryTime: '20-30 minutes',
       },
       {
-        name: 'Fractional CTO & Architecture Advisory',
+        name: 'Architecture & Code Audit',
         description:
-          'CTO-level advisory, engineering team mentoring, technical due diligence for investors, and code audits.',
-        price: '2500',
+          'Focused engineering assessment covering codebase health, architecture decisions, vendor proposal review, and prioritized remediation steps.',
+        price: '1800',
         priceCurrency: 'USD',
-        deliveryTime: 'Monthly',
+        deliveryTime: '2-4 weeks',
       },
       {
-        name: 'Architecture & Security Audit',
+        name: 'Full System & Recovery Plan',
         description:
-          'Deep architecture evaluation, security vulnerability scanning, performance bottleneck identification, and remediation plan.',
-        price: '1200',
+          'Deep-dive repository review and phased stabilization plan for inherited, stalled, or scaling web and mobile systems.',
+        price: '4200',
         priceCurrency: 'USD',
-        deliveryTime: '1-2 weeks',
+        deliveryTime: '3-6 weeks',
       },
     ],
   });
   const faqs = faqJsonLd([
     {
-      q: 'Do you provide 24/7 support?',
-      a: 'Yes, we offer various support packages including 24/7 coverage with different SLA levels to match your business needs.',
+      q: 'Can we start with a standalone audit or roadmap before committing to a build?',
+      a: 'Yes. Clients can begin with a focused assessment and use the written roadmap with either Megicode or their internal team.',
     },
     {
-      q: 'Can you help with compliance?',
-      a: 'Absolutely! We help organizations achieve and maintain compliance with GDPR, ISO 27001, HIPAA, and other standards.',
+      q: 'Do you sign an NDA before reviewing our repository or documents?',
+      a: 'Yes. Mutual NDAs are standard before any code or business document access.',
     },
     {
-      q: 'What platforms do you support?',
-      a: 'We support all major platforms including Windows, Linux, macOS, cloud services (AWS, Azure, GCP), and enterprise applications.',
+      q: 'Can you review an existing project built by another vendor?',
+      a: 'Yes. We audit code quality, access controls, and hosting setup, then outline practical stabilization steps.',
     },
     {
       q: 'How do you ensure security?',
-      a: 'We implement industry best practices, conduct regular security audits, and follow strict protocols for data protection and access control.',
+      a: 'We follow strict confidentiality, least-privilege repository access, and practical security review checklists.',
     },
   ]);
 

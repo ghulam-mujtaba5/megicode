@@ -262,9 +262,15 @@ export default function EditorialServiceTemplate({ config }: { config: Editorial
                     }`}
                   >
                     <div>
-                      <span className={edStyles.stageTag}>{tier.timeline} (Scope-dependent)</span>
+                      <span className={edStyles.stageTag}>
+                        {tier.price.toLowerCase() === 'free'
+                          ? tier.timeline
+                          : `${tier.timeline} (Scope-dependent)`}
+                      </span>
                       <h3 className={edStyles.pricingTitle}>{tier.name}</h3>
-                      <div className={edStyles.pricingAmount}>From {tier.price}</div>
+                      <div className={edStyles.pricingAmount}>
+                        {tier.price.toLowerCase() === 'free' ? tier.price : `From ${tier.price}`}
+                      </div>
                       <p className={edStyles.pricingDesc}>{tier.description}</p>
 
                       <ul className={edStyles.pricingList}>

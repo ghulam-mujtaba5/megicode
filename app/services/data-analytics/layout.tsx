@@ -87,7 +87,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     },
     {
       q: 'How secure is our business data?',
-      a: 'We implement enterprise-grade security measures, comply with GDPR and SOC2, and follow strict data governance protocols.',
+      a: 'We implement role-based access controls, encryption in transit and at rest, and documented data governance procedures.',
     },
     {
       q: 'Do you provide training for our team?',

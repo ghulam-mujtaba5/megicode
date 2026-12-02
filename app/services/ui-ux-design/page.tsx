@@ -27,24 +27,24 @@ const serviceCopy = servicePageCopy['ui-ux-design'];
 
 const painPoints = [
   {
-    title: 'Onboarding & activation drop-off',
-    desc: 'New users abandon sign-up or setup when screens ask for too much without showing a clear next action.',
+    title: 'Complicated onboarding',
+    desc: 'Users struggle to understand what to do next.',
   },
   {
-    title: 'Inconsistent UI across features',
-    desc: 'Without a shared component system, every new screen looks slightly different and slows down engineering.',
+    title: 'Inconsistent interfaces',
+    desc: 'Different screens behave differently, making the product harder to learn.',
   },
   {
-    title: 'Mockups that break on mobile or in code',
-    desc: 'Static designs often ignore real edge cases—empty states, long labels, loading states, and keyboard focus.',
+    title: 'Poor mobile experience',
+    desc: "Layouts and interactions don't work properly across devices.",
   },
 ];
 
 const capabilities = [
   {
     iconImg: '/icons/icon-target-goal.png',
-    title: 'UX Research & Journey Mapping',
-    desc: 'Identify where users hesitate, simplify multi-step flows, and structure navigation around real tasks.',
+    title: 'UX Reviews',
+    desc: 'Identify where users struggle and what needs improvement.',
     deliverables: [
       'Heuristic audit',
       'User flow diagrams',
@@ -54,8 +54,8 @@ const capabilities = [
   },
   {
     iconImg: '/icons/icon-wireframe-ui.png',
-    title: 'Wireframes & Interface Design',
-    desc: 'High-clarity desktop and mobile screens designed for readability, contrast, and low cognitive load.',
+    title: 'Website & App Interfaces',
+    desc: 'Clear, responsive designs built around real user needs.',
     deliverables: [
       'Responsive breakpoints',
       'WCAG AA contrast',
@@ -64,15 +64,9 @@ const capabilities = [
     ],
   },
   {
-    iconImg: '/service-icons/ui-ux.png',
-    title: 'Tokenized Figma Design Systems',
-    desc: 'Reusable typography scales, light/dark color tokens, and documented component variants for fast engineering.',
-    deliverables: ['Design tokens', 'Light & dark themes', 'Component variants', 'Spacing rules'],
-  },
-  {
     iconImg: '/icons/icon-code-editor.png',
-    title: 'Interactive Prototypes & Dev Handoff',
-    desc: 'Clickable Figma prototypes and annotated specs so frontend engineers build accurately without guesswork.',
+    title: 'Interactive Prototypes',
+    desc: 'Explore and test the experience before development.',
     deliverables: [
       'Clickable prototypes',
       'Focus & hover states',
@@ -80,23 +74,39 @@ const capabilities = [
       'React/Next.js ready',
     ],
   },
+  {
+    iconImg: '/service-icons/ui-ux.png',
+    title: 'Design Systems',
+    desc: 'Reusable components that keep your product consistent.',
+    deliverables: [
+      'Typography tokens',
+      'Light & dark themes',
+      'Component variants',
+      'Spacing rules',
+    ],
+  },
 ];
 
 const deliverySteps = [
   {
     num: '01',
-    title: 'Discovery & Flow Audit',
+    title: 'Understand',
     desc: 'Align on user goals, friction points, and core screens before visual design begins.',
   },
   {
     num: '02',
-    title: 'Wireframes & Visual System',
-    desc: 'Iterate on structure first, then apply typography, spacing, and accessible brand tokens.',
+    title: 'Design',
+    desc: 'Structure clear flows, responsive interfaces, and accessible visual hierarchy.',
   },
   {
     num: '03',
-    title: 'Prototype & Engineering Handoff',
-    desc: 'Deliver organized Figma files with responsive specs ready for implementation.',
+    title: 'Test',
+    desc: 'Review interactive prototypes and edge cases across desktop and mobile.',
+  },
+  {
+    num: '04',
+    title: 'Deliver',
+    desc: 'Hand off organized Figma files with responsive specs ready for engineering.',
   },
 ];
 
@@ -155,18 +165,16 @@ export default function UiUxDesignPage() {
 
             <div className={edStyles.heroGrid}>
               <div>
-                <span className={edStyles.kicker}>UI/UX PRODUCT DESIGN</span>
+                <span className={edStyles.kicker}>UI/UX &amp; PRODUCT DESIGN</span>
                 <h1 id="uiux-hero-title" className={edStyles.heroH1}>
-                  Make your product easier to{' '}
-                  <span className={edStyles.heroHighlight}>use, understand and trust.</span>
+                  Make every click <span className={edStyles.heroHighlight}>count.</span>
                 </h1>
                 <p className={edStyles.heroLead}>
-                  UX research, clear user flows, and scalable Figma design systems for SaaS
-                  products, AI tools, and business platforms.
+                  Design websites and apps that are easy to understand, navigate and use.
                 </p>
                 <div className={edStyles.actionRow}>
                   <button type="button" onClick={openCalendly} className={edStyles.primaryBtn}>
-                    Discuss Your Product Design <span aria-hidden="true">→</span>
+                    Discuss Your Design <span aria-hidden="true">→</span>
                   </button>
                   <a href="#uiux-capabilities" className={edStyles.secondaryBtn}>
                     Explore Deliverables <span aria-hidden="true">↓</span>
@@ -186,11 +194,11 @@ export default function UiUxDesignPage() {
               <div>
                 <span className={edStyles.kicker}>WHY INTERFACES CREATE FRICTION</span>
                 <h2 id="uiux-problem-title" className={edStyles.sectionH2}>
-                  Good engineering struggles when the interface is unclear.
+                  Don&apos;t make users figure it out.
                 </h2>
                 <p className={edStyles.sectionLead}>
-                  Users decide whether they trust your software within seconds. Confusing flows hurt
-                  activation and create unnecessary support tickets.
+                  Confusing navigation, complicated forms and inconsistent screens get in the way of
+                  what users came to do.
                 </p>
               </div>
 
@@ -229,7 +237,7 @@ export default function UiUxDesignPage() {
         >
           <div className={edStyles.inner}>
             <div className={edStyles.sectionHeader}>
-              <span className={edStyles.kicker}>DESIGN CAPABILITIES</span>
+              <span className={edStyles.kicker}>WHAT WE DESIGN</span>
               <h2 id="uiux-cap-title" className={edStyles.sectionH2}>
                 Design built for real shipping teams.
               </h2>
@@ -271,17 +279,17 @@ export default function UiUxDesignPage() {
             <div className={edStyles.sectionHeader}>
               <span className={edStyles.kicker}>SHIPPED DESIGN WORK</span>
               <h2 id="uiux-showcase-title" className={edStyles.sectionH2}>
-                Structured information architecture in production.
+                Designed with a purpose.
               </h2>
             </div>
 
             <div className={edStyles.showcaseStage}>
               <div>
                 <span className={edStyles.stageTag}>Client Project · Responsive Web UI</span>
-                <h3 className={edStyles.stageTitle}>Wajdan Digital Alchemy — Web Experience</h3>
+                <h3 className={edStyles.stageTitle}>Wajdan Digital Alchemy</h3>
                 <p className={edStyles.stageDesc}>
-                  Designed an editorial page flow with clear typographic hierarchy, transparent
-                  system breakdowns, and mobile-first responsive layouts.
+                  A responsive agency website that presents its offer, services and consultation
+                  process.
                 </p>
                 <div className={wfStyles.workflowMetaRow} style={{ marginBottom: 20 }}>
                   {['Figma', 'Design System', 'Mobile-First', 'Responsive UI'].map((tag) => (
@@ -312,7 +320,7 @@ export default function UiUxDesignPage() {
             <div className={edStyles.sectionHeader}>
               <span className={edStyles.kicker}>HOW WE WORK</span>
               <h2 id="uiux-delivery-title" className={edStyles.sectionH2}>
-                From user flows to developer-ready Figma systems.
+                From user needs to working design.
               </h2>
             </div>
 
@@ -336,9 +344,15 @@ export default function UiUxDesignPage() {
                     }`}
                   >
                     <div>
-                      <span className={edStyles.stageTag}>{tier.timeline} (Scope-dependent)</span>
+                      <span className={edStyles.stageTag}>
+                        {tier.price.toLowerCase() === 'free'
+                          ? tier.timeline
+                          : `${tier.timeline} (Scope-dependent)`}
+                      </span>
                       <h3 className={edStyles.pricingTitle}>{tier.name}</h3>
-                      <div className={edStyles.pricingAmount}>From {tier.price}</div>
+                      <div className={edStyles.pricingAmount}>
+                        {tier.price.toLowerCase() === 'free' ? tier.price : `From ${tier.price}`}
+                      </div>
                       <p className={edStyles.pricingDesc}>{tier.description}</p>
                       <ul className={edStyles.pricingList}>
                         {tier.deliverables.slice(0, 4).map((deliv) => (
@@ -381,7 +395,7 @@ export default function UiUxDesignPage() {
               <div style={{ maxWidth: 640 }}>
                 <span className={edStyles.kicker}>START YOUR DESIGN SPRINT</span>
                 <h2 id="uiux-cta-title" className={edStyles.sectionH2}>
-                  Want an interface your users actually enjoy using?
+                  Let&apos;s make your product easier to use.
                 </h2>
                 <p className={edStyles.sectionLead}>
                   Share your product or idea and we will propose a focused UX/UI sprint.
