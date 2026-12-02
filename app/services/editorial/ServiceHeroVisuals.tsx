@@ -77,7 +77,7 @@ function CustomSoftwareMockup() {
 function AutomationNodeFlow() {
   return (
     <AnimatedBeamWorkflow
-      headerLabel="Workflow Orchestration · Interactive"
+      headerLabel=""
       statusText=""
       inputs={[
         {
@@ -100,7 +100,7 @@ function AutomationNodeFlow() {
         },
       ]}
       hubIcon={
-        <Image src="/logo-icon.svg" alt="Megicode logo" width={22} height={22} unoptimized />
+        <Image src="/logo-main-dark.svg" alt="Megicode logo" width={120} height={30} unoptimized />
       }
       hubTitle="Megicode Orchestration"
       hubSubtitle="Triage · Validation · Guardrails"
