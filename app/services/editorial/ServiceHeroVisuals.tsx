@@ -100,7 +100,7 @@ function AutomationNodeFlow() {
         },
       ]}
       hubIcon={
-        <Image src="/logo-main-dark.svg" alt="Megicode logo" width={120} height={30} unoptimized />
+        <Image src="/logo-icon.svg" alt="Megicode logo" width={22} height={22} unoptimized />
       }
       hubTitle="Megicode Orchestration"
       hubSubtitle="Triage · Validation · Guardrails"
@@ -124,26 +124,7 @@ function AutomationNodeFlow() {
           brandColor: '#10A37F',
         },
       ]}
-      traces={{
-        whatsapp: {
-          event: '"Hi, can we book a clinic consultation for Thursday 3 PM?"',
-          agentAction: 'Intent: Booking · Guardrail: Slot availability checked',
-          outputIds: ['hubspot', 'calendar'],
-          result: 'Calendar hold + HubSpot contact updated',
-        },
-        gmail: {
-          event: '"Requesting quote for 12-seat custom portal + billing sync"',
-          agentAction: 'Scope lookup: Checklist · Confidence: High',
-          outputIds: ['hubspot', 'openai'],
-          result: 'Structured brief drafted + CRM deal created',
-        },
-        stripe: {
-          event: 'invoice.paid · $2,400 milestone cleared',
-          agentAction: 'Schema validated · Rule: Auto-notify ops',
-          outputIds: ['hubspot', 'openai'],
-          result: 'Account status updated + summary logged',
-        },
-      }}
+      traces={undefined}
     />
   );
 }
