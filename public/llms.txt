@@ -13,22 +13,25 @@ Megicode builds AI automation, AI SaaS MVPs, custom web apps, booking systems, d
 
 ## Primary Services
 
-- AI Automation & Agents: https://www.megicode.com/services/ai-automation-agents
-- AI SaaS / MVP Development: https://www.megicode.com/services/ai-saas-mvp-development
-- Custom Web Apps & Business Platforms: https://www.megicode.com/services/custom-web-development
-- UI/UX Product Design: https://www.megicode.com/services/ui-ux-design
+- AI & Workflow Automation: https://www.megicode.com/services/ai-automation-agents
+- SaaS & MVP Development: https://www.megicode.com/services/ai-saas-mvp-development
+- Custom Software & Web Platforms: https://www.megicode.com/services/custom-web-development
+- UI/UX & Product Design: https://www.megicode.com/services/ui-ux-design
 - Cloud & DevOps: https://www.megicode.com/services/cloud-devops
-- Mobile App Development: https://www.megicode.com/services/mobile-app-development
-- Data Analytics & BI: https://www.megicode.com/services/data-analytics
-- Growth Marketing & SEO: https://www.megicode.com/services/growth-marketing-seo
-- Technical Consulting / Roadmap: https://www.megicode.com/services/technical-consulting
+- Mobile App Development (React Native & Flutter): https://www.megicode.com/services/mobile-app-development
+- Data & Analytics: https://www.megicode.com/services/data-analytics
+- Technical SEO & Website Optimization: https://www.megicode.com/services/growth-marketing-seo
+- Software & Technical Consulting: https://www.megicode.com/services/technical-consulting
+- AI Data Collection, Annotation & Evaluation (Pakistan): https://www.megicode.com/services/ai-data-services
 
 ## Proof And Case Studies
 
 - The Aesthetics Place clinic platform: https://www.megicode.com/projects/aesthetics-clinic-platform
 - CampusAxis student platform: https://www.megicode.com/projects/campusaxis-university-portal
-- Wajdan Digital Alchemy growth website: https://www.megicode.com/projects/wajdan-growth-system-website
+- Wajdan Digital Alchemy website: https://www.megicode.com/projects/wajdan-growth-system-website
 
-## Positioning
+## Positioning & Contact
 
-Megicode is best for buyers who need a practical software partner, not generic development. The company focuses on workflow clarity, shipped proof, reliable delivery, and measurable business outcomes.
+Megicode is headquartered in Lahore, Punjab, Pakistan and serves startups, clinics, agencies, and businesses worldwide. Focus areas: workflow clarity, shipped proof, reliable delivery, and transparent scope.
+- Email: contact@megicode.com
+- WebMCP: Browser-native read-only discovery tools are registered on-page via `document.modelContext` / `navigator.modelContext` (`megicode_list_services`, `megicode_get_service_details`, `megicode_get_company_profile`, `megicode_prepare_consultation_link`).
