@@ -439,7 +439,7 @@ export default function ContactPage() {
             Tell us what you want to build
           </h1>
           <p className={styles.heroDescription}>
-            Share your goal, current problem, and timeline. We&apos;ll reply within one business day
+            Share your goal, current problem, and timeline. We&apos;ll reply within 30 minutes
             with the best next step.
           </p>
           <div ref={accentRef} className={styles.heroAccent} />
@@ -471,7 +471,10 @@ export default function ContactPage() {
 
               {showSuccess && (
                 <div className={styles.successMessage}>
-                  <span>Message sent — we&apos;ll be in touch soon.</span>
+                  <span>
+                    Inquiry received — we&apos;ve sent a confirmation to your email and will reply
+                    within 30 minutes.
+                  </span>
                 </div>
               )}
               {submitError && (

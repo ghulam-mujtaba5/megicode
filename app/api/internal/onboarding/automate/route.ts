@@ -510,7 +510,7 @@ function generateFollowUpEmail(name: string, company: string): string {
       </p>
       
       <p style="color:#3f3f46;line-height:1.6">
-        Our team will review your requirements and get back to you within 24 hours to schedule a discovery call.
+        Our team is reviewing your requirements and will get back to you within 30 minutes to schedule a discovery call.
       </p>
       
       <div style="background:#f4f4f5;border-radius:8px;padding:24px;margin:24px 0">

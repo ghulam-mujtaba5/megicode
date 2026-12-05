@@ -61,7 +61,7 @@ const projectOfferMap: Record<
     secondaryHref: '/contact?service=clinic-ai-receptionist',
   },
   'campusaxis-university-portal': {
-    text: 'Need a platform with dashboards, resources, roles, and user workflows? Custom platforms start from $3,500.',
+    text: 'Need a platform with dashboards, resources, roles, and user workflows? Custom platforms start from $2,499.',
     primaryLabel: 'View Platform Packages',
     primaryHref: '/pricing#packages',
   },

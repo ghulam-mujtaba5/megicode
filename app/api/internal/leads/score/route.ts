@@ -280,9 +280,9 @@ function generateRecommendations(lead: any, breakdown: Array<{ category: string 
 
   // Score-based recommendations
   if (score >= 85) {
-    recommendations.unshift('🔥 Hot lead - Contact within 1 hour');
+    recommendations.unshift('🔥 Hot lead - Contact within 15 minutes');
   } else if (score >= 70) {
-    recommendations.unshift('✅ Qualified - Schedule discovery call within 24 hours');
+    recommendations.unshift('✅ Qualified - Respond within 30 minutes to schedule discovery call');
   } else if (score >= 40) {
     recommendations.unshift('📋 Review manually - Consider qualification criteria');
   } else {

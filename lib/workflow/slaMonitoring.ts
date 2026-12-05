@@ -66,10 +66,10 @@ export interface ProcessSLASummary {
 export const DEFAULT_SLA_RULES: SLARule[] = [
   {
     stepKey: 'pm_review_request',
-    warningThresholdMinutes: 240, // 4 hours
-    criticalThresholdMinutes: 480, // 8 hours
+    warningThresholdMinutes: 15, // 15 minutes
+    criticalThresholdMinutes: 30, // 30 minutes
     escalateTo: ['admin'],
-    description: 'PM must review incoming requests within 8 hours',
+    description: 'PM must review incoming requests within 30 minutes',
   },
   {
     stepKey: 'approval_gateway',

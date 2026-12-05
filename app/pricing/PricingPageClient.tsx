@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 
 import Link from 'next/link';
+import { FaClock, FaHandshake, FaLock, FaShieldHalved } from 'react-icons/fa6';
 
 import { pricingCategories, pricingFaqs, pricingHeroHighlights } from '@/data/pricing';
 
@@ -18,16 +19,28 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
 const paymentTerms = [
   {
-    title: 'Introductory call & roadmap',
-    detail: 'Introductory discovery calls are free; written MVP roadmap sprints are paid upfront.',
+    icon: FaClock,
+    title: 'Free intro call & demo',
+    detail:
+      '30-min inquiry response, free discovery call, and free demo for larger projects.',
   },
   {
-    title: 'Automation setups',
-    detail: 'Usually 60% upfront and 40% before handoff.',
+    icon: FaHandshake,
+    title: 'Milestone-based payments',
+    detail:
+      'Starter tasks begin from $99; larger builds use clear milestone payments after scope approval.',
   },
   {
-    title: 'MVP and platform builds',
-    detail: 'Milestone-based after scope, deliverables, and timeline are approved.',
+    icon: FaShieldHalved,
+    title: '30-day bug-fix warranty',
+    detail:
+      'Every delivery includes a 30-day post-launch bug-fix warranty and clean handoff.',
+  },
+  {
+    icon: FaLock,
+    title: 'NDA for sensitive projects',
+    detail:
+      'NDA available before sharing sensitive codebases, business data, or product specs.',
   },
 ];
 
@@ -51,10 +64,10 @@ const comparisonRows = [
     advanced: 'Team replacing or scaling systems',
   },
   {
-    feature: 'Support',
-    starter: 'Handoff or light launch support',
-    growth: 'Launch support included',
-    advanced: 'Monthly support recommended',
+    feature: 'Support & warranty',
+    starter: '30-day bug-fix warranty',
+    growth: '30-day bug-fix warranty + launch support',
+    advanced: '30-day bug-fix warranty + monthly care option',
   },
 ];
 
@@ -100,8 +113,8 @@ export default function PricingPageClient() {
               Clear pricing for AI automation, MVPs, and business platforms
             </h1>
             <p>
-              Fixed-scope entry packages for startups, clinics, and growing businesses, with
-              practical timelines, clear deliverables, and transparent starting prices.
+              Transparent starting prices for tightly defined minimum scopes—from $99 fixes and
+              audits to milestone-based MVPs and custom platforms.
             </p>
             <div className="hero-actions">
               <Link className="primary-cta" href="/contact?source=pricing">
@@ -131,9 +144,10 @@ export default function PricingPageClient() {
 
         <section id="packages" className="packages-section" aria-labelledby="packages-heading">
           <div className="section-head">
-            <h2 id="packages-heading">Compare fixed-scope packages by service type.</h2>
+            <h2 id="packages-heading">Starting-price packages by service type.</h2>
             <p>
-              Growth packages are highlighted where they are the safest default for most buyers.
+              Starting prices cover a tightly defined minimum scope; larger builds are scoped into
+              clear milestones.
             </p>
           </div>
 
@@ -261,7 +275,7 @@ export default function PricingPageClient() {
             <div className="fit-card fit-negative">
               <h3>Not the best fit if:</h3>
               <ul>
-                <li>You only need a $100 template website</li>
+                <li>You only want a generic copy-paste template</li>
                 <li>You want unlimited scope without planning</li>
                 <li>You do not want to pay upfront or milestone payments</li>
               </ul>
@@ -275,13 +289,18 @@ export default function PricingPageClient() {
             <p>Final payment structure is confirmed in the proposal before work starts.</p>
           </div>
           <div className="payment-grid">
-            {paymentTerms.map((term, index) => (
-              <article key={term.title}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <h3>{term.title}</h3>
-                <p>{term.detail}</p>
-              </article>
-            ))}
+            {paymentTerms.map((term) => {
+              const Icon = term.icon;
+              return (
+                <article key={term.title}>
+                  <span aria-hidden="true">
+                    <Icon size={18} />
+                  </span>
+                  <h3>{term.title}</h3>
+                  <p>{term.detail}</p>
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -1019,12 +1038,12 @@ export default function PricingPageClient() {
         }
         .payment-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 14px;
         }
         .payment-grid article {
           margin: 0;
-          min-height: 168px;
+          min-height: 156px;
           border-radius: 22px;
           border: 1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(69,115,223,0.12)'};
           padding: 20px;
@@ -1032,12 +1051,16 @@ export default function PricingPageClient() {
           background: ${isDark ? 'rgba(15,23,42,0.34)' : 'rgba(255,255,255,0.68)'};
         }
         .payment-grid article > span {
+          width: 38px;
+          height: 38px;
           display: inline-flex;
-          margin-bottom: 18px;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 14px;
+          border-radius: 12px;
           color: #ff9800;
-          font-size: 0.78rem;
-          font-weight: 800;
-          letter-spacing: 0.12em;
+          background: rgba(255, 152, 0, 0.12);
+          border: 1px solid rgba(255, 152, 0, 0.25);
         }
         .payment-grid h3 {
           margin: 0 0 10px;

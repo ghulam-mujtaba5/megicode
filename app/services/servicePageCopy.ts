@@ -82,7 +82,7 @@ export const defaultComparisonMetrics: ComparisonDimension[] = [
   },
   {
     dimension: 'Post-Launch Support & SLA',
-    megicode: 'Direct engineering warranty, documentation & support SLA',
+    megicode: '30-day bug-fix warranty, documentation & support SLA',
     agency: 'Expensive monthly retainers ($3k–$10k/mo required)',
     freelancer: 'High ghosting risk after final milestone payment',
     inHouse: 'Continuous internal support, dependent on team retention',
@@ -150,7 +150,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     pricingTiers: [
       {
         name: 'UX Audit & Sprint',
-        price: '$800',
+        price: '$249',
         timeline: '1–2 Weeks',
         description:
           'Rapid UX heuristic audit, friction identification, and wireframe redesign of 3 core conversion flows.',
@@ -260,7 +260,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     pricingTiers: [
       {
         name: 'Essential Portal',
-        price: '$1,800',
+        price: '$999',
         timeline: '2–3 Weeks',
         description:
           'Custom database dashboard, client portal, or internal workflow app with secure authentication and CRUD flows.',
@@ -371,7 +371,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     pricingTiers: [
       {
         name: 'Lean AI MVP Sprint',
-        price: '$2,800',
+        price: '$1,499',
         timeline: '2–4 Weeks',
         description:
           'Rapid proof-of-concept AI web app with single core LLM workflow, user auth, database, and polished UI.',
@@ -480,7 +480,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     pricingTiers: [
       {
         name: 'BI Dashboard Sprint',
-        price: '$900',
+        price: '$499',
         timeline: '1–2 Weeks',
         description:
           'Single-source interactive executive dashboard connecting your database, Stripe, or CRM with 5 core KPI visual widgets.',
@@ -587,7 +587,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     pricingTiers: [
       {
         name: 'MVP Mobile App',
-        price: '$2,500',
+        price: '$1,999',
         timeline: '3–5 Weeks',
         description:
           'Essential cross-platform iOS and Android MVP app with user auth, REST backend sync, push notifications, and clean UI.',
@@ -698,7 +698,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     pricingTiers: [
       {
         name: 'CI/CD & Cloud Setup',
-        price: '$950',
+        price: '$199',
         timeline: '1–2 Weeks',
         description:
           'Dockerization, GitHub Actions CI/CD automation, environment variables management, and deployment planning to minimize disruption on AWS/Vercel.',
@@ -807,7 +807,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     pricingTiers: [
       {
         name: 'AI Automation Starter',
-        price: '$900',
+        price: '$299',
         timeline: '1–2 Weeks',
         description:
           'Single high-impact workflow automation connecting your CRM, email, forms, or calendars with error logging and alerts.',
@@ -933,9 +933,9 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
         ctaText: 'Book Free Intro Call',
       },
       {
-        name: 'Architecture & Code Audit',
-        price: '$1,800',
-        timeline: '2–4 Weeks',
+        name: 'Technical Assessment & Code Audit',
+        price: '$99',
+        timeline: '1–3 Days',
         description:
           'Focused engineering assessment covering codebase health, architecture decisions, and prioritized remediation steps.',
         deliverables: [
@@ -1025,7 +1025,7 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     pricingTiers: [
       {
         name: 'Technical SEO & GEO Sprint',
-        price: '$650',
+        price: '$199',
         timeline: '1–2 Weeks',
         description:
           'Technical audit, JSON-LD schema implementation, canonical tag and redirect fixes, and Core Web Vitals speed optimization.',

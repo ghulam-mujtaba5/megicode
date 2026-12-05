@@ -143,7 +143,11 @@ const ContactSection = ({ email = CONTACT_EMAIL }) => {
 
   return (
     <>
-      <SuccessToast show={showSuccess} onClose={() => setShowSuccess(false)} />
+      <SuccessToast
+        show={showSuccess}
+        onClose={() => setShowSuccess(false)}
+        message="Inquiry received! Confirmation sent — we'll reply within 30 minutes."
+      />
       <section className={`${commonStyles.section} ${themeStyles.section}`}>
         <div className={commonStyles.inner}>
           <div className={commonStyles.header}>
@@ -152,7 +156,7 @@ const ContactSection = ({ email = CONTACT_EMAIL }) => {
               Let&apos;s talk about what you need.
             </h2>
             <p className={`${commonStyles.subtitle} ${themeStyles.subtitle}`}>
-              Send us a quick message and we&apos;ll reply within one business day. Need to share
+              Send us a quick message and we&apos;ll reply within 30 minutes. Need to share
               budget, timeline, or full requirements? Use our detailed project brief instead.
             </p>
           </div>
