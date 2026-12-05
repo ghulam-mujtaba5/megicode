@@ -150,11 +150,7 @@ export const pricingCategories: PricingCategory[] = [
         bestFor: 'Businesses needing a focused custom portal, tool, or workflow app.',
         price: 'From $999',
         timeline: '2–4 weeks',
-        includes: [
-          '1 primary user workflow',
-          'Auth, database & clean UI',
-          'Production deployment',
-        ],
+        includes: ['1 primary user workflow', 'Auth, database & clean UI', 'Production deployment'],
         support: '30-day bug-fix warranty',
         note: 'Milestone-based for larger scopes.',
         cta: 'Scope Web App',
@@ -281,11 +277,7 @@ export const pricingCategories: PricingCategory[] = [
         bestFor: 'Keeping live apps secure, updated, and monitored without full-time overhead.',
         price: '$99/mo',
         timeline: 'Ongoing',
-        includes: [
-          'Dependency & security updates',
-          'Uptime & error monitoring',
-          'Minor bug fixes',
-        ],
+        includes: ['Dependency & security updates', 'Uptime & error monitoring', 'Minor bug fixes'],
         support: 'Standard monthly care',
         note: 'Billed monthly in advance.',
         cta: 'Start Maintenance',
@@ -328,43 +320,58 @@ export const pricingCategories: PricingCategory[] = [
 
 export const pricingFaqs = [
   {
-    question: 'Are starting prices fixed for every project?',
+    question: 'How much will my project actually cost?',
     answer:
-      'No. Listed starting prices apply to tightly defined minimum scopes (for example, a $1,499 SaaS MVP covers one primary workflow—not a full multi-role marketplace with mobile apps and advanced AI). Final pricing is confirmed after scoping.',
+      "The prices shown are starting prices for defined scopes. Share your requirements and we'll provide a written quote within one business day after scope clarification, covering deliverables, timeline and cost before you commit. Additional work requires written approval.",
   },
   {
-    question: 'What if I am not ready to build yet?',
+    question: 'Can you work within my budget?',
     answer:
-      'Start with a free introductory consultation or a $99 technical assessment. We clarify scope, feasibility, and budget before you commit—and larger projects include a free demo.',
+      "Yes, where the scope is feasible. Tell us your budget and priorities, and we'll recommend the simplest useful solution. You can start small and add features later.",
   },
   {
-    question: 'Do you work with international clients?',
+    question: 'Is the initial consultation really free?',
     answer:
-      'Yes. Megicode is Lahore-based and works remote-first with founders, agencies, clinics, and growing businesses worldwide.',
+      'Yes. Enjoy a free 20–30 minute consultation to discuss your requirements directly with a developer, get initial guidance and explore your options without any payment or obligation (with a target 30-minute human response during staffed hours).',
   },
   {
-    question: 'How do payments work?',
+    question: 'Do I have to pay everything upfront?',
     answer:
-      'Introductory consultations (and demos for larger builds) are free. Small tasks start from $99, and larger MVP, mobile, or platform projects use milestone-based payments.',
+      'No for larger projects—we agree on a deposit and deliverable-based milestone payments before starting. Small fixed-scope tasks are agreed upfront or 50/50. Your exact payment schedule is included in the proposal.',
   },
   {
-    question: 'Are third-party tools included?',
+    question: 'Are there any hidden or ongoing costs?',
     answer:
-      "No. Megicode's pricing covers strategy, design, implementation, testing, and handoff. Hosting, domains, WhatsApp/telephony, AI API usage, and paid software tools are billed separately.",
+      'We identify additional costs before you approve the project. Hosting, domains (set up in customer-controlled accounts wherever feasible), paid software, API usage and applicable taxes are listed separately. Ongoing monthly maintenance is optional, with defined engineering hours.',
   },
   {
-    question: 'Can pricing change after the quote?',
+    question: 'Can you fix or finish my existing website or app?',
     answer:
-      'Only if the scope changes. Once scope, milestones, and deliverables are agreed, pricing stays tied to that approved scope.',
+      "Yes. We can review existing websites, applications and AI-built projects. We'll assess what can be reused and recommend repairs or improvements before suggesting a complete rebuild.",
   },
   {
-    question: 'What happens after launch?',
+    question: 'How will I know my project is progressing?',
     answer:
-      'Every delivery includes a 30-day bug-fix warranty, clean handoff, and the option to continue with $99/mo maintenance or $399/mo dedicated development support.',
+      "You'll communicate directly with the developer, receive progress updates (at least weekly for active multi-week projects) and review working deliverables at agreed stages. The delivery schedule and acceptance criteria are agreed before work begins.",
   },
   {
-    question: 'Can you sign an NDA?',
+    question: "What if the delivered software doesn't work as agreed?",
     answer:
-      'Yes. We can sign a reasonable NDA before deeper product, workflow, or white-label agency details are shared.',
+      "We'll correct defects in the agreed functionality at no additional cost during the 30-calendar-day bug-fix warranty after handover. New features, changed requirements and unrelated third-party issues are quoted separately.",
+  },
+  {
+    question: 'Will I own the source code and have full access?',
+    answer:
+      'Yes, for custom deliverables covered by the agreement, after final payment. We hand over the agreed source code, documentation and administrative access. Third-party components remain subject to their licences.',
+  },
+  {
+    question: 'What if I need to pause or cancel the project?',
+    answer:
+      'Written cancellation and payment terms are agreed before development begins, including treatment of completed work and outstanding payments. You receive the completed, paid-for deliverables covered by your agreement.',
+  },
+  {
+    question: 'How do you protect my idea, code and business data?',
+    answer:
+      'We can sign an NDA before reviewing sensitive information. Project access is restricted to authorized people, with approved AI tool usage for confidential material, and your code and data are handled according to the project agreement.',
   },
 ];

@@ -3,9 +3,8 @@
 import { useMemo, useState } from 'react';
 
 import Link from 'next/link';
-import { FaClock, FaHandshake, FaLock, FaShieldHalved } from 'react-icons/fa6';
 
-import { pricingCategories, pricingFaqs, pricingHeroHighlights } from '@/data/pricing';
+import { pricingCategories, pricingFaqs } from '@/data/pricing';
 
 import { SITE_SOCIAL, getCopyrightText } from '@/lib/constants';
 
@@ -15,34 +14,8 @@ import Footer from '@/components/Footer/Footer';
 import ThemeToggleIcon from '@/components/Icon/sbicon';
 import NewNavBar from '@/components/NavBar_Desktop_Company/NewNavBar';
 import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
+import PricingGrowthVisual from '@/components/Pricing/PricingGrowthVisual';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
-
-const paymentTerms = [
-  {
-    icon: FaClock,
-    title: 'Free intro call & demo',
-    detail:
-      '30-min inquiry response, free discovery call, and free demo for larger projects.',
-  },
-  {
-    icon: FaHandshake,
-    title: 'Milestone-based payments',
-    detail:
-      'Starter tasks begin from $99; larger builds use clear milestone payments after scope approval.',
-  },
-  {
-    icon: FaShieldHalved,
-    title: '30-day bug-fix warranty',
-    detail:
-      'Every delivery includes a 30-day post-launch bug-fix warranty and clean handoff.',
-  },
-  {
-    icon: FaLock,
-    title: 'NDA for sensitive projects',
-    detail:
-      'NDA available before sharing sensitive codebases, business data, or product specs.',
-  },
-];
 
 const comparisonRows = [
   {
@@ -64,10 +37,16 @@ const comparisonRows = [
     advanced: 'Team replacing or scaling systems',
   },
   {
-    feature: 'Support & warranty',
+    feature: 'Payment terms',
+    starter: 'Upfront or 50/50',
+    growth: 'Deposit + milestones',
+    advanced: 'Deposit + deliverable milestones',
+  },
+  {
+    feature: 'Post-launch care',
     starter: '30-day bug-fix warranty',
-    growth: '30-day bug-fix warranty + launch support',
-    advanced: '30-day bug-fix warranty + monthly care option',
+    growth: '30-day warranty + handoff',
+    advanced: '30-day warranty + optional monthly care',
   },
 ];
 
@@ -110,12 +89,9 @@ export default function PricingPageClient() {
         <section className="pricing-hero" aria-labelledby="pricing-heading">
           <div className="hero-copy">
             <h1 id="pricing-heading">
-              Clear pricing for AI automation, MVPs, and business platforms
+              Your ambition. <span className="hero-brand-accent">Our engineering.</span>
             </h1>
-            <p>
-              Transparent starting prices for tightly defined minimum scopes—from $99 fixes and
-              audits to milestone-based MVPs and custom platforms.
-            </p>
+            <p>You bring the vision. We build the way.</p>
             <div className="hero-actions">
               <Link className="primary-cta" href="/contact?source=pricing">
                 <span>Book an Intro Call</span>
@@ -132,23 +108,12 @@ export default function PricingPageClient() {
             </div>
           </div>
 
-          <div className="pricing-stack" aria-label="Pricing starting points">
-            {pricingHeroHighlights.map((entry, index) => (
-              <div className={`stack-card stack-card-${index + 1}`} key={entry.title}>
-                <span>{entry.title}</span>
-                <strong>{entry.price}</strong>
-              </div>
-            ))}
-          </div>
+          <PricingGrowthVisual isDark={isDark} />
         </section>
 
         <section id="packages" className="packages-section" aria-labelledby="packages-heading">
           <div className="section-head">
             <h2 id="packages-heading">Starting-price packages by service type.</h2>
-            <p>
-              Starting prices cover a tightly defined minimum scope; larger builds are scoped into
-              clear milestones.
-            </p>
           </div>
 
           <div className="tab-list" role="tablist" aria-label="Pricing categories">
@@ -214,10 +179,6 @@ export default function PricingPageClient() {
         <section className="comparison-section" aria-labelledby="comparison-heading">
           <div className="section-head">
             <h2 id="comparison-heading">Choose the safest buying path.</h2>
-            <p>
-              Start with the smallest useful commitment when scope is unclear. Move into Growth or
-              Advanced once the workflow, product, and proof requirements are clear.
-            </p>
           </div>
           <div className="comparison-table" role="table" aria-label="Pricing path comparison">
             <div className="comparison-row comparison-head" role="row">
@@ -255,55 +216,6 @@ export default function PricingPageClient() {
           </div>
         </section>
 
-        <section className="fit-section" aria-labelledby="fit-heading">
-          <div className="section-head">
-            <h2 id="fit-heading">A better fit for serious builds.</h2>
-            <p>
-              These guidelines keep the first call focused and help both sides avoid mismatched
-              expectations.
-            </p>
-          </div>
-          <div className="fit-grid">
-            <div className="fit-card fit-positive">
-              <h3>Megicode is a good fit if:</h3>
-              <ul>
-                <li>You want a real business system, not only a demo</li>
-                <li>You need AI, automation, SaaS, or custom platform work</li>
-                <li>You want clear scope and milestone-based delivery</li>
-              </ul>
-            </div>
-            <div className="fit-card fit-negative">
-              <h3>Not the best fit if:</h3>
-              <ul>
-                <li>You only want a generic copy-paste template</li>
-                <li>You want unlimited scope without planning</li>
-                <li>You do not want to pay upfront or milestone payments</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="payment-section" aria-labelledby="payment-heading">
-          <div className="payment-copy">
-            <h2 id="payment-heading">Simple terms before a proposal.</h2>
-            <p>Final payment structure is confirmed in the proposal before work starts.</p>
-          </div>
-          <div className="payment-grid">
-            {paymentTerms.map((term) => {
-              const Icon = term.icon;
-              return (
-                <article key={term.title}>
-                  <span aria-hidden="true">
-                    <Icon size={18} />
-                  </span>
-                  <h3>{term.title}</h3>
-                  <p>{term.detail}</p>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
         <section className="faq-section" aria-labelledby="faq-heading">
           <div className="section-head">
             <h2 id="faq-heading">Straight answers before the call.</h2>
@@ -321,8 +233,8 @@ export default function PricingPageClient() {
         <section className="final-cta" aria-labelledby="final-pricing-cta">
           <h2 id="final-pricing-cta">Not sure which package fits?</h2>
           <p>
-            Book a free intro call and we&apos;ll recommend the safest starting point based on your
-            goals, scope, and budget.
+            Free 20–30 min consultation • Target 30-min human response • Written quotes within one
+            business day
           </p>
           <Link className="primary-cta" href="/contact?source=pricing-final">
             <span>Book an Intro Call</span>
@@ -369,17 +281,20 @@ export default function PricingPageClient() {
         }
         .pricing-hero {
           display: grid;
-          grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
-          gap: 42px;
+          grid-template-columns: minmax(0, 1.16fr) minmax(320px, 0.84fr);
+          gap: 32px;
           align-items: center;
-          padding: 78px 0 64px;
+          padding: 20px 0 56px;
         }
         .hero-copy h1 {
-          max-width: 760px;
-          margin: 14px 0 18px;
-          font-size: clamp(2.25rem, 5vw, 4.8rem);
-          line-height: 1.05;
-          letter-spacing: 0;
+          max-width: none;
+          margin: 0 0 14px;
+          font-size: clamp(1.75rem, 3.05vw, 3.05rem);
+          line-height: 1.12;
+          letter-spacing: -0.02em;
+        }
+        .hero-brand-accent {
+          color: ${isDark ? '#60a5fa' : '#4573df'};
         }
         .hero-copy p,
         .section-head p,
@@ -389,8 +304,9 @@ export default function PricingPageClient() {
           line-height: 1.75;
         }
         .hero-copy > p {
-          max-width: 700px;
-          font-size: 1.08rem;
+          max-width: 660px;
+          margin: 0;
+          font-size: clamp(1.06rem, 1.3vw, 1.24rem);
         }
         .eyebrow {
           display: inline-flex;
@@ -565,6 +481,7 @@ export default function PricingPageClient() {
         .drivers-section,
         .proof-section,
         .payment-section,
+        .policy-section,
         .faq-section,
         .final-cta {
           padding: 72px 0;
@@ -594,6 +511,7 @@ export default function PricingPageClient() {
         .package-card,
         .comparison-table,
         .comparison-cards details,
+        .policy-table,
         .fit-card,
         .drivers-section,
         .proof-section,
@@ -1110,6 +1028,36 @@ export default function PricingPageClient() {
           content: '✕';
           color: #ff9800;
         }
+        .policy-table {
+          overflow: hidden;
+          border-radius: 22px;
+        }
+        .policy-row {
+          display: grid;
+          grid-template-columns: minmax(180px, 0.38fr) 1fr;
+          border-bottom: 1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(69,115,223,0.1)'};
+        }
+        .policy-row:last-child {
+          border-bottom: 0;
+        }
+        .policy-row span {
+          padding: 16px 20px;
+          color: ${isDark ? '#cbd5e1' : '#526070'};
+          font-size: 0.94rem;
+          line-height: 1.55;
+          font-weight: 600;
+        }
+        .policy-row span:first-child {
+          color: ${isDark ? '#f8fafc' : '#0f172a'};
+          font-weight: 800;
+        }
+        .policy-head {
+          background: ${isDark ? 'rgba(69,115,223,0.16)' : 'rgba(69,115,223,0.08)'};
+        }
+        .policy-head span {
+          color: ${isDark ? '#f8fafc' : '#1d2127'};
+          font-weight: 800;
+        }
         .faq-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1202,9 +1150,22 @@ export default function PricingPageClient() {
           .drivers-section,
           .proof-section,
           .payment-section,
+          .policy-section,
           .faq-section,
           .final-cta {
             padding: 46px 0;
+          }
+          .policy-row {
+            grid-template-columns: 1fr;
+          }
+          .policy-row span:first-child {
+            padding-bottom: 4px;
+          }
+          .policy-row span:last-child {
+            padding-top: 4px;
+          }
+          .policy-head {
+            display: none;
           }
           .hero-actions {
             flex-direction: column;
