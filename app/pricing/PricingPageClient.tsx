@@ -17,39 +17,6 @@ import NavBarMobile from '@/components/NavBar_Mobile/NavBar-mobile';
 import PricingGrowthVisual from '@/components/Pricing/PricingGrowthVisual';
 import Breadcrumbs from '@/components/SEO/Breadcrumbs';
 
-const comparisonRows = [
-  {
-    feature: 'Best starting point',
-    starter: 'Free intro call or one workflow',
-    growth: 'Automation, MVP, or platform build',
-    advanced: 'Complex workflows, roles, data, or integrations',
-  },
-  {
-    feature: 'Scope style',
-    starter: 'Fixed and narrow',
-    growth: 'Fixed package with clear deliverables',
-    advanced: 'Milestone-based after scope review',
-  },
-  {
-    feature: 'Typical buyer',
-    starter: 'Founder validating scope',
-    growth: 'Business ready to implement',
-    advanced: 'Team replacing or scaling systems',
-  },
-  {
-    feature: 'Payment terms',
-    starter: 'Upfront or 50/50',
-    growth: 'Deposit + milestones',
-    advanced: 'Deposit + deliverable milestones',
-  },
-  {
-    feature: 'Post-launch care',
-    starter: '30-day bug-fix warranty',
-    growth: '30-day warranty + handoff',
-    advanced: '30-day warranty + optional monthly care',
-  },
-];
-
 export default function PricingPageClient() {
   const { theme, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState(pricingCategories[0].id);
@@ -172,46 +139,6 @@ export default function PricingPageClient() {
                   </span>
                 </Link>
               </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="comparison-section" aria-labelledby="comparison-heading">
-          <div className="section-head">
-            <h2 id="comparison-heading">Choose the safest buying path.</h2>
-          </div>
-          <div className="comparison-table" role="table" aria-label="Pricing path comparison">
-            <div className="comparison-row comparison-head" role="row">
-              <span role="columnheader">Feature</span>
-              <span role="columnheader">Starter</span>
-              <span role="columnheader">Growth</span>
-              <span role="columnheader">Advanced</span>
-            </div>
-            {comparisonRows.map((row) => (
-              <div className="comparison-row" role="row" key={row.feature}>
-                <span role="cell">{row.feature}</span>
-                <span role="cell">{row.starter}</span>
-                <span role="cell">{row.growth}</span>
-                <span role="cell">{row.advanced}</span>
-              </div>
-            ))}
-          </div>
-          <div className="comparison-cards" aria-label="Pricing path comparison">
-            {comparisonRows.map((row) => (
-              <details key={row.feature}>
-                <summary>{row.feature}</summary>
-                <div className="comparison-card-body">
-                  <p>
-                    <strong>Starter:</strong> {row.starter}
-                  </p>
-                  <p>
-                    <strong>Growth:</strong> {row.growth}
-                  </p>
-                  <p>
-                    <strong>Advanced:</strong> {row.advanced}
-                  </p>
-                </div>
-              </details>
             ))}
           </div>
         </section>
