@@ -98,9 +98,13 @@ export default function PricingPageClient() {
             ))}
           </div>
 
-          <p className="category-summary">{activeCategory.summary}</p>
+          {activeCategory.summary ? (
+            <p className="category-summary">{activeCategory.summary}</p>
+          ) : null}
 
-          <div className="package-grid">
+          <div
+            className={`package-grid ${activeCategory.packages.length === 2 ? 'package-grid-two' : ''}`}
+          >
             {activeCategory.packages.map((item) => (
               <article
                 className={`package-card ${item.featured ? 'featured' : ''}`}
@@ -434,6 +438,11 @@ export default function PricingPageClient() {
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 18px;
         }
+        .package-grid-two {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          max-width: 860px;
+          margin: 0 auto;
+        }
         .entry-card,
         .package-card,
         .comparison-table,
@@ -650,6 +659,7 @@ export default function PricingPageClient() {
         .tab-list {
           display: flex;
           gap: 10px;
+          margin-bottom: 24px;
           overflow-x: auto;
           scrollbar-width: none;
           -ms-overflow-style: none;
@@ -680,7 +690,7 @@ export default function PricingPageClient() {
         }
         .category-summary {
           max-width: 820px;
-          margin: 22px auto 16px;
+          margin: 0 auto 20px;
           color: ${isDark ? '#cbd5e1' : '#526070'};
           text-align: center;
           line-height: 1.7;
@@ -1104,6 +1114,7 @@ export default function PricingPageClient() {
           }
           .entry-grid,
           .package-grid,
+          .package-grid-two,
           .faq-grid,
           .drivers-grid,
           .payment-grid,

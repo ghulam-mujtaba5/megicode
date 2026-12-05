@@ -803,12 +803,12 @@ export const editorialConfigs: Record<string, EditorialServiceConfig> = {
     deliverySteps: [
       {
         num: '01',
-        title: 'Free Introduction',
-        desc: 'Discuss your goals, bottlenecks, and whether an assessment fits.',
+        title: 'Free Consultation & Assessment',
+        desc: 'Discuss your goals, bottlenecks, and get an initial technical review.',
       },
       {
         num: '02',
-        title: 'Paid Assessment',
+        title: 'Architecture & Scope Review',
         desc: 'Review codebase, requirements, or vendor quotes under NDA.',
       },
       {

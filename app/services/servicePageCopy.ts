@@ -918,35 +918,19 @@ const servicePageCopy: Record<string, ServicePageCopy> = {
     },
     pricingTiers: [
       {
-        name: 'Introductory Consultation',
+        name: 'Introductory Consultation & Assessment',
         price: 'Free',
-        timeline: '20–30 minutes · No obligation',
+        timeline: '20–30 minutes · Includes initial review',
         description:
-          'Complimentary 1-on-1 introductory discovery call to review your goals, technical feasibility, scope options, and recommended next steps.',
+          'Complimentary 1-on-1 discovery call and initial technical assessment covering your goals, architecture or codebase health, feasibility, and recommended next steps.',
         deliverables: [
-          '20–30 minute intro call with a lead engineer',
-          'Initial scope & technical feasibility check',
-          'High-level stack & build approach guidance',
-          'Clear next-step recommendation (no obligation)',
-        ],
-        isPopular: false,
-        ctaText: 'Book Free Intro Call',
-      },
-      {
-        name: 'Technical Assessment & Code Audit',
-        price: '$99',
-        timeline: '1–3 Days',
-        description:
-          'Focused engineering assessment covering codebase health, architecture decisions, and prioritized remediation steps.',
-        deliverables: [
-          'System architecture & database schema review',
-          'Code quality, query bottleneck & PR reviews',
-          'Vendor proposal & stack comparison',
-          'Cloud & API cost review',
-          'Prioritized P0/P1/P2 implementation roadmap',
+          '20–30 minute call with a lead engineer',
+          'Initial scope, architecture & codebase assessment',
+          'Bottleneck check & stack/proposal guidance',
+          'Prioritized next-step recommendation (no obligation)',
         ],
         isPopular: true,
-        ctaText: 'Book Paid Assessment',
+        ctaText: 'Book Free Consultation',
       },
       {
         name: 'Full System & Recovery Plan',

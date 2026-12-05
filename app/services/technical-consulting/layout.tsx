@@ -55,20 +55,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     category: 'Technical Consulting',
     offers: [
       {
-        name: 'Introductory Consultation',
+        name: 'Introductory Consultation & Assessment',
         description:
-          'Complimentary 20-30 minute introductory call to review project goals, technical feasibility, scope options, and recommended next steps.',
+          'Complimentary 20-30 minute introductory call and initial technical assessment to review project goals, architecture feasibility, scope options, and recommended next steps.',
         price: '0',
         priceCurrency: 'USD',
         deliveryTime: '20-30 minutes',
-      },
-      {
-        name: 'Architecture & Code Audit',
-        description:
-          'Focused engineering assessment covering codebase health, architecture decisions, vendor proposal review, and prioritized remediation steps.',
-        price: '1800',
-        priceCurrency: 'USD',
-        deliveryTime: '2-4 weeks',
       },
       {
         name: 'Full System & Recovery Plan',

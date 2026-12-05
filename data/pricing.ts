@@ -15,7 +15,7 @@ export type PricingPackage = {
 export type PricingCategory = {
   id: string;
   label: string;
-  summary: string;
+  summary?: string;
   packages: PricingPackage[];
 };
 
@@ -23,8 +23,8 @@ export const pricingEntrypoints = [
   {
     title: 'Introductory Consultation',
     price: 'Free',
-    supportText: '20–30 min discovery call',
-    bestFor: 'Clarify scope, technical approach, and budget range before you build.',
+    supportText: '20–30 min call + initial assessment',
+    bestFor: 'Clarify scope, technical assessment, and budget range before you build.',
     cta: 'Book Intro Call',
     href: '/contact?source=home-pricing',
   },
@@ -39,11 +39,11 @@ export const pricingEntrypoints = [
 
 export const pricingHeroHighlights = [
   {
-    title: 'Intro Consultation & Demo',
+    title: 'Consultation, Assessment & Demo',
     price: 'Free',
   },
   {
-    title: 'Assessments, Fixes & SEO',
+    title: 'Bug Fixes, Maintenance & SEO',
     price: 'From $99',
   },
   {
@@ -57,37 +57,23 @@ export const pricingCategories: PricingCategory[] = [
     id: 'start',
     label: 'Start & Fixes',
     summary:
-      'Start with a free consultation, a $99 technical assessment, or focused bug fixes and small improvements.',
+      'Start with a free consultation & technical assessment, or focused bug fixes and small improvements.',
     packages: [
       {
         name: 'Introductory Consultation',
-        bestFor: 'Founders and teams clarifying scope, feasibility, and next steps.',
+        bestFor:
+          'Founders and teams needing scope clarity, initial technical assessment, and feasibility check.',
         price: 'Free',
-        timeline: '20–30 min',
+        timeline: '20–30 min + review',
         includes: [
-          'Live scope and feasibility review',
-          'Recommended technical approach',
-          'Free demo option for larger builds',
+          'Live scope, stack & feasibility review',
+          'Initial codebase or bottleneck assessment',
+          'Prioritized next steps & free demo option',
         ],
-        support: 'Direct Q&A with lead engineer',
-        note: 'No upfront fee or obligation.',
-        cta: 'Book Free Intro Call',
+        support: 'Direct Q&A & initial findings',
+        note: 'Technical assessment included—no upfront fee or obligation.',
+        cta: 'Book Free Consultation',
         href: '/contact?source=pricing-intro-call',
-      },
-      {
-        name: 'Technical Assessment',
-        bestFor: 'Focused architecture, bottleneck, or codebase review before committing.',
-        price: 'From $99',
-        timeline: '1–3 days',
-        includes: [
-          'Codebase or stack audit',
-          'Bottleneck & risk diagnosis',
-          'Prioritized action plan',
-        ],
-        support: 'Written findings & walkthrough',
-        note: 'Tightly defined single-system scope.',
-        cta: 'Book Assessment',
-        href: '/contact?service=technical-assessment',
         featured: true,
         featuredLabel: 'Best First Step',
       },
