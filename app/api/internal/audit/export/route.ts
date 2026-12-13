@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { desc, eq, and, gte, lte } from 'drizzle-orm';
+
+import { and, desc, eq, gte, isNotNull, lte } from 'drizzle-orm';
+import type { SQL } from 'drizzle-orm';
+
 import { getDb } from '@/lib/db';
-import { events, users, projects, leads, processInstances } from '@/lib/db/schema';
+import { events, leads, processInstances, projects, users } from '@/lib/db/schema';
 import { requireRole } from '@/lib/internal/auth';
 
 export async function GET(req: NextRequest) {
@@ -18,7 +21,7 @@ export async function GET(req: NextRequest) {
     const to = searchParams.get('to');
 
     // Build filters
-    const filters: any[] = [];
+    const filters: SQL[] = [];
 
     if (type) {
       filters.push(eq(events.type, type));
@@ -30,11 +33,11 @@ export async function GET(req: NextRequest) {
 
     if (entity) {
       if (entity === 'lead') {
-        filters.push(eq(events.leadId, events.leadId));
+        filters.push(isNotNull(events.leadId));
       } else if (entity === 'project') {
-        filters.push(eq(events.projectId, events.projectId));
+        filters.push(isNotNull(events.projectId));
       } else if (entity === 'instance') {
-        filters.push(eq(events.instanceId, events.instanceId));
+        filters.push(isNotNull(events.instanceId));
       }
     }
 
@@ -99,9 +102,7 @@ export async function GET(req: NextRequest) {
 
       const csvContent = [
         headers.join(','),
-        ...rows.map((row) =>
-          row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')
-        ),
+        ...rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')),
       ].join('\n');
 
       return new NextResponse(csvContent, {
@@ -146,9 +147,6 @@ export async function GET(req: NextRequest) {
     }
   } catch (error) {
     console.error('Export error:', error);
-    return NextResponse.json(
-      { error: 'Failed to export audit logs' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to export audit logs' }, { status: 500 });
   }
 }
